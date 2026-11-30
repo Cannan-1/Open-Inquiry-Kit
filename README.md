@@ -1,5 +1,9 @@
 # Open Inquiry Kit (v2.1.1)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24684472.svg)](https://doi.org/10.5281/zenodo.24684472)
+
+**DOI:** [10.5281/zenodo.24684472](https://doi.org/10.5281/zenodo.24684472) (Zenodo archive)
+
 **English (Default)** · [中文文档 (README.zh-CN.md)](README.zh-CN.md) · [English User Guide (PDF)](guide/USER_GUIDE.pdf) · [中文使用指南 (PDF)](guide/开放问题研究使用指南.pdf) · [FQH Letter Showcase](showcase/fqh-letter/) · [License (MIT)](LICENSE)
 
 A structured, checkpoint-recoverable autonomous research workflow and skill kit (`$open-inquiry`) designed specifically for **open problems in theoretical physics, mathematics, theoretical computer science (TCS), and small-scale quantitative theory**—where claims have exact definitions, quantifiers, limits, and verifiable analytical proofs, exact certificates, counterexamples, or discriminating finite computations.

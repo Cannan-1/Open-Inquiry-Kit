@@ -1,5 +1,9 @@
 # Open Inquiry Kit — 开放问题研究工具包（v2.1.1）
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24684472.svg)](https://doi.org/10.5281/zenodo.24684472)
+
+**DOI:** [10.5281/zenodo.24684472](https://doi.org/10.5281/zenodo.24684472)（Zenodo 归档）
+
 [English README (Default)](README.md) · **中文文档** · [English User Guide (PDF)](guide/USER_GUIDE.pdf) · [中文使用指南 (PDF)](guide/开放问题研究使用指南.pdf) · [FQH Letter 实战案例](showcase/fqh-letter/) · [开源协议 (MIT)](LICENSE)
 
 **专为理论物理、数学、计算理论及小型定量理论开放问题设计的 AI 自主研究工作流与技能包（`$open-inquiry`）**——适用于具有精确定义、量词、极限顺序与可验证解析证明、精确证书、反例或判别性有限计算的研究课题。
