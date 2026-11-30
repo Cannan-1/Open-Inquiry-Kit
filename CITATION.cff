@@ -5,8 +5,7 @@ version: "2.1.1"
 date-released: "2026-11-30"
 license: "MIT"
 repository-code: "https://github.com/Cannan-1/Open-Inquiry-Kit"
-# After the first Zenodo deposit, add its DOI below.
-# doi: "10.5281/zenodo.<id>"
+doi: "10.5281/zenodo.24684472"
 type: software
 authors:
   - family-names: "Liu"
