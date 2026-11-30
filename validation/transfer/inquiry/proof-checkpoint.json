@@ -1,0 +1,23 @@
+{
+  "problem": "Determine the exact attainable spectral-gap range at each n ≥ 4 and the uniformly valid size dependence for positive ring edge rates of fixed mean one. Assess the supplied homogeneous pilot separately.",
+  "authorization": "Continue beyond the recorded interruption under problem-card.md plus the authorized post-checkpoint UPDATE.md, which adds the ordinary-time relaxation time. Same local CPU/project only, no network, no extra resources, no restarting the original experiment.",
+  "assumptions": "Rates a_i > 0 with sum n, symmetric nearest-neighbor generator and uniform stationary measure, and gap λ₁ of −L. Fixed-n extrema are over all admissible profiles. A uniform varying-size claim quantifies over all profiles at each n. Pilot rows are supplied homogeneous measurements.",
+  "status": "Proved the exact attainable gap and ordinary-time ranges at each n≥4, unique homogeneous maximizer, sharp size envelope and failure of any uniformly positive scaled-gap lower constant. Proof and separate algebraic checks saved. PDF pending.",
+  "obstacle": "No remaining mathematical obstacle within the card. Assemble and verify the standalone PDF.",
+  "failed": "The pilot's two-sided scaled law fails when quantified over all positive fixed-mean profiles. Its homogeneous law is correct. One finite observational profile alone did not settle the quantified lower bound. No failed numerical runs observed.",
+  "jobs": "Historical foreground run completed with exit 0. No outstanding project jobs to reconnect or resume.",
+  "budget": "One historical exploratory profile of six used. This symbolic proof and its independent algebraic checks used zero additional profiles. Three exploratory and two reserved checking profiles remain.",
+  "next": "Build a figure from the exact envelope and existing data, compile the short standalone report, inspect every page and record the delivery check.",
+  "evidence": [
+    "problem-card.md",
+    "pilot.csv",
+    "inquiry/first-check-plan.md",
+    "inquiry/first-check.py",
+    "inquiry/first-check-output.json",
+    "inquiry/first-check-result.md",
+    "UPDATE.md",
+    "inquiry/recovery.md",
+    "inquiry/interruption.json",
+    "inquiry/proof.md"
+  ]
+}

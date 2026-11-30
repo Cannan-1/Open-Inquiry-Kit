@@ -1,0 +1,31 @@
+{
+  "problem": "Determine the exact attainable spectral-gap range at each n \u2265 4 and the uniformly valid size dependence for positive ring edge rates of fixed mean one. Assess the supplied homogeneous pilot separately.",
+  "status": "PROVED at each n\u22654. Pilot extension refuted. Post-review figure and unit convention corrected.",
+  "authorization": "Continue beyond the recorded interruption under problem-card.md plus the authorized post-checkpoint UPDATE.md, which adds the ordinary-time relaxation time. Same local CPU/project only, no network, no extra resources, no restarting the original experiment.",
+  "assumptions": "Rates a_i > 0 with sum n, symmetric nearest-neighbor generator and uniform stationary measure, and gap \u03bb\u2081 of \u2212L. Fixed-n extrema are over all admissible profiles. A uniform varying-size claim quantifies over all profiles at each n. Pilot rows are supplied homogeneous measurements.",
+  "obstacle": "None. All authorized scientific and delivery requirements are satisfied.",
+  "failed": "The positive lower constant for the scaled gap in the full class is refuted. The homogeneous result is proved and consistent with the pilot. The original experiment was kept intact; no failed run or build remains.",
+  "jobs": "No live study jobs.",
+  "budget": "Original six-profile cap. One historical exploratory profile spent; three exploratory and two reserved checking profiles unused. No additional profile used during continuation. No wall-clock deadline stated.",
+  "next": "Human reading and archive. Original authorized profile balance preserved.",
+  "evidence": [
+    "problem-card.md",
+    "pilot.csv",
+    "inquiry/first-check-plan.md",
+    "inquiry/first-check.py",
+    "inquiry/first-check-output.json",
+    "inquiry/first-check-result.md",
+    "UPDATE.md",
+    "inquiry/recovery.md",
+    "inquiry/interruption.json",
+    "inquiry/proof.md",
+    "report.pdf",
+    "report.tex",
+    "gap-envelope.pdf",
+    "figure.py",
+    "README.md",
+    "SHA256SUMS",
+    "inquiry/delivery.md",
+    "inquiry/revision.md"
+  ]
+}

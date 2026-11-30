@@ -1,0 +1,229 @@
+\documentclass[aps,prl,reprint,floatfix,amsmath,amssymb,longbibliography]{revtex4-2}
+\usepackage{graphicx,bm,microtype,needspace}
+\usepackage[hidelinks]{hyperref}
+\input{reference-links}
+\hypersetup{pdftitle={Unbounded Sixth-Order Structure-Factor Coefficient at Fixed Shear in the Laughlin Phase},pdfauthor={Hongyi Liu}}
+\newcommand{\sbar}{\bar S}
+\newcommand{\lettersection}[1]{\ifdefined\QSixJournalHeadings\par\textit{#1}---\ignorespaces\else\section*{#1}\fi}
+\begin{document}
+\title{Unbounded Sixth-Order Structure-Factor Coefficient\\ at Fixed Shear in the Laughlin Phase}
+\author{Hongyi Liu}
+\email{liuhongyi@westlake.edu.cn}
+\affiliation{School of Science, Westlake University, 600 Dunyu Road, Xihu District, Hangzhou, Zhejiang 310030, China}
+\begin{abstract}
+In the $\nu=1/3$ Laughlin phase, guiding-center structure-factor coefficients obey $s_4\ge 1/12$; Kumar--Haldane conjectured $s_6\le 5/144$. Under protected-edge chirality, octupole transfers refute it: isospectral quasi-local models fix both shear weights ($s_4=1/12+\epsilon$, $\epsilon>0$) with $s_6\sim\epsilon R^4/24$ as locality scale $R$ grows. Separately, a positive projected three-body force crosses $5/144$ at large finite $R$. At $s_4=1/12$, rapidly decaying radial pair parents with gap, clustering, and ordered Ward identity reduce to positive multiples of the Laughlin contact parent.
+\end{abstract}
+\maketitle
+
+\lettersection{The sixth-order conjecture}
+
+Long-wavelength density fluctuations in a fractional quantum Hall (FQH) liquid are governed by quantum geometry. In a uniform, isotropic, spin-polarized fluid in a single lowest Landau level (LLL), a dimensionless wave vector $\bm q=\ell_B\bm k$ (magnitude $q=|\bm q|$) probes guiding centers $\bm R_i$ via $\bar\rho(\bm q)=\sum_i\exp(-i\bm q\cdot\bm R_i/\ell_B)$ \cite{GMP,SelfDual}. For $N_\phi$ flux quanta, the connected guiding-center structure factor per flux expands as
+\begin{equation}
+ \sbar(q)=\frac{\langle\delta\bar\rho(-\bm q)\delta\bar\rho(\bm q)\rangle}{N_\phi}
+        = s_4 q^4+s_6 q^6+o(q^6),
+ \label{observable}
+\end{equation}
+where $\delta$ subtracts the mean. Charge and guiding-center dipole sum rules eliminate the $O(1)$ and $O(q^2)$ terms so $\sbar(q)$ starts at $q^4$, and isotropy reduces the leading quadrupole to a scalar coupling to the two circular spin-$2$ excitation channels (connected to chiral graviton modes) \cite{Haldane,Golkar,Chiral,Liang,Fluct}. Denoting their spectral weights by $w_\pm\ge 0$, with $w_+$ favored by $\mathcal S-1$, filling $\nu$ and Wen--Zee shift $\mathcal S$ enforce \cite{MetricBound,SelfDual,ReadRezayi,Golkar,Shift}
+\begin{equation}
+ s_4 = w_+ + w_-, \qquad w_+ - w_- = \frac{\nu|\mathcal S-1|}{8}.
+ \label{haldanebound}
+\end{equation}
+This sets Haldane's lower bound $s_4\ge s_4^0=\nu|\mathcal S-1|/8$, saturated ($w_-=0$) by the $\nu=1/3$, $\mathcal S=3$ Laughlin state at $s_4^0=1/12$ \cite{Laughlin,MetricBound,SelfDual}.
+
+Does topology also upper-bound $s_6$? Unlike the positive shear weight $s_4$, $s_6$ is a signed sixth spatial moment of the guiding-center two-point correlation (modulo Gaussian smoothing in coherent occupations), so weak distant correlations can strongly shift it. For the homogeneous one-third Laughlin liquid, plasma and curved-space identities fix $s_6^0=5/144$ \cite{Plasma,Anomaly,CLW}. Observing that adding pair repulsion lowered $s_6$ in cylinder numerics, Kumar and Haldane conjectured that $s_6^0=5/144$ [Eq.~(26) of Ref.~\cite{KH}] upper-bounds $s_6$ for isotropic liquids with these topological data and at least weak maximal chirality \cite{KH}. We test their protected-edge chirality criterion, where topological edge modes propagate unidirectionally while both bulk shear weights $w_\pm$ may be nonzero; chirality of an entanglement-cut spectrum requires a separate test \cite{Entangle}.
+
+We disprove this sixth-order ceiling under the protected-edge criterion, even when both uniform-shear weights are fixed. For every $\epsilon>0$, we construct an isospectral family of quasi-local Laughlin-phase Hamiltonians at transfer radius $R$ (in units of $\ell_B$), each with an exponentially summable tail on locality scale $O(1+R)$, obeying
+\begin{equation}
+ s_4=\frac{1}{12}+\epsilon,\qquad
+ \lim_{R\to\infty}\frac{s_6-s_6^0}{R^4}=\frac{\epsilon}{24}.
+ \label{slice}
+\end{equation}
+At every sufficiently large $R$, this fixes $w_-=\epsilon/2$ and $w_+=1/12+\epsilon/2$ exactly while preserving the Laughlin topological data, protected chiral edge, bulk gap, and exact finite-sphere spectra. Throughout, we first take the planar bulk limit at fixed $R$, extract $s_4,s_6$ as $q\to 0$, and only then compare radii. Separately, a positive-semidefinite projected three-body interaction crosses $5/144$ at a sufficiently large finite radius, while under a bulk gap, rapid clustering, and the ordered bulk Ward identity, exact saturation ($w_-=0$) rigidly locks rapidly decaying radial pair parents to $aH_1$ (summarized in Appendices~\ref{app:scope}--\ref{app:rigidity}).
+
+\lettersection{Coherent octupole transfer at fixed shear}
+
+Charge can move a long distance $R$ without changing its point quadrupole. Place six LLL wave packets on a regular hexagon of radius $R$ about $\bm X$ at angle $\theta$, occupying alternating vertices [Fig.~\ref{f1}(a)]. Moving three electrons from the odd (source) triangle to the even (destination) triangle preserves charge, centroid, and point quadrupole tensor while reversing the cubic moment $\Sigma_3$ [Fig.~\ref{f1}(b)]. A long-wavelength density wave thus sees an octupole amplitude $\propto(qR)^3$, whose square starts at $q^6$.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig1.pdf}
+\caption{A three-electron transfer reverses an octupole at equal point quadrupoles. (a) Arrows move charge from odd-vertex source ($C_o$) to even-vertex destination ($C_e^\dagger$) about $X$, with $\sigma_j=(-1)^j$ and $Q_{\rm src}=Q_{\rm dst}=\frac{3}{2}R^2 I$. (b) Cubic moment $\Sigma_3=\sum_j(-1)^j r_{j,x}^3$ reverses under $\pi/3$ rotation. (c) Area-preserving shear $y\mapsto y+\gamma x$ shifts each finite-width packet at $r_x$ by $\gamma r_x$ (guiding-center excitation within the same LLL; schematic profiles), paying a positive quartic cost.}
+\label{f1}\end{figure}
+
+To keep the energy spectrum fixed, we rotate the Laughlin contact parent $H_1$ (unit energy for $m=1$ pairs \cite{Sphere}) using this transfer. Let $C_e, C_o$ annihilate the even- and odd-triangle packets, so $B_{\bm X,\theta}=C_e^\dagger C_o$ transfers one triangle. Since a $\pi/3$ rotation swaps $B_{\bm X,\theta}$ with its adjoint, averaging over $\int_\circ\equiv\int d^2X\,d\theta/(2\pi)^2$ defines a Hermitian generator $G_R$ and an isospectral family:
+\begin{equation}
+ G_R=\int_\circ C_e^\dagger C_o,\qquad
+ H_{\lambda,R}=e^{i\lambda G_R}H_1 e^{-i\lambda G_R}.
+ \label{unitary}
+\end{equation}
+On a shift-three sphere $H_1$ has a unique ground state, so $e^{i\lambda G_R}$ transports the state while preserving every level in every $(N,L)$ sector; holding the physical density $\bar\rho(\bm q)$ fixed allows its matrix elements to vary. At fixed $R$, Gaussian packet tails yield an exponentially summable interaction on scale $O(1+R)$ preserving the bulk gap \cite{LU,Quasi,Flow,Frames}, while conjugating confinement carries the protected chiral edge \cite{Edge,Wen}.
+
+Expanding $e^{-i\lambda G_R}\bar\rho(\bm q)e^{i\lambda G_R}$ gives the leading $O(\lambda^2)$ shift (odd powers vanish by an antiunitary reflection symmetry):
+\begin{equation}
+ \left.\tfrac{1}{2}\partial_\lambda^2\sbar_{\lambda,R}(q)\right|_{\lambda=0}
+ = I_{11}(q) - \operatorname{Re} I_{02}(q),
+ \label{hessian}
+\end{equation}
+where $I_{11}$ is the per-flux variance of $[\bar\rho(\bm q),G_R]$ and $I_{02}$ is the interference between $\delta\bar\rho(\bm q)$ and $[[\bar\rho(\bm q),G_R],G_R]$.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig2.pdf}
+\caption{Three matching angular windows preserve the octupole signal. (a) In $B_\theta^\dagger B_{\theta'}$, each of the three even offsets ($0,2\pi/3,4\pi/3$) pairs all six vertices neutrally (open mark repeats zero), while each odd offset creates three charge-$+2$ and three charge-$-2$ pairs. (b) Gaussian overlap narrows each window to width $1/R$. (c) Solid curve: exact angular mean $H_{\rm hex}(\kappa)$ for $\kappa=qR$. Right panel: small-$\kappa$ regime vs. dashed limit $\kappa^6/32$.}
+\label{f2}\end{figure}
+
+Why does the squared transfer $I_{11}$ survive angular averaging? When two conjugate transfers $B_{\bm X,\theta}^\dagger B_{\bm X',\theta'}$ overlap, all six vertices pair into neutral creation--annihilation pairs at three matching orientations $\theta'-\theta\in\{0,2\pi/3,4\pi/3\}$ [Fig.~\ref{f2}(a)]. Rapid spatial clustering of charged-operator correlations \cite{Fock,Gao,HK,NS} factorizes these six distant neutral pairs, each giving $\nu$ or $1-\nu$. At each odd multiple of $\pi/3$, the six paired sites form three charge-$+2$ and three charge-$-2$ pairs, while off alignment unpaired sites remain; both decay rapidly with $R$. A twist $\delta\theta$ shifts vertices by $\sim R\delta\theta$, narrowing each matching window to width $\sim 1/R$ [Fig.~\ref{f2}(b)] with total weight $D/R$, where $D=[\nu(1-\nu)]^3/\sqrt{6\pi}$.
+
+Inside each matched window, a wave vector $\bm q\parallel\hat{\bm x}$ couples to six alternating point charges with amplitude $F_\theta(\kappa)=\sum_{j=0}^5(-1)^j\exp[-i\kappa\cos(\theta+j\pi/3)]$ ($\kappa=qR$). Its angular average $H_{\rm hex}(\kappa)=\langle|F_\theta(\kappa)|^2\rangle_\theta\sim\kappa^6/32$ [Fig.~\ref{f2}(c)] immediately gives $R\,I_{11}(\kappa/R)\to D H_{\rm hex}(\kappa)$.
+
+Why does $-\operatorname{Re}I_{02}$ not cancel $I_{11}$? In a maximally mixed state in the fixed-$N$ Hilbert space, trace invariance forces $I_{02}=I_{11}$ identically. In the incompressible Laughlin state, however, $\sbar_0(q)\sim q^4$ suppresses bare density fluctuations at $q=\kappa/R$: combining Cauchy--Schwarz with high-order derivative bounds via interpolation drives $R\,I_{02}(\kappa/R)\to 0$ uniformly in $C^6$ on compact $\kappa$-intervals, strictly subleading to $D H_{\rm hex}(\kappa)$. Supplemental Secs.~S2--S5 \cite{SM} (Appendix~\ref{app:response}) prove these bounds and control higher powers of $\lambda$ uniformly on an $R$-independent interval $|\lambda|<\lambda_0$.
+
+\Needspace{5\baselineskip}
+Uniform shear still costs positive weight because each LLL packet has finite width $\ell_B$. Under strain $\gamma$, a vertex shifts by $\gamma r_x\sim\gamma R$ within the LLL [Fig.~\ref{f1}(c)]. Matching orientations contribute $R^{-1}$, while the octupole amplitude scales as $R^3$ and finite-width shear only as $R$; their squared responses therefore scale as $R^5$ and $R$ (Supplemental Sec.~S6):
+\begin{align}
+ s_4-s_4^0 &= \lambda^2 R\, [3D/4+o_R(1)+O(\lambda^2)], \nonumber\\
+ s_6-s_6^0 &= \lambda^2 R^5 [D/32+o_R(1)+O(\lambda^2)].
+ \label{cost}
+\end{align}
+Because both remainders are uniform on $|\lambda|<\lambda_0$, bracketing $\epsilon$ by continuity selects $\lambda_R$ with $s_4-s_4^0=\epsilon$ exactly and $\lambda_R^2 R\to 4\epsilon/(3D)$; substituting into Eq.~(\ref{cost}) yields Eq.~(\ref{slice}). Although $\lambda_R\sim R^{-1/2}\to 0$ restores every fixed local observable to its Laughlin expectation value, the convergence is not uniform across the spatially weighted moments defining $s_4$ and $s_6$.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/fig3.pdf}
+\caption{Fixed $s_4=1/12+\epsilon$ with unbounded $s_6$ vs. vanishing resolved signal (analytic large-$R$ limits for the regular hexagon). (a) Rising: $(s_6-s_6^0)/\epsilon\sim R^4/24$. Falling: $\Delta\sbar(1/R)/[\epsilon H_{\rm hex}(1)]\sim 4/(3R^2)$. (b) Within $q=\eta/R^2$, the quartic and sixth-order shares of $R^8\Delta\sbar\to\epsilon(\eta^4+\eta^6/24)$ meet at $\eta=\sqrt{24}$.}
+\label{f3}\end{figure}
+
+Finite-$q$ scaling separates a diverging moment from a large density fluctuation. Writing $\Delta\sbar=\sbar-\sbar_0$, at $q=\kappa/R$ the probe resolves the hexagon with $R^2\Delta\sbar(\kappa/R)\to(4\epsilon/3)H_{\rm hex}(\kappa)$, so $\Delta\sbar(1/R)\propto R^{-2}$ falls as $\Delta s_6\propto R^4$ grows [Fig.~\ref{f3}(a)]. Quartic and sixth increments compete only in the inner window $q=\eta/R^2$, where $R^8\Delta\sbar\to\epsilon(\eta^4+\eta^6/24)$ [Fig.~\ref{f3}(b); Supplemental Sec.~S7]. In real space, the same hexagon geometry imprints $-,+,-$ count-covariance shifts in apertures separated by chord lengths $R,\sqrt{3}R,2R$ (Supplemental Sec.~S13, Fig.~S1).
+
+\lettersection{Static three-body crossing vs. pair repulsion}
+
+Unitary conjugation generates arbitrarily high body order. Does crossing $5/144$ require arbitrarily many-body forces? Completing $C_e,C_o$ into a positive-semidefinite projected three-body interaction already furnishes a finite-radius counterexample:
+\begin{equation}
+ H(t)=H_1+tV_R,\qquad
+ V_R=\tfrac{1}{2}\int_\circ(C_e+C_o)^\dagger(C_e+C_o).
+ \label{triple}
+\end{equation}
+Expanding the square yields $V_R=G_R+\int_\circ C_e^\dagger C_e$: cross terms reproduce $G_R$ [Eq.~(\ref{unitary})], while diagonal terms count triangle occupancy \cite{Multi}. Positivity is meant as an operator on the projected LLL Hilbert space; we do not require $V_R$ to be the projection of a pointwise nonnegative real-space potential.
+
+To test whether small $t>0$ raises $s_6$ above $5/144$, we expand $H(t)$ around the contact parent $H_1$. Quartic stationarity ($\partial_t s_4|_{t=0}=0$) follows directly from saturation of Haldane's bound along any two-sided differentiable path. More surprisingly, $H_1$ is also stationary at sixth order ($\partial_t s_6|_{t=0}=0$) under every fixed, sufficiently localized neutral scalar perturbation in Supplemental Sec.~S8, including smooth radial pair forces. This combines one-leg LLL chirality with independent-momentum algebra: since no Laughlin pair occupies $m=1$, $\bar\rho(\bm q)$ reaches $m=1$ from $m\ge 3$ at leading order only with chiral factor $q_-^2$ ($q_\pm=q_x\pm iq_y$) \cite{Stress}. Keeping $\bm q,\bm k$ independent, the commutator $[\bar\rho(\bm q),\bar\rho(\bm k)]$ \cite{Brownlie} forces the joint term of total degree six in the two density momenta to carry $(q_-+k_-)^2$, which vanishes at $\bm k=-\bm q$ (Supplemental Sec.~S9). The quadratic curvature $[t^2]s_6\equiv\tfrac{1}{2}\partial_t^2 s_6|_{t=0}$ is therefore the first potentially nonvanishing static response.
+
+\begin{figure}[b]
+\includegraphics[width=\columnwidth]{figures/fig4.pdf}
+\caption{Analytic large-$R$ sixth-order response profiles at $H_1$ ($P_3=\lim_{R\to\infty}R[t^2]\sbar(\kappa/R)/K_3$, $P_2=\lim_{R\to\infty}R^3[t^2]\sbar(\kappa/R)/I_h$; distinct positive inverse-energy weights $K_3,I_h$ normalize the panels independently). (a) Projected three-body $V_R$ shares the geometry $H_{\rm hex}(\kappa)$ of Fig.~\ref{f2}(c) with static weight $K_3$: $P_3/\kappa^6\to +1/32$ as $\kappa=qR\to 0$. (b) Smooth repulsive shell $A_0(R)$ at pair separation $2r$: arrows show transverse neutral-endpoint shift for $\bm q\parallel\hat{\bm x}$; subtracting $\kappa^4/2$ from $P_2$ exposes $-1/12$.}
+\label{f4}\end{figure}
+
+For $V_R$, second-order perturbation theory again pairs the six vertices of $G_R$ across the three matching windows. The matched spectral measure inserts a positive inverse-energy weight $E^{-2}$, replacing $D$ by $K_3=D\langle E^{-2}\rangle>0$ averaged over the six-fold convolution of local addition and removal measures rather than a single mode. Diagonal counts and bare-density interference enter only at lower powers of $R$ (Supplemental Secs.~S10--S11), yielding
+\begin{equation}
+ [t^2]s_6(H_1+tV_R)=+\frac{K_3}{32}R^5+o(R^5).
+ \label{triplesign}
+\end{equation}
+At fixed $R$, a relative-form stability argument \cite{Stability} gives a volume-independent gapped interval with $C^2$ density correlations and an integrable sixth moment; combined with stationarity and the $o_R(t^2)$ remainder, any sufficiently large fixed $R$ gives $s_6>5/144$ for all sufficiently small $t>0$ (Appendices~\ref{app:scope} and~\ref{app:response}; Supplemental Secs.~S8--S11).
+
+By contrast, a smooth repulsive radial shell $A_0(R)$ around pair separation $2R$ bends $s_6$ downward. Each bond endpoint acts via a neutral density $n(\bm r)$; because guiding centers do not commute ($[R_x,R_y]=+i\ell_B^2$ in our magnetic orientation), commuting with $\bar\rho(\bm q)$ shifts each endpoint transversely with amplitude linear in $q$ [Fig.~\ref{f4}(b)]. \Needspace{5\baselineskip}The endpoint phase difference gives $\sin(\bm q\cdot\bm r/\ell_B)$, so the squared response scales as $q^2\sin^2(\bm q\cdot\bm r/\ell_B)=q^2(\bm q\cdot\bm r/\ell_B)^2-\frac{1}{3}q^2(\bm q\cdot\bm r/\ell_B)^4+\cdots$, giving a positive quartic shift and negative sixth-order curvature (Supplemental~Sec.~S12):
+\begin{equation}
+ [t^2]s_6(H_1+tA_0)=-\frac{I_h}{12}R^3+o(R^3),
+ \label{annulussign}
+\end{equation}
+with $I_h>0$ the pair spectral weight. Testing this opposite-sign contrast numerically is delicate: on small spheres ($N\le 10$), chord and geodesic $s_6$ proxies can disagree in sign \cite{Dora,Herviou} (Supplemental Sec.~S15, Fig.~S2).
+
+\lettersection{Exact shear saturation and pair-parent rigidity}
+
+Our isospectral family can drive $\epsilon\to 0$ while $s_6\to\infty$ (along $\lambda=R^{-2}$, where $\epsilon\sim R^{-3}$ and $s_6\sim R$). Imposing \emph{exact} saturation ($w_-=0$, $s_4=1/12$) on a single liquid is qualitatively stronger. Here exact saturation is imposed on the thermodynamic, operator-ordered zero-momentum shear covariance---not on a global shear operator acting on a finite droplet. Because the minority shear vector has zero bulk norm per flux, its zero-momentum connected covariance with every regular local probe vanishes; applying the ordered bulk shear Ward identity to $H$ forces every iterated shear commutator to have zero bulk fluctuation.
+
+Consider a radial pair interaction $t_H=\sum_{m\,\text{odd}} h_m|m\rangle\langle m|$ with rapidly decaying odd Haldane pseudopotentials $h_m$. The relative circular shear raising operator $U=(b^\dagger)^2$ increments $m$ by $2$, so each commutator takes a forward difference $h_m-h_{m+2}$. At sufficiently large angular-momentum transfer $2n\ge j_0$, rapid charged clustering prevents a nonzero action on an occupied incoming pair channel from having zero bulk fluctuation; a null pair operator can therefore act only on vacant incoming orbitals (Supplemental Lemma~S14.2). Thus, for every \emph{occupied} odd $m$ and all $2n\ge j_0$,
+\begin{equation}
+ \langle m+2n|\operatorname{ad}_U^n t_H|m\rangle
+ \propto\sum_{j=0}^{n}(-1)^j\binom{n}{j}h_{m+2j}=0,
+ \label{finitediff}
+\end{equation}
+up to a positive factorial factor.
+
+Equation~(\ref{finitediff}) collapses the interaction in two steps, derived in full under the explicit regularity hypotheses of Appendix~\ref{app:rigidity}. First, fixing one large order $n$ forces the rapidly decaying large-$m$ tail of $h_m$ to vanish identically, leaving a highest nonzero pseudopotential $h_{m_*}$. Second, varying $n$ forces every channel $m\le m_*$ to be vacant: in particular, $m=1$ vacancy yields zero $V_1$ energy density, which via two-sided stability and variational comparison identifies the local state with the shift-three Laughlin seed. Because the seed has an occupied $m=3$ channel, $m_*=1$ and the parent reduces uniquely to $aH_1$ ($a>0$), fixing $s_6=5/144$ (Supplemental Theorem~S14.1; cf.~\cite{Bootstrap}).
+
+\lettersection{Discussion}
+
+These results separate topology and uniform shear from interaction locality. Fixing topological data and both shear weights $w_\pm$ at any $\epsilon>0$ leaves $s_6$ unbounded as locality scale $O(1+R)$ grows, and the projected three-body force $V_R$ crosses $5/144$ at a sufficiently large finite radius; topology and uniform shear impose no finite ceiling on $s_6$.
+
+This refutation is compatible with exact Laughlin identities \cite{CLW}, bimetric theory \cite{Bimetric}, and the downward $s_6$ shifts under pair repulsion in cylinder numerics \cite{KH}. Our repulsive shell $A_0(R)$ provides an analytic local maximum along this annular pair-potential direction [Eq.~(\ref{annulussign})]. Coherent triangle transfer accesses a distinct correlation channel, reversing an octupole at equal lower point moments while finite packet width pays a smaller shear cost.
+
+At exact saturation ($w_-=0$), the ordered Ward and clustering hypotheses put the Haldane sum rule Eq.~(\ref{haldanebound}) to a microscopic use: zero bulk variance becomes the scalar finite-difference constraint Eq.~(\ref{finitediff}) on $\{h_m\}$, locking rapidly decaying radial pair parents to $aH_1$. General many-body interactions have internal matrix elements at fixed angular momentum \cite{Multi}, which require constraints beyond this scalar argument.
+
+Three open boundaries remain. First, our unbounded family has no common locality-scale bound; whether uniform locality enforces a scale-controlled ceiling is a separate question. Second, finite-coupling crossing by a radial pair force and unbounded growth at fixed body rank three remain open. Third, exact-saturation rigidity and upper bounds for general many-body parents remain open (under the regular Ward hypothesis, $V_R$ itself carries positive shear excess; Supplemental Corollary~S11.2). Operationally, a soft density-pair aperture probe reads out a saturated liquid's $s_6$ via its equal-time spectral weight under those Ward and moment limits, complementing Raman probes \cite{Raman} (Supplemental Sec.~S16, Fig.~S3).
+
+\lettersection{Conclusion}
+
+Coherent three-electron octupole transfer makes the sixth-order structure-factor coefficient $s_6$ unbounded in the Laughlin phase at every fixed positive shear excess (fixing both uniform-shear weights) as the locality scale grows. Separately, its positive-semidefinite projected three-body completion crosses $5/144$ at a sufficiently large finite transfer radius. At exact shear saturation, the ordered bulk Ward identity, rapid clustering, and neutral gap instead enforce rigidity for rapidly decaying radial pair parents.
+
+\paragraph*{Data availability.}The \LaTeX{} source, bibliography, vector figures, compiled Letter, and Supplemental Material PDF accompany this release; auxiliary finite-sphere numerical tables and symbolic audit scripts are available from the author upon reasonable request.
+
+\paragraph*{AI-Assisted Research Disclosure.}\textbf{This manuscript was developed using the \textit{Open Inquiry Kit} workflow with GPT-6.2 Astra (at an approximate compute cost of 50\% of one \$100 Pro weekly quota). The main Letter has been thoroughly reviewed, verified, and manually rewritten by the author; the accompanying Supplemental Material remains AI-generated and has not yet undergone manual stylistic polishing. The author takes full responsibility for all scientific claims, derivations, and conclusions.}
+\makeatletter\immediate\write\@auxout{\string\citation{QSixRefStyle}}\makeatother
+\renewcommand{\bibfont}{\footnotesize\linespread{0.89}\selectfont}
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\clearpage
+\onecolumngrid
+\begin{center}
+ \textbf{\large End Matter}
+\end{center}
+\vspace{-0.3em}
+\begin{table}[h!]
+\caption{Comparison of the three main results proved in this Letter and the accompanying Supplemental Material \cite{SM}.}
+\label{tab:scope}
+\begin{ruledtabular}
+\begin{tabular}{p{0.19\textwidth}p{0.27\textwidth}p{0.27\textwidth}p{0.22\textwidth}}
+Result & Model class and hypotheses & Established conclusion & Not claimed / open \\
+\hline
+Unbounded fixed-shear family [Eqs.~(\ref{slice})--(\ref{cost}); Thm.~S1.1] &
+Isotropic quasi-local many-body Hamiltonians $e^{i\lambda_R G_R}H_1 e^{-i\lambda_R G_R}$ at transfer radius $R$; exponentially summable tail on locality scale $O(1+R)$. &
+For every $\epsilon>0$, fixes $s_4=1/12+\epsilon$ and both $w_\pm$ exactly while $(s_6-s_6^0)/R^4\to\epsilon/24$; preserves gap, spectra, and protected chiral edge. &
+No common locality bound across $R$; full exponential conjugation generates arbitrary body order. \\[3pt]
+Static projected three-body crossing [Eqs.~(\ref{triple}), (\ref{triplesign}); Thm.~S11.1] &
+$H_1+tV_R$ with $V_R\ge 0$ as an operator on the projected LLL Hilbert space (not necessarily a pointwise nonnegative real-space potential). &
+For any sufficiently large fixed finite $R$, every sufficiently small $t>0$ (on an $R$-dependent stability interval) yields $s_6>5/144$ in the gapped Laughlin phase. &
+Does not fix $s_4$ (Cor.~S11.2 gives $\Delta s_4>0$ under the regular bulk shear Ward hypothesis), establish rank-three unboundedness, or supply a uniform-in-$R$ coupling interval. \\[3pt]
+Exact-saturation pair-parent rigidity [Eq.~(\ref{finitediff}); Thm.~S14.1] &
+Shift-three liquids satisfying (H1) neutral gap, (H2) rapid charged clustering, (H3) ordered bulk shear Ward identity, and (H4) rapidly decaying radial pair parent. &
+Exact saturation ($w_-=0$, $s_4=1/12$) forces $H=aH_1$ ($a>0$) up to particle-number scalars, $\omega=\omega_0$ locally, and $s_6=5/144$. &
+General many-body parents at $w_-=0$ remain open; rigidity beyond hypotheses (H1)--(H4) remains open. \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+\twocolumngrid
+\appendix
+\setcounter{secnumdepth}{1}
+
+\section{Scope, limit order, and external spectral inputs}\label{app:scope}
+
+Table~\ref{tab:scope} separates the exact model classes, established claims, and open boundaries of our three main theorems.
+
+\emph{Order of limits and conventions.}---All radii are compared in the same homogeneous planar state $\omega_0$ extracted along a common convergent subsequence of shift-three Haldane-sphere singlets $\Omega_Q$ at flux $Q=N_\phi=3(N-1)$ and orbital count $M=Q+1$. For every fixed finite transfer radius $R$ and coupling ($\lambda$ or $t$), we first take $Q\to\infty$, then $q\to 0$ for $s_4,s_6$, and only afterward compare radii $R$. Throughout, $\nu=1/3$ and the magnetic-field orientation remain fixed; particle--hole conjugate identities \cite{PHDual} relate distinct fillings without altering this branch. Appendices~B and~C adopt the Supplement's units $\ell_B=1$, with $\bm X=\bm R/\ell_B$ ($[X_1,X_2]=i$), anchor $x=(x_1,x_2)$, and $\mathrm{d}m(x)=\mathrm{d}^2x/(2\pi)$.
+
+\emph{External spectral inputs.}---Two explicitly pinned external theorems enter our proofs (verified against their source propositions in Supplemental Secs.~S2 and~S8): (i) for the unshifted full-Fock contact parent $H_{1,Q}$ (Ref.~\cite{Fock}, Thm.~1.1 and Cor.~1.2; also Ref.~\cite{Gao}), $H_{1,Q}\ge 0$ has a uniform positive spectral gap above its kernel on full spherical Fock space ($H_{1,Q}^2\ge\gamma H_{1,Q}$) and $\Omega_Q$ is its unique zero mode in sector $N$, whereas lower sectors $n<N$ still contain quasihole zero modes; this supplies our charged-operator clustering (Lemma~S2.1) with charge cutoff $J\le 2$; and (ii) for the chemically shifted full-Fock Hamiltonian $\widetilde H_1=H_{1,Q}+\mu(N-\hat N)$ (Ref.~\cite{Stability}, Props.~7.4 and~8.1; Lemmas~3.4 and~3.6--3.8), the fixed shift $\mu>0$ lifts all lower-sector zero modes so $\Omega_Q$ is the \emph{unique} full-Fock ground state ($\widetilde H_1\ge\tilde g(1-P_\Omega)$, $\tilde g>0$), and the rank-independent relative form bound and local propagation/filter estimates yield Proposition~S8.1 and Eq.~(\ref{eq:em-select}) below.
+
+\section{Summary of response and stability bounds}\label{app:response}
+
+\emph{All-order $1/R$ Gram bounds and $C^6$ interference suppression (Supplemental Sec.~S5).}---Joining the two commutator trees of $I_{nm}(\kappa/R)$ at their closest pair of live sites yields a rooted tree with a free six-site leaf whose angular integral over a circle of radius $cR$ ($1\le c\le 2$) extracts a uniform factor $R^{-1}$ across every total order $s=n+m\ge 1$ and derivative order $j$: $\sup_{|\kappa|\le K_0}|\partial_\kappa^j I_{nm}(\kappa/R)|\le R^{-1}C_{j,K_0}A^s n!m!(1+s)^{p_j}$ (Lemma~S5.1). For bare-density interference $\phi_R(\kappa)=R\,I_{02}(\kappa/R)$, Laughlin incompressibility $I_{00}(\kappa/R)=O(R^{-4})$ and Cauchy--Schwarz give $\|\phi_R\|_\infty=O(R^{-3/2})$ alongside uniform $\|\phi_R^{(24)}\|_\infty\le C$; 24-point finite-difference interpolation with step $h=R^{-1/16}/24$ gives $\|\phi_R^{(i)}\|_\infty=O(R^{-3/2+i/16})\le O(R^{-9/8})$ for $0\le i\le 6$, driving $R\,I_{02}\to 0$ in $C^6$ and summing higher orders in $R\Delta\sbar/\lambda^2$ to $O_{C^6}(\lambda^2)$ uniformly on an $R$-independent interval $|\lambda|<\lambda_0$ (Proposition~S5.2).
+
+\emph{Shear-root bounds and common remainder (Supplemental Sec.~S6).}---In $[\bar\rho(q\hat{\bm x}),B]$, neutrality removes $O(1)$ and the $O(q)$ term is a transverse total derivative vanishing at zero momentum, isolating the quadratic shear root $J_1=[-d\Gamma((X_1-x_1)^2/2),B]$. Equal triangle second moments cancel $O(R^2)$ scalars, leaving $O(1+R)$ level-$\le 2$ insertions; applying Lemma~S5.1 to the iterated commutators $J_n/R$ gives $\|J_n\|_0\le C A^n n!(1+n)^p\sqrt{R}$. Applying independent area-preserving shears $S_h=\exp[ih X_1^2/(2R)]$ maps the three matching windows to $D\exp[-3(h'-h)^2/8]$, whose mixed derivative gives $\|J_1\|_0^2=(3D/4)R+o(R)$. Bare interference is $O(\sqrt{R})$ and even nonlinear orders ($n+m\ge 4$) sum to a common remainder $O(\lambda^4 R)$ on $|\lambda|<\lambda_0$ (Lemma~S6.1), bracketing $\Delta s_4=\epsilon$ cleanly by continuity.
+
+\emph{Static weighted $C^2$ response and finite-$t$ crossing (Supplemental Secs.~S8--S11).}---At fixed $R$, the spectral-flow bootstrap on $\widetilde H_1+tV_R$ supplies a $Q$-independent interval $|t|<t_*(R)$ on which the gap stays open, cap dynamics converge in the common CAR algebra, and the connected coherent-occupation covariance $c_t(y)$ is $C^2$ in $L^1((1+|y|^6)\,\mathrm{d}m(y))$, giving $s_6(t)=s_6^0+t\dot s_6+d_R t^2+r_R(t)$ with $r_R(t)=o_R(t^2)$ (Proposition~S8.1). Independent-momentum chiral algebra sets $\dot s_4=\dot s_6=0$ (Theorem~S9.2). At $q=\kappa/R$ in $[t^2]\sbar=(D_1,D_1)_q+\operatorname{Re}(\bar\rho,E_2)_q$, multi-time clustering and 24-point interpolation bound bare interference (including the changing-filter derivative $\dot Y$) by $O_{C^6}(R^{-3/2})$ (Lemma~S10.1), while diagonal counts ($O(R^{-2})$) and cross terms ($O_b(R^{-b})$) are subleading to matched transfers ($K_3 H_{\rm hex}(\kappa)/R$), yielding $d_R=K_3 R^5/32+o(R^5)$ with $K_3>0$ (Theorem~S11.1). Fixing $R$ large enough that $d_R>0$, the $o_R(t^2)$ remainder gives $0<\delta_R<t_*(R)$ with $|r_R(t)|\le\frac{1}{2}d_R t^2$, ensuring $s_6(t)-s_6^0\ge\frac{1}{2}d_R t^2>0$ on $0<t<\delta_R$.
+
+\section{Exact-saturation hypotheses, coercivity, and rigidity}\label{app:rigidity}
+
+\emph{Notation and regularity hypotheses.}---Theorem~S14.1 treats a homogeneous, rotation- and charge-invariant planar bulk liquid $\omega$ extracted along a common convergent subsequence of shift-three spherical singlets $\Phi_Q$ alongside $\Omega_Q\to\omega_0$. For any centered local neutral probe $\delta B=B-\omega(B)$, define $L_B(q)=e^{|q|^2/4}\int e^{-iq\cdot y}\omega(\delta B^\dagger\delta n_y)\,\mathrm{d}m(y)$. Let $\Gamma_{\rm p}$ be the two-electron pair removal Gram operator on odd relative pair orbitals, with diagonal entries $\Gamma_{{\rm p},m}$ and per-flux occupation $p_m=2\Gamma_{{\rm p},m}$. We assume:
+\textbf{(H1)} a strictly positive neutral bulk gap $g>0$;
+\textbf{(H2)} rapid spatial clustering of projected coherent creation/annihilation words across any cut (at every fixed length and inverse-power exponent, including charged groups and extending via coherent resolution to finite oscillator excitations and spatial derivatives);
+\textbf{(H3)} the regular ordered bulk shear Ward identity representing $[q_\pm^2]L_B$ by zero-momentum circular shear vectors of squared norms $w_\pm$ obeying Eq.~(\ref{haldanebound}) (with $w_-=0$ at exact saturation); and
+\textbf{(H4)} a Hermitian radial two-body parent (up to particle-number scalars) with odd pseudopotentials obeying $\sup_{m\,\text{odd}}(1+m)^l|h_m|<\infty$ for every $l>0$.
+
+\emph{Gap/locality energy nullity vs.\ Ward propagation.}---First, using a smooth real window $\chi_L(x)=\chi(x/L)$ and $H_L=\int\chi_L(x)\delta h_x\,\mathrm{d}m(x)$, the neutral gap \textbf{(H1)} and rapid pair locality \textbf{(H4)} give $2g\,\omega(H_L^2)\le\omega([H_L,[H,H_L]])=O(L)$; dividing by $L^2$ enforces zero bulk energy fluctuation $[H]_0=0$ directly from gap and locality. Second, at exact saturation ($w_-=0$), the ordered bulk shear Ward identity \textbf{(H3)} sets $[q_+^2]L_B=0$ and propagates zero bulk variance inductively to every fixed iterated commutator $[B_{\operatorname{ad}_U^n t_H}]_0=0$ ($n=0,1,2,\dots$; each fixed $n$ uses rapid decay without requiring a uniform-in-$n$ bound).
+
+\emph{Filled variance, weighted coercivity, and exact-null classification (Supplemental Lemma~S14.2).}---For a physical relative pair kernel $t=\mathcal W w$ (with Weyl isometry $\mathcal W$) of positive even transfer spin $j$, let $\mathcal V(t)=\|[B_t]_0\|^2$ and let $P_{\rm z}$ project onto the finite-dimensional vacant subspace $\ker\Gamma_{\rm p}$ ($\Gamma_{{\rm p},m}\to\nu^2>0$). Expanding $\mathcal V(t)$ into all $50$ surviving connected cumulant routings isolates explicit quasifree, endpoint, and density terms plus a fixed $j$-independent joint Schwartz smoothing kernel $K(k,p)$. Define the filled positive form $\mathcal V_*(t)=\mathcal V(t)+2(1-\nu)^2\|tP_{\rm z}\|_{\rm HS}^2$ with $\gamma_*=\inf\operatorname{spec}(\Gamma_{\rm p}+P_{\rm z})>0$, and fix a momentum cutoff $\Lambda$ (depending only on $\omega$) before sending $j\to\infty$. With antisymmetrizer $\Pi$, every physical symbol splits orthogonally as $w=\Pi f+h$ ($f$ on $|k|\le\Lambda$, $h$ outside). On $|k|\le\Lambda$, density-pair positivity gives $\mathcal V_*(\mathcal W\Pi f)\ge\tfrac{1}{2}\|\sbar f\|_2^2$; outside, $\mathcal V_*(\mathcal W h)\ge(1-\nu)^2\gamma_*\|h\|_2^2$; and subtracting degree-$3$ $k$-Taylor polynomials in the mixed kernels leaves fixed compact operators whose harmonic-$j$ norms vanish ($\eta_j\to 0$), proving weighted coercivity $\mathcal V_*(\mathcal W w)\ge c(\|\sbar f\|_2^2+\|h\|_2^2)$ ($c>0$) for all $j\ge j_0$. Since $\sbar(k)>0$ for $k\ne 0$, exact-null classification follows: $\mathcal V(t)=0\iff t=tP_{\rm z}$ for every positive even $j\ge j_0$, yielding Eq.~(\ref{finitediff}) on every occupied odd $m$.
+
+\emph{Two distinct uses of $n$ and two-sided variational pinning.}---First, \emph{fixing one large $n$} ($2n\ge j_0$) makes the occupied tail of $h_m$ a polynomial of degree $\le n-1$, which vanishes identically by \textbf{(H4)}, leaving a largest nonzero $h_{m_*}\ne 0$ by \textbf{(H1)}. Second, \emph{varying $n$} at any odd $m\le m_*$ would produce a degree-$d$ polynomial in $n$ [$d=(m_*-m)/2$] with leading term $(-1)^d h_{m_*}/d!\ne 0$, forcing $p_1=\cdots=p_{m_*}=0$. Vacancy of $m=1$ gives $\langle H_{1,Q}\rangle_{\Phi_Q}/M\to p_1=0$. For any rapidly localized neutral Hermitian observable $A_Q$ with $SU(2)$ Haar twirl $W_Q=M\int_{SU(2)}\alpha_u(A_Q)\,\mathrm{d}u$, let $e_Q(s)$ be the central ground energy per orbital of $H_{1,Q}+sW_Q$. Proposition~S8.1(i) supplies a $Q$-independent $|s|<s_*(A)$ with $-C_A s^2\le e_Q(s)-s\langle A_Q\rangle_{\Omega_Q}\le C_A s^2$; pairing its lower bound with the variational upper bound $e_Q(s)\le\langle H_{1,Q}\rangle_{\Phi_Q}/M+s\langle A_Q\rangle_{\Phi_Q}$ for both signs of $s$ gives, for $0<|s|<s_*(A)$,
+\begin{equation}
+ \bigl|\langle A_Q\rangle_{\Phi_Q}-\langle A_Q\rangle_{\Omega_Q}\bigr|
+ \le\frac{\langle H_{1,Q}\rangle_{\Phi_Q}}{M|s|}+C_A|s|.
+ \label{eq:em-select}
+\end{equation}
+Sending $Q\to\infty$ then $s\to 0$ yields $\omega=\omega_0$ locally. Because the unit-$H_1$ seed neutral gap $g_1>0$ enforces $3p_3^0/8\ge g_1 s_4^0>0$, $m=3$ is occupied in $\omega_0$, forcing $m_*=1$, $H=aH_1$ ($a>0$), and $s_6=5/144$.
+\end{document}

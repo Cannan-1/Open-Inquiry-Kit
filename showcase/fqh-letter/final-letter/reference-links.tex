@@ -1,0 +1,34 @@
+% Preserve registered DOIs in BibTeX. Link the corresponding publisher
+% landing page or verified public author version for selected entries.
+\newcommand{\QSixArticleLink}[2]{%
+  \expandafter\def\csname QSixURL@\detokenize{#1}\endcsname{#2}}
+\QSixArticleLink{https://doi.org/10.1103/PhysRevLett.69.953}{https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.69.953}
+\QSixArticleLink{https://doi.org/10.1080/00018739500101566}{https://arxiv.org/pdf/cond-mat/9506066v2}
+\QSixArticleLink{https://doi.org/10.1103/PhysRevB.72.045141}{https://arxiv.org/pdf/cond-mat/0503554v1}
+\QSixArticleLink{https://doi.org/10.1103/PhysRevB.75.195306}{https://arxiv.org/pdf/cond-mat/0701260v1}
+\QSixArticleLink{https://doi.org/10.1103/PhysRevLett.107.116801}{https://arxiv.org/pdf/1106.3375v2}
+\QSixArticleLink{https://doi.org/10.21468/SciPostPhys.16.5.117}{https://arxiv.org/pdf/2304.14991v4}
+\QSixArticleLink{https://doi.org/10.1016/j.aop.2015.02.013}{https://arxiv.org/pdf/1411.3105v3}
+\QSixArticleLink{https://doi.org/10.1103/PhysRevB.41.12838}{https://xgwen.mit.edu/wp-content/uploads/2020/09/cll.pdf}
+\QSixArticleLink{https://doi.org/10.1103/PhysRevB.84.085316}{https://arxiv.org/pdf/1008.0210v2}
+\QSixArticleLink{https://doi.org/10.1103/PhysRevLett.101.010504}{https://arxiv.org/pdf/0805.0332v2}
+\QSixArticleLink{https://doi.org/10.1103/PhysRevResearch.3.023040}{https://arxiv.org/pdf/2101.02213v1}
+\QSixArticleLink{https://doi.org/10.1103/csnn-vjhn}{https://arxiv.org/pdf/2409.10619v2}
+\QSixArticleLink{https://doi.org/10.1103/PhysRevB.110.045143}{https://arxiv.org/pdf/2402.15560v1}
+\QSixArticleLink{https://doi.org/10.1103/PhysRevB.111.115132}{https://arxiv.org/pdf/2410.00165v3}
+\QSixArticleLink{https://doi.org/10.1103/PhysRevB.82.155138}{https://arxiv.org/pdf/1004.3835v2}
+\QSixArticleLink{https://doi.org/10.1103/rxy9-4dr8}{https://arxiv.org/pdf/2411.05076v1}
+\QSixArticleLink{https://doi.org/10.1103/PhysRevLett.113.046803}{https://arxiv.org/pdf/1402.1531v2}
+\QSixArticleLink{https://doi.org/10.1103/PhysRevLett.118.206602}{https://arxiv.org/pdf/1612.07799v1}
+\QSixArticleLink{https://doi.org/10.1103/PhysRevLett.123.146801}{https://arxiv.org/pdf/1904.12231v1}
+\QSixArticleLink{https://doi.org/10.1103/PhysRevX.7.041032}{https://arxiv.org/pdf/1705.06739v3}
+\newcommand{\QSixLinkedCitation}[2]{%
+  \ifcsname QSixURL@\detokenize{#1}\endcsname
+    \edef\QSixResolvedURL{\csname QSixURL@\detokenize{#1}\endcsname}%
+    \expandafter\QSixOriginalHref\expandafter{\QSixResolvedURL}{#2}%
+  \else
+    \QSixOriginalHref{#1}{#2}%
+  \fi}
+\AddToHook{env/thebibliography/begin}{%
+  \let\QSixOriginalHref\href
+  \let\href\QSixLinkedCitation}

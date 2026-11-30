@@ -1,0 +1,28 @@
+{
+  "record": {
+    "assumptions": "Equal group size and equal observation weights. Divide each sum of squares by its population size. Group size is finite and at least two. An infinite endpoint would mean arbitrarily large finite observations/variances.",
+    "authorization": "problem-card.md. Current installed executor is authorized to work in this project only; no network, posting, or external edits. Changes to hard conditions or resources are the author's decision.",
+    "budget": "Ten small CPU cases total, zero used, two reserved for independent checking.",
+    "evidence": [
+      {
+        "path": "problem-card.md",
+        "sha256": "664028fb7d05608b9099febf20636a3b3f9ebbe92b8ab9c86f7ba9ee210e26a5"
+      },
+      {
+        "path": "plan.md",
+        "sha256": "4b0e8607acb8709815e06b0cf4ea35638ce31a13cdf6a4202855ab391ccd4ba6"
+      }
+    ],
+    "failed": "尚无失败路线",
+    "jobs": "无",
+    "next": "Use the two exact rational cases specified in plan.md at d=0 and d=4; retain inputs, output and interpretation.",
+    "obstacle": "Does relative translation of one group change pooled variance at fixed within-group variance?",
+    "parent_sha256": null,
+    "problem": "Find the exact attainable population variance of two equal-size groups of finite real observations, each with population variance 1. See problem-card.md.",
+    "schema": 2,
+    "sequence": 1,
+    "status": "OPEN",
+    "utc": "2026-11-30T03:43:30.740407+00:00"
+  },
+  "sha256": "348a652513d9b91913e208c49e5be353502569a6d08861afaff4706072b4fae7"
+}

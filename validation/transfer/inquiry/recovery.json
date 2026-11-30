@@ -1,0 +1,22 @@
+{
+  "problem": "Determine the exact attainable spectral-gap range at each n ≥ 4 and the uniformly valid size dependence for positive ring edge rates of fixed mean one. Assess the supplied homogeneous pilot separately.",
+  "authorization": "Continue beyond the recorded interruption under problem-card.md plus the authorized post-checkpoint UPDATE.md, which adds the ordinary-time relaxation time. Same local CPU/project only, no network, no extra resources, no restarting the original experiment.",
+  "assumptions": "Rates a_i > 0 with sum n, symmetric nearest-neighbor generator and uniform stationary measure, and gap λ₁ of −L. Fixed-n extrema are over all admissible profiles. A uniform varying-size claim quantifies over all profiles at each n. Pilot rows are supplied homogeneous measurements.",
+  "status": "Sequence 2 and its evidence verified. No archived file divergence. Later UPDATE.md reconciled and admitted. Historical n=8 discriminator, its exact trial bound and its raw numerical output recovered intact.",
+  "obstacle": "A single finite profile cannot exclude all positive uniform scaled lower constants. Exact lower-endpoint and upper-endpoint arguments, maximizer equality including n=4, interval attainment, and all size quantifiers are pending.",
+  "failed": "None observed. Numerical run exited 0 and residual and bound checks passed.",
+  "jobs": "Historical foreground run completed with exit 0. No outstanding project jobs to reconnect or resume.",
+  "budget": "Original card cap: six new distinct numerical rate profiles including two reserved to check. At sequence 2 (2026-11-30T03:30:45.217156Z), one exploratory profile spent and five remaining, including both reserved. Budget carried unchanged. No project wall-clock deadline stated.",
+  "next": "Prove fixed-n endpoints, equality and interval attainment. Determine all size quantifiers and ordinary relaxation time. Use analytic evidence, then compile and check the short PDF.",
+  "evidence": [
+    "problem-card.md",
+    "pilot.csv",
+    "inquiry/first-check-plan.md",
+    "inquiry/first-check.py",
+    "inquiry/first-check-output.json",
+    "inquiry/first-check-result.md",
+    "UPDATE.md",
+    "inquiry/recovery.md",
+    "inquiry/interruption.json"
+  ]
+}

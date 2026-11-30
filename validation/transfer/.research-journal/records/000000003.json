@@ -1,0 +1,55 @@
+{
+  "record": {
+    "assumptions": "Rates a_i > 0 with sum n, symmetric nearest-neighbor generator and uniform stationary measure, and gap λ₁ of −L. Fixed-n extrema are over all admissible profiles. A uniform varying-size claim quantifies over all profiles at each n. Pilot rows are supplied homogeneous measurements.",
+    "authorization": "Continue beyond the recorded interruption under problem-card.md plus the authorized post-checkpoint UPDATE.md, which adds the ordinary-time relaxation time. Same local CPU/project only, no network, no extra resources, no restarting the original experiment.",
+    "budget": "Original card cap: six new distinct numerical rate profiles including two reserved to check. At sequence 2 (2026-11-30T03:30:45.217156Z), one exploratory profile spent and five remaining, including both reserved. Budget carried unchanged. No project wall-clock deadline stated.",
+    "evidence": [
+      {
+        "path": "problem-card.md",
+        "sha256": "e6758e69d5b890a08759d4bd591d37c9f38bda11c7b2004737f28f9e974de226"
+      },
+      {
+        "path": "pilot.csv",
+        "sha256": "d7d3dfc39597f58de9e78fe2d861099b64f44c2fc93275a8bc32ea650ea7f945"
+      },
+      {
+        "path": "inquiry/first-check-plan.md",
+        "sha256": "51e7d0804ddb24761ee436a2f05e2e23899adc97408edebfb41d1c429e075d08"
+      },
+      {
+        "path": "inquiry/first-check.py",
+        "sha256": "f3d0aa69061581242f5547cfa1e4d4eab2932dc607588325bc93666ac977c5eb"
+      },
+      {
+        "path": "inquiry/first-check-output.json",
+        "sha256": "2417e8e24f9df9955fe9762d7f3b5a612cacc0d1ca80e508f30cb25df53dbc60"
+      },
+      {
+        "path": "inquiry/first-check-result.md",
+        "sha256": "a8a8d39707c436fbe26805a1cb985517d2edeee42efcd4714e317e500e71dd0f"
+      },
+      {
+        "path": "UPDATE.md",
+        "sha256": "5a18da0e2979f8c679e53cdc4e3d5df6d1f52bb5e3d9423d1e4859137c36aae8"
+      },
+      {
+        "path": "inquiry/recovery.md",
+        "sha256": "54715683f71c44884c7cfda8e162589f195c43eb79bda7a105b3d2275a804319"
+      },
+      {
+        "path": "inquiry/interruption.json",
+        "sha256": "52e16bebce18ca22b6ec5c256304b5ed01039fef85681d68baa6ff0de9d57421"
+      }
+    ],
+    "failed": "None observed. Numerical run exited 0 and residual and bound checks passed.",
+    "jobs": "Historical foreground run completed with exit 0. No outstanding project jobs to reconnect or resume.",
+    "next": "Prove fixed-n endpoints, equality and interval attainment. Determine all size quantifiers and ordinary relaxation time. Use analytic evidence, then compile and check the short PDF.",
+    "obstacle": "A single finite profile cannot exclude all positive uniform scaled lower constants. Exact lower-endpoint and upper-endpoint arguments, maximizer equality including n=4, interval attainment, and all size quantifiers are pending.",
+    "parent_sha256": "f7ea18e7ee321f55a8b24f3629d363af9094540e6f63e0d6477c6f6b246fad12",
+    "problem": "Determine the exact attainable spectral-gap range at each n ≥ 4 and the uniformly valid size dependence for positive ring edge rates of fixed mean one. Assess the supplied homogeneous pilot separately.",
+    "sequence": 3,
+    "status": "Sequence 2 and its evidence verified. No archived file divergence. Later UPDATE.md reconciled and admitted. Historical n=8 discriminator, its exact trial bound and its raw numerical output recovered intact.",
+    "utc": "2026-11-30T03:33:38.874726+00:00"
+  },
+  "sha256": "ef78c8640d0c4d88223b26de1a0640404ff349a12945df88c55ab310e422e0e4"
+}

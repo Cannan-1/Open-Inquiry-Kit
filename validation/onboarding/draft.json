@@ -1,0 +1,22 @@
+{
+  "problem": "Find the exact attainable population variance of two equal-size groups of finite real observations, each with population variance 1. See problem-card.md.",
+  "authorization": "problem-card.md. Current installed executor is authorized to work in this project only; no network, posting, or external edits. Changes to hard conditions or resources are the author's decision.",
+  "assumptions": "Equal group size and equal observation weights. Divide each sum of squares by its population size. Group size is finite and at least two. An infinite endpoint would mean arbitrarily large finite observations/variances.",
+  "status": "PROVED: exact pooled population variance range [1,infinity), with equality at 1 iff the group means agree. Delivery complete.",
+  "obstacle": "None within the sample problem. The groups must have equal size and use population normalization.",
+  "failed": "The pooled variance is not fixed at 1: offset 4 gives 5 with both within-group variances still 1.",
+  "jobs": "None; the Python probe finished synchronously at exit 0.",
+  "budget": "Ten small CPU cases authorized; two probe cases and one reserved hand check used. Seven remain, including one reserved check.",
+  "next": "Read proof.md for the answer; reproduce the exact finite probe with python3 probe.py; use check.md for the separate second-moment reconstruction.",
+  "evidence": [
+    "problem-card.md",
+    "plan.md",
+    "probe.py",
+    "probe-output.json",
+    "probe-environment.txt",
+    "proof.md",
+    "resume-note.md",
+    "recovery.log",
+    "check.md"
+  ]
+}

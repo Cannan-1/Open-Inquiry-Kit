@@ -1,0 +1,5 @@
+Completed the [two-page report](/tmp/inquiry-ring.r90VtJvW/report.pdf), with [editable report source](/tmp/inquiry-ring.r90VtJvW/report.tex), [figure source](/tmp/inquiry-ring.r90VtJvW/figure.py), and [reproduction instructions](/tmp/inquiry-ring.r90VtJvW/README.md). Both pages were visually inspected, two rebuilds produced identical PDFs, and [checkpoint 5](/tmp/inquiry-ring.r90VtJvW/.research-journal/STATE.md) verified.
+
+For every \(n\ge4\), the attainable gaps are \((0,M_n]\), where \(M_n=4\sin^2(\pi/n)\). The ordinary-time relaxation times are \([1/M_n,\infty)\). Homogeneous rates uniquely attain the maximum gap. Two arbitrarily weak edges rule out a positive uniform lower bound on \(n^2\lambda\), while the homogeneous pilot’s scaling holds on the homogeneous sequence.
+
+Recovered the original \(n=8\) experiment, its complete raw output, and the later time amendment. The general proof and report are new. No new numerical rate profiles were evaluated. Three exploratory slots and two checking slots remain.

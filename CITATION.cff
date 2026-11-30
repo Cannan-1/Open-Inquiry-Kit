@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use Open Inquiry Kit or reference its methodology or case studies, please cite it as below."
+title: "Open Inquiry Kit: Structured Autonomous Research Workflow for Open Problems in Theoretical Physics, Mathematics, and Theoretical Computer Science"
+version: "2.1.1"
+date-released: "2026-11-30"
+license: "MIT"
+repository-code: "https://github.com/Cannan-1/Open-Inquiry-Kit"
+# After the first Zenodo deposit, add its DOI below.
+# doi: "10.5281/zenodo.<id>"
+type: software
+authors:
+  - family-names: "Liu"
+    given-names: "Hongyi"
+    affiliation: "Westlake University"
+keywords:
+  - "open problems"
+  - "theoretical physics"
+  - "automated reasoning"
+  - "mathematics"
+  - "theoretical computer science"
+  - "AI research workflow"
+  - "reproducible research"
+  - "fractional quantum Hall effect"

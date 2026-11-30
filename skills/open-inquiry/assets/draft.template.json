@@ -1,0 +1,14 @@
+{
+  "problem": "State the exact quantified claim and authorized object class in one sentence.",
+  "authorization": "Per problem-card.md; this project directory only; do not relax hard conditions.",
+  "assumptions": "Fixed conventions, normalizations, quantifier scope, and any explicit extra hypotheses.",
+  "status": "OPEN",
+  "obstacle": "Sharpest unclosed logical gap or live competing explanations.",
+  "failed": "none observed",
+  "jobs": "none observed",
+  "budget": "Original total budget, spent, remaining, audit/delivery reserve, and deadline (or none stated).",
+  "next": "Single concrete next discriminating test (or bounded exploratory derivation with explicit cap).",
+  "evidence": [
+    "problem-card.md"
+  ]
+}

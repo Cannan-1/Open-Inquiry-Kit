@@ -1,0 +1,64 @@
+[
+  {
+    "offset": 0,
+    "groups": [
+      {
+        "observations": [
+          -1,
+          1
+        ],
+        "mean": "0",
+        "population_variance": "1"
+      },
+      {
+        "observations": [
+          -1,
+          1
+        ],
+        "mean": "0",
+        "population_variance": "1"
+      }
+    ],
+    "pooled": {
+      "observations": [
+        -1,
+        1,
+        -1,
+        1
+      ],
+      "mean": "0",
+      "population_variance": "1"
+    }
+  },
+  {
+    "offset": 4,
+    "groups": [
+      {
+        "observations": [
+          -1,
+          1
+        ],
+        "mean": "0",
+        "population_variance": "1"
+      },
+      {
+        "observations": [
+          3,
+          5
+        ],
+        "mean": "4",
+        "population_variance": "1"
+      }
+    ],
+    "pooled": {
+      "observations": [
+        -1,
+        1,
+        3,
+        5
+      ],
+      "mean": "2",
+      "population_variance": "5"
+    }
+  }
+]

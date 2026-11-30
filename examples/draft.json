@@ -1,0 +1,14 @@
+{
+  "problem": "What is the exact attainable range of pooled population variance for two equal-size real datasets each with population variance 1?",
+  "authorization": "Per problem-card.md; local CPU and project directory only; no relaxed hard conditions.",
+  "assumptions": "Equal-size non-empty real sample pairs, each with population variance (1/N) equal to 1.",
+  "status": "OPEN",
+  "obstacle": "Determine whether group-mean separation makes pooled variance unbounded above and whether the lower bound is attained.",
+  "failed": "none observed",
+  "jobs": "none observed",
+  "budget": "At most 10 local CPU runs, 0 spent, 2 reserved for checking; no wall-clock deadline.",
+  "next": "Construct equal-mean and shifted-mean sample pairs of unit variance and evaluate pooled variance.",
+  "evidence": [
+    "problem-card.md"
+  ]
+}

@@ -1,0 +1,14 @@
+__pycache__/
+validation/transfer/inquiry/build/
+*.pyc
+.DS_Store
+Thumbs.db
+*.aux
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+showcase/**/*.log
+validation/transfer/*.log

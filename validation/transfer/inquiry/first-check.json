@@ -1,0 +1,12 @@
+{
+  "problem": "Determine fixed-n achievable gap bounds and the varying-size law for symmetric positive ring edge rates of fixed mean one. Assess the supplied homogeneous pilot.",
+  "authorization": "problem-card.md authorizes local project work only, with a standalone PDF plus one illustration and reproducible evidence. The interruption instruction limits this turn to the first new discriminator and the resulting checkpoint. No external access and no final PDF yet.",
+  "assumptions": "Integer n ≥ 4, cyclic site indices, real a_i > 0 with sum n, symmetric generator, uniform stationary measure and spectral gap of −L. Distinguish measured homogeneous behavior from exact and uniform conclusions.",
+  "status": "Question and first discriminator recorded before evaluation. General proof and delivery pending.",
+  "obstacle": "No general lower-endpoint construction, upper extremal proof, or interval attainment argument has been established in this project.",
+  "failed": "None observed.",
+  "jobs": "None running.",
+  "budget": "Original budget in problem-card.md is six new distinct numerical profiles, including two held for checking. Zero used, four exploratory available, two reserved. Three supplied pilot rows do not count. Local CPU only; no wall-clock deadline stated.",
+  "next": "Evaluate the single documented n=8 bottleneck profile and compare its measured relaxation to the supplied homogeneous n=8 value and the exact block Rayleigh quotient.",
+  "evidence": ["problem-card.md", "pilot.csv", "inquiry/first-check-plan.md"]
+}

@@ -1,0 +1,133 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,microtype,xcolor}
+
+\definecolor{heading}{HTML}{154E62}
+\definecolor{quiet}{HTML}{415563}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\pagestyle{plain}
+
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{heading}#1}\par\nobreak}
+\newcommand{\M}{M_n}
+
+\begin{document}
+{\huge\bfseries Relaxation on a weighted ring\par}
+\vspace{3pt}
+{\large\color{quiet}Exact bounds at fixed mean hopping rate\par}
+\vspace{5pt}
+
+A particle jumps across edge $(j,j+1\bmod n)$ at rate $a_j>0$ in either
+direction. There are $n\ge4$ sites and $\sum_j a_j=n$. Let $\lambda$
+be the smallest positive eigenvalue of the negative continuous-time
+generator. Its reciprocal $\tau$ is the e-folding time of the slowest
+nonstationary mode.
+
+\heading{Exact achievable ranges}
+Set $\M=4\sin^2(\pi/n)$. The exact attainable ranges are
+\[
+  0<\lambda\le \M,\qquad
+  \frac{1}{\M}\le \tau <\infty .
+\]
+Only the homogeneous ring, $a_j=1$ for all $j$, attains the largest gap
+and the shortest time. For a mean rate of one per time unit, the times
+shown are in ordinary elapsed time units. If the same profiles are
+rescaled to mean rate $r$ per time unit, all gaps are multiplied by $r$
+and all times divided by $r$.
+
+\begin{center}
+\includegraphics[width=0.96\linewidth]{gap-envelope.pdf}
+\end{center}
+\vspace{-6pt}
+{\small\textbf{Figure 1.} Each shaded bar covers the exact attainable
+scaled gaps up to its endpoint at an integer size. Open circles on the
+baseline mark the unattained zero infimum. The supplied homogeneous
+pilot follows the upper envelope. The diamond is the previously recorded
+$n=8$ bottleneck measurement. The plotted upper endpoints come from the
+closed-form formula.\par}
+
+\heading{What the pilot establishes}
+The homogeneous gaps supplied at $n=6,8,12$ are $1$, $0.5857864376269$
+and $0.26794919243112$. They agree with $\M$ to their displayed precision.
+At the same size and mean as the $n=8$ control, a profile with two
+opposite edges at $0.01$ and the other six at $1.33$ has recorded gap
+$0.00996240654634$, about one fifty-ninth of the control gap. The
+corresponding times are about $100.38$ and $1.71$ time units,
+respectively. A two-block trial gives an independent exact upper
+bound of $0.01$ for the bottleneck gap.
+
+In the full class, $0<n^2\lambda\le n^2\M<4\pi^2$, with infimum zero at
+each size. The homogeneous sequence attains the envelope, which rises
+from $32$ at $n=4$ to the limit $4\pi^2$. Its positive scaled lower bound
+does not extend to the full class, even at arbitrarily large sizes.
+The shortest achievable time grows as $n^2/(4\pi^2)$, and $\tau/n^2$
+has no finite upper bound.
+
+\newpage
+
+\heading{Proof of the sharp upper endpoint}
+Write $H=-L$, where
+\[
+  (Lf)_j = a_j(f_{j+1}-f_j)+a_{j-1}(f_{j-1}-f_j).
+\]
+Symmetry makes the stationary distribution uniform. The corresponding
+normalization cancels in the Rayleigh quotient, so
+\[
+  \lambda=\min_{\substack{f\ne0\\ \sum_j f_j=0}}
+  \frac{\sum_j a_j|f_{j+1}-f_j|^2}{\sum_j |f_j|^2}.
+  \tag{1}
+\]
+The minimum is positive because all edges have positive rate and only
+constant vectors have zero energy on a connected ring. Complex trial
+vectors give the same minimum since the numerator and denominator
+split into their real and imaginary contributions.
+
+Set $z=\exp(2\pi i/n)$ and use $f_j=z^j$ in (1). Its squared norm is $n$,
+it has zero mean and each squared edge difference is $|z-1|^2=\M$.
+The constraint $\sum_j a_j=n$ makes its quotient exactly $\M$. At
+homogeneous rates the Fourier eigenvalues are $4\sin^2(\pi m/n)$ for
+$m=0,\ldots,n-1$, with gap $\M$.
+
+If $\lambda=\M$, the trial vector minimizes (1) and must be a gap
+eigenvector. The component equation divided by $f_j$ gives
+\[
+  a_j(1-z)+a_{j-1}(1-z^{-1})=\M.
+\]
+The imaginary part is $(a_{j-1}-a_j)\sin(2\pi/n)=0$. The sine is nonzero
+for every $n\ge4$, including $n=4$, and the fixed mean now forces all
+$a_j=1$.
+
+\heading{Two weak edges give the full interval}
+Split the ring into consecutive blocks of sizes $k=\lfloor n/2\rfloor$
+and $\ell=n-k$. Set the two boundary rates to $\varepsilon\in(0,1]$
+and each of the remaining rates to $(n-2\varepsilon)/(n-2)$. The
+rates are positive and sum to $n$ for either parity. The trial vector
+equal to $1/k$ and $-1/\ell$ on the respective blocks has zero mean.
+Its only energy comes from the two boundaries. Equation~(1) gives
+\[
+  \lambda \le
+  \frac{2\varepsilon(1/k+1/\ell)^2}{1/k+1/\ell}
+  =\frac{2\varepsilon n}{k\ell}.
+  \tag{2}
+\]
+Thus each fixed $n$ has gap infimum zero, with weak exchange between
+the two blocks. Positivity at every admissible profile excludes
+attainment of zero.
+
+The gap is continuous in the edge rates. Indeed, the change in (1)
+on any mean-zero unit vector is bounded by
+$4\max_j|a_j-b_j|$ when rates change from $a$ to $b$, using
+$\sum_j |f_{j+1}-f_j|^2\le4\sum_j |f_j|^2$. The same bound holds for the
+minima. The family in (2) reaches $\M$ at $\varepsilon=1$ and its gaps
+approach zero as $\varepsilon\downarrow0$. By continuity it realizes
+every intermediate gap. Taking reciprocals gives the time range.
+
+\heading{How the size can vary}
+The envelope $n^2\M=4\pi^2[\sin(\pi/n)/(\pi/n)]^2$ increases to $4\pi^2$
+because $\sin x/x$ decreases in $x\in(0,\pi/4]$. At each size the
+profile can be chosen independently to realize any allowed gap.
+For example, choosing $\varepsilon=n^{-2}$ in (2) gives
+$\lambda=O(n^{-3})$. Arbitrarily faster decays are also possible by
+choosing smaller positive gaps at each size.
+\end{document}

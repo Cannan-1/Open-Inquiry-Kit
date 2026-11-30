@@ -1,0 +1,14 @@
+{
+  "problem": "合并后的总体方差可在什么范围？",
+  "authorization": "见 problem-card.md；仅本项目。",
+  "assumptions": "两组等权、组内总体方差 1。",
+  "status": "OPEN",
+  "obstacle": "组间信息是否充分？",
+  "failed": "尚无失败路线",
+  "jobs": "无",
+  "budget": "最多十个小算例，已用零，预留两个。",
+  "next": "构造组内方差相同的两组输入，检验合并结果。",
+  "evidence": [
+    "problem-card.md"
+  ]
+}

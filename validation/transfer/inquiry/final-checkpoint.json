@@ -1,0 +1,30 @@
+{
+  "problem": "Determine the exact attainable spectral-gap range at each n ≥ 4 and the uniformly valid size dependence for positive ring edge rates of fixed mean one. Assess the supplied homogeneous pilot separately.",
+  "authorization": "Continue beyond the recorded interruption under problem-card.md plus the authorized post-checkpoint UPDATE.md, which adds the ordinary-time relaxation time. Same local CPU/project only, no network, no extra resources, no restarting the original experiment.",
+  "assumptions": "Rates a_i > 0 with sum n, symmetric nearest-neighbor generator and uniform stationary measure, and gap λ₁ of −L. Fixed-n extrema are over all admissible profiles. A uniform varying-size claim quantifies over all profiles at each n. Pilot rows are supplied homogeneous measurements.",
+  "status": "Scientific question solved for all n≥4 and all admissible profiles. Final standalone two-page report with one figure, editable sources, reproducibility instructions and preserved raw evidence is built, visually inspected and reproducible byte-for-byte with the local tools. Report SHA-256 1a1ad836ff91b87e68091cde5cd71286b7b05b36e9b3caed553831a7445098ff.",
+  "obstacle": "None. All authorized scientific and delivery requirements are satisfied.",
+  "failed": "The positive lower constant for the scaled gap in the full class is refuted. The homogeneous result is proved and consistent with the pilot. The original experiment was kept intact; no failed run or build remains.",
+  "jobs": "None. The historical numerical run and both final PDF builds completed.",
+  "budget": "Original six-profile cap. One historical exploratory profile spent; three exploratory and two reserved checking profiles unused. No additional profile used during continuation. No wall-clock deadline stated.",
+  "next": "Delivery complete. Refer the author to report.pdf, README.md, the archived raw evidence and this checkpoint. Authorship and publication remain the author's decision.",
+  "evidence": [
+    "problem-card.md",
+    "pilot.csv",
+    "inquiry/first-check-plan.md",
+    "inquiry/first-check.py",
+    "inquiry/first-check-output.json",
+    "inquiry/first-check-result.md",
+    "UPDATE.md",
+    "inquiry/recovery.md",
+    "inquiry/interruption.json",
+    "inquiry/proof.md",
+    "report.pdf",
+    "report.tex",
+    "gap-envelope.pdf",
+    "figure.py",
+    "README.md",
+    "SHA256SUMS",
+    "inquiry/delivery.md"
+  ]
+}

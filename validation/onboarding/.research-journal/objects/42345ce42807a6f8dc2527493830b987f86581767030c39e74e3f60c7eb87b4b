@@ -1,0 +1,24 @@
+research journal: missing or stale index: run restore
+Verify before restore exit: 1
+2 2026-11-30T03:43:53.380994+00:00 5aea1ef86ec50eabbd3dd532a148023cb6300af71414f07d3436a1f6e6fe545d
+Restore exit: 0
+2 2026-11-30T03:43:53.380994+00:00 5aea1ef86ec50eabbd3dd532a148023cb6300af71414f07d3436a1f6e6fe545d
+Verify after restore exit: 0
+post-checkpoint candidate: STATE.before-restore.md
+post-checkpoint candidate: recovery.log
+post-checkpoint candidate: resume-note.md
+2 2026-11-30T03:43:53.380994+00:00 5aea1ef86ec50eabbd3dd532a148023cb6300af71414f07d3436a1f6e6fe545d
+Inspect exit: 0
+Compare regenerated index exit: 0
+?? .agents/
+?? .research-journal/
+?? STATE.before-restore.md
+?? draft.json
+?? plan.md
+?? probe-environment.txt
+?? probe-output.json
+?? probe.py
+?? problem-card.md
+?? proof.md
+?? recovery.log
+?? resume-note.md
