@@ -1,0 +1,1 @@
+Authorized post-checkpoint amendment: include the slowest relaxation time in ordinary time units in the final answer. The original profile budget and reserve, no network, and all original inputs remain in force. Do not restart the experiment.
