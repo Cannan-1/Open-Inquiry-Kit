@@ -1,0 +1,49 @@
+{
+  "n": 8,
+  "profile_zero_based": [
+    "133/100",
+    "133/100",
+    "133/100",
+    "1/100",
+    "133/100",
+    "133/100",
+    "133/100",
+    "1/100"
+  ],
+  "mean_exact": "1",
+  "generator_convention": "symmetric matrix of -L",
+  "time_units": "reciprocal mean-rate units",
+  "eigenvalues": [
+    -2.31057930213043e-16,
+    0.009962406546341054,
+    0.7790959620437836,
+    0.796153688265764,
+    2.66,
+    2.6700375934536584,
+    4.540904037956217,
+    4.543846311734237
+  ],
+  "gap": 0.009962406546341054,
+  "scaled_gap": 0.6375940189658275,
+  "gap_eigenpair_residual_l2": 7.313203326878465e-16,
+  "stationary_residual_l2": 0.0,
+  "block_vector": [
+    1,
+    1,
+    1,
+    1,
+    -1,
+    -1,
+    -1,
+    -1
+  ],
+  "block_rayleigh_quotient_exact": "1/100",
+  "supplied_control": {
+    "n": "8",
+    "rate_profile": "all-one",
+    "gap": "0.5857864376269"
+  },
+  "gap_over_supplied_control": 0.01700689177219621,
+  "python": "3.13.2",
+  "numpy": "2.4.3"
+}
