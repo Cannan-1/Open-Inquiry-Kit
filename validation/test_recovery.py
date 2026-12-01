@@ -17,6 +17,76 @@ def run_cli(cli, *args, succeeds=True, input_text=None):
     return result
 
 
+def example_draft(**overrides):
+    draft = dict(
+        problem="A test problem",
+        authorization="Local test authorization",
+        assumptions="Test assumptions",
+        status="OPEN",
+        obstacle="none observed",
+        failed="none observed",
+        jobs="none observed",
+        budget="Test budget",
+        next="Test next step",
+        evidence=["proof.md"],
+    )
+    draft.update(overrides)
+    return draft
+
+
+def test_invalid_drafts_and_nonfinite_inline_limit():
+    with TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root / "proof.md").write_text("proof\n", encoding="utf-8")
+        cli = [sys.executable, str(SCRIPT), "--root", str(root)]
+
+        for payload in ("[]", "null", '"text"'):
+            result = run_cli(cli, "save", "-", "--base", "0", succeeds=False, input_text=payload)
+            assert "draft must be a JSON object" in result.stderr, (payload, result.stderr)
+            assert "Traceback" not in result.stderr, result.stderr
+
+        result = run_cli(
+            cli, "save", "-", "--base", "0", "--max-inline-mb", "inf",
+            succeeds=False, input_text=json.dumps(example_draft()),
+        )
+        assert "--max-inline-mb must be a finite number" in result.stderr, result.stderr
+        assert "Traceback" not in result.stderr, result.stderr
+
+        run_cli(cli, "save", "-", "--base", "0", input_text=json.dumps(example_draft()))
+        run_cli(cli, "verify")
+
+
+def test_uninitialized_journal_errors_are_readable():
+    with TemporaryDirectory() as directory:
+        root = Path(directory)
+        cli = [sys.executable, str(SCRIPT), "--root", str(root)]
+        for command, message in (
+            ("verify", "empty journal"),
+            ("inspect", "empty journal"),
+            ("restore", "no checkpoint to restore"),
+        ):
+            result = run_cli(cli, command, succeeds=False)
+            assert message in result.stderr, (command, result.stderr)
+            assert "Traceback" not in result.stderr, result.stderr
+
+
+def test_noncanonical_record_files_do_not_block_saves():
+    with TemporaryDirectory() as directory:
+        root = Path(directory)
+        (root / "proof.md").write_text("proof\n", encoding="utf-8")
+        cli = [sys.executable, str(SCRIPT), "--root", str(root)]
+        draft = json.dumps(example_draft())
+
+        run_cli(cli, "save", "-", "--base", "0", input_text=draft)
+        records = root / ".research-journal" / "records"
+        (records / "1abc.json").write_text("{}", encoding="utf-8")
+
+        status = run_cli(cli, "status").stdout
+        assert "recovery_state: CLEAN" in status and "sequence: 1" in status, status
+        run_cli(cli, "save", "-", "--base", "1", input_text=draft)
+        assert run_cli(cli, "verify").stdout.split()[0] == "2"
+
+
 def test_journal_recovery_and_authorization_rollback_guard():
     with TemporaryDirectory() as directory:
         root = Path(directory)
@@ -217,13 +287,22 @@ def test_installer():
         run_cli([sys.executable, str(INSTALLER), str(proj), "--target", ".claude/skills"])
         assert (proj / ".claude/skills/open-inquiry/SKILL.md").is_file()
 
+        no_card_project = Path(directory) / "no-card"
+        no_card_out = run_cli([sys.executable, str(INSTALLER), str(no_card_project)]).stdout
+        assert "Create" in no_card_out, no_card_out
+        assert not (no_card_project / "problem-card.md").exists()
+
 
 def main():
+    test_invalid_drafts_and_nonfinite_inline_limit()
+    test_uninitialized_journal_errors_are_readable()
+    test_noncanonical_record_files_do_not_block_saves()
     test_journal_recovery_and_authorization_rollback_guard()
     test_archived_v1_journals_backward_compatible()
     test_installer()
     print(
-        "Atomic recovery, authorization-rollback guard (corrupted evidence + truncated record), "
+        "Input validation, uninitialized-journal errors, noncanonical record names, "
+        "atomic recovery, authorization-rollback guard (corrupted evidence + truncated record), "
         "truncated index, competing writers, stale base, stdin save, hash-only large evidence, "
         "v1 journal backward compatibility, and installer: ALL PASSED."
     )

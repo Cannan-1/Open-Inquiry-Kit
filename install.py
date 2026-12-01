@@ -94,7 +94,11 @@ def install(project, target_subdir=".agents/skills", with_card=False, upgrade=Fa
             print(f"Created problem card template: {card_dest}")
 
     print("\nNext steps:")
-    print(f"  1. Edit {project_root / 'problem-card.md'} with your open problem, hard conditions, and budget.")
+    card = project_root / "problem-card.md"
+    if card.exists():
+        print(f"  1. Edit {card} with your open problem, hard conditions, and budget.")
+    else:
+        print(f"  1. Create {card} from the installed template: {dest / 'assets' / 'problem-card.template.md'}")
     print(f"  2. cd {project_root}")
     print("  3. Launch Codex CLI (`codex`, verified runtime) or your path-compatible client and send:")
     print("     /goal Use $open-inquiry to investigate and deliver per problem-card.md. Begin execution.")

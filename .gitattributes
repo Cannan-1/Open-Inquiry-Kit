@@ -1,0 +1,4 @@
+# SHA256SUMS and archived checkpoint evidence depend on exact file bytes.
+# Keep text files checked out with LF on every platform, including Windows
+# clones with core.autocrlf=true.
+* text=auto eol=lf
