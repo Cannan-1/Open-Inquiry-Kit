@@ -123,6 +123,15 @@ def is_valid_hex64(value):
     return isinstance(value, str) and len(value) == 64 and all(c in "0123456789abcdef" for c in value)
 
 
+def record_sequence(path):
+    """Return the sequence encoded by a canonical record filename, else None."""
+    stem = path.stem
+    if not (stem.isascii() and stem.isdigit()):
+        return None
+    sequence = int(stem)
+    return sequence if f"{sequence:09d}" == stem else None
+
+
 def read_record(journal, path):
     envelope = json.loads(path.read_bytes())
     record = envelope["record"]
@@ -152,7 +161,9 @@ def inspect_records(journal):
     records_dir = journal / "records"
     if not records_dir.is_dir():
         return None, None, [], []
-    history = sorted(records_dir.glob("[0-9]*.json"), reverse=True)
+    history = [path for path in records_dir.iterdir()
+               if path.is_file() and record_sequence(path) is not None]
+    history.sort(key=record_sequence, reverse=True)
     skipped = []
     for path in history:
         try:
@@ -235,9 +246,13 @@ def load_draft(root, draft_arg):
         raw = sys.stdin.buffer.read()
         if not raw.strip():
             raise ValueError("empty draft on stdin")
-        return json.loads(raw)
-    draft_path = draft_arg if draft_arg.is_absolute() else root / draft_arg
-    return json.loads(draft_path.read_bytes())
+        draft = json.loads(raw)
+    else:
+        draft_path = draft_arg if draft_arg.is_absolute() else root / draft_arg
+        draft = json.loads(draft_path.read_bytes())
+    if not isinstance(draft, dict):
+        raise ValueError("draft must be a JSON object")
+    return draft
 
 
 def run(args):
@@ -278,6 +293,9 @@ def run(args):
                 print(f"status: {record['status']}")
                 print(f"next: {record['next']}")
             return
+
+    if args.command != "save" and not (root / ".research-journal").is_dir():
+        raise ValueError("no checkpoint to restore" if args.command == "restore" else "empty journal")
 
     with locked(root, args.command == "save") as journal:
         record, key, history, skipped = inspect_records(journal)
@@ -325,7 +343,10 @@ def run(args):
             paths = draft.get("evidence")
             if not isinstance(paths, list) or not paths:
                 raise ValueError("provide a list of evidence paths")
-            max_inline_bytes = int(args.max_inline_mb * 1024 * 1024)
+            try:
+                max_inline_bytes = int(args.max_inline_mb * 1024 * 1024)
+            except (OverflowError, ValueError):
+                raise ValueError("--max-inline-mb must be a finite number") from None
             if max_inline_bytes < 0:
                 raise ValueError("--max-inline-mb must be non-negative")
             evidence = []
@@ -352,7 +373,7 @@ def run(args):
                         raise ValueError(f"evidence changed during save: {rel}")
                     store_object(journal / "objects" / obj, obj, data)
                     evidence.append({"path": relative.as_posix(), "sha256": obj})
-            last = max((int(p.stem) for p in history), default=0)
+            last = max((record_sequence(p) for p in history), default=0)
             record = {name: draft[name] for name in FIELDS}
             record.update(schema=2, sequence=last + 1, parent_sha256=key, evidence=evidence,
                           utc=datetime.now(timezone.utc).isoformat(timespec="microseconds"))
