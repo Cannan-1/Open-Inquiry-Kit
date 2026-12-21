@@ -107,7 +107,7 @@ python3 install.py ../my-inquiry --with-card --lang zh
 | 阶段 | 随附文件 | 核心科学产出 |
 |---|---|---|
 | **阶段 1：v2.1.1 自主直出基线** | [baseline main.pdf](showcase/fqh-letter/baseline-autonomous/main.pdf)（5 页）· [supplement.pdf](showcase/fqh-letter/baseline-autonomous/supplement.pdf)（15 页） | **Open Inquiry Kit v2.1.1**（`GPT-6.2 Astra`）自主直出结果：证明固定双圆剪切权重的等谱准局域反例族（$s_4 = s_4^0 + \epsilon$，$\Delta s_6/R^4 \to \epsilon/24$）与应变空间 $(U,V)$ 伸缩律，同时保持全部对称扇区有限球面能谱完全一致。 |
-| **阶段 2：作者完全重写修订版（2026-12-15）** | 双篇完整可编译 LaTeX（[main.tex](showcase/fqh-letter/final-letter/main.tex)、[supplement.tex](showcase/fqh-letter/final-letter/supplement.tex)、16 个 `sections/*.tex` 与 10 张矢量图）· [main.pdf](showcase/fqh-letter/final-letter/main.pdf)（6 页）· [supplement.pdf](showcase/fqh-letter/final-letter/supplement.pdf)（30 页） | **正文与 30 页补充材料均由作者完全重写并独立核验**：等谱固定剪切族（Secs. S1–S7）、$H_1$ 处普适六阶线性驻定定理（Secs. S8–S9）、正半定三体 $V_R$ 上穿与排斥环状二体 $A_0(R)$ 下弯解析解释前人数值（Secs. S10–S12）、精确饱和径向二体条件刚性及新增**高斯屏蔽库仑势排除定理** $s_4 > 1/12$（Sec. S14）、实空间计数窗口（Sec. S13）、有限球面弦长/测地检验（Sec. S15）与密度对孔径探测（Sec. S16）。 |
+| **阶段 2：作者完全重写修订版（2026-12-21）** | [main.pdf](showcase/fqh-letter/final-letter/main.pdf)（6 页）· [supplement.pdf](showcase/fqh-letter/final-letter/supplement.pdf)（30 页）——作者自写修订版，仅收录编译 PDF（LaTeX 源码不随包发布） | **正文与 30 页补充材料均由作者完全重写并独立核验**：等谱固定剪切族（Secs. S1–S7）、$H_1$ 处普适六阶线性驻定定理（Secs. S8–S9）、正半定三体 $V_R$ 上穿与排斥环状二体 $A_0(R)$ 下弯解析解释前人数值（Secs. S10–S12）、精确饱和径向二体条件刚性及新增**高斯屏蔽库仑势排除定理** $s_4 > 1/12$（Sec. S14）、实空间计数窗口（Sec. S13）、有限球面弦长/测地检验（Sec. S15）与密度对孔径探测（Sec. S16）。 |
 
 ### 2. 迁移研究与自动化场景验证
 
