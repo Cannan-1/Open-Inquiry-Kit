@@ -1,5 +1,7 @@
 # Open Inquiry Kit (v3.0.0)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24684471.svg)](https://doi.org/10.5281/zenodo.24684471)
+
 **English (Default)** · [中文文档](README.zh-CN.md) · [User Guide (PDF)](guide/USER_GUIDE.pdf) · [中文指南 (PDF)](guide/开放问题研究使用指南.pdf) · [FQH Letter Showcase](showcase/fqh-letter/) · [Validation](VALIDATION.md) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
 
 **A project-local autonomous research workflow, claim-governance toolkit, and modular scientific publishing skill (`$open-inquiry`)**—designed for analytical derivations, mathematical/algorithmic constructions, theoretical physics, small-scale empirical studies, adversarial novelty positioning, and publication-ready manuscript writing.

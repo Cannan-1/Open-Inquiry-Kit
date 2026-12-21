@@ -1,5 +1,7 @@
 # Open Inquiry Kit（v3.0.0）
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24684471.svg)](https://doi.org/10.5281/zenodo.24684471)
+
 [English](README.md) · **中文文档** · [中文指南 (PDF)](guide/开放问题研究使用指南.pdf) · [English Guide (PDF)](guide/USER_GUIDE.pdf) · [FQH 实战案例](showcase/fqh-letter/) · [验证套件](VALIDATION.zh-CN.md) · [更新日志](CHANGELOG.md) · [MIT 许可](LICENSE)
 
 **项目级开放研究工作流、命题依赖治理与模块化科学出版技能包（`$open-inquiry`）**——面向理论推导、数学/算法构造、理论物理、小规模经验数据分析、对抗性文献定位以及出版级论文写作。
