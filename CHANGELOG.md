@@ -39,6 +39,8 @@ A major architectural release that turns `$open-inquiry` into an end-to-end iter
 ### Changed
 - Streamlined `skills/open-inquiry/SKILL.md` (77 → 46 lines) and rewrote core references (`scoping.md`, `theory.md`, `tests.md`, `audit.md`, `state.md`, `delivery.md`) into tighter, higher-signal instructions.
 - Added lightweight standalone entry paths for manuscript revision and Option C literature positioning without requiring project journal initialization.
+- Corrected symbol collisions and pagination in the self-written FQH PDFs: screening length unified to $\xi_{\rm sc}$ in main Eq. (11), contact-parent coefficient unified to $h_1 H_1$ in SM Table S1 / Theorem S14.1, and SM references repaginated (31 pp.) so [1] Haldane (1983) is no longer an orphan line.
+- Cleaned `validation/transfer/interruption/pre-reader/`: its `SHA256SUMS` now lists only the five redistributed report-subset files, and `figure.py` / `README.md` reference the preserved evidence one level up in `validation/transfer/` (byte-identical inputs), removing stale manifest entries for files never shipped in this directory.
 - Upgraded `tests.md` to separate **Explore**, **Discriminate**, and **Confirm** modes and clarified universal vs. existential refutation criteria.
 - Connected `audit.md` directly to adversarial novelty and priority stress-testing (`profiles/Positioning.md`).
 - Rebuilt English and Chinese User Guides (`guide/USER_GUIDE.pdf`, `guide/开放问题研究使用指南.pdf`) into crisp 4-page editions using the shared discussion-paper renderer (`guide/build.py`).

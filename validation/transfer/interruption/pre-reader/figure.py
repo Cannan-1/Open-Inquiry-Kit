@@ -11,9 +11,11 @@ import matplotlib.pyplot as plt
 
 
 project = Path(__file__).resolve().parent
-with (project / "pilot.csv").open(newline="") as source:
+# The supplied observations and the recorded eigensolver output are preserved
+# one level up in validation/transfer/; this directory ships the report subset.
+with (project.parent / "pilot.csv").open(newline="") as source:
     pilot = [(int(row["n"]), float(row["gap"])) for row in csv.DictReader(source)]
-bottleneck = json.loads((project / "inquiry/first-check-output.json").read_text())
+bottleneck = json.loads((project.parent / "inquiry/first-check-output.json").read_text())
 
 sizes = list(range(4, 25))
 upper = [4 * (n * sin(pi / n)) ** 2 for n in sizes]
