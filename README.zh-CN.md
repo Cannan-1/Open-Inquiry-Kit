@@ -102,12 +102,12 @@ python3 install.py ../my-inquiry --with-card --lang zh
 
 围绕 $\nu = 1/3$ Laughlin 分数量子霍尔相六阶引导中心结构因子猜想（固定四阶剪切 $s_4 \ge 1/12$ 下 $s_6 \le 5/144$），并列收录 **Open Inquiry Kit v2.1.1 自主直出基线**与**作者完全重写的 2026-12-15 修订版正文及补充材料**：
 
-> **AI 使用声明**：早期草稿由 `GPT-6.2 Astra` 在 *Open Inquiry Kit* **v2.1.1** 工作流中辅助生成（归档于 [Zenodo: 10.5281/zenodo.24684472](https://doi.org/10.5281/zenodo.24684472)）。**修订版主文 Letter（[`main.pdf`](showcase/fqh-letter/final-letter/main.pdf)，6 页）与补充材料（[`supplement.pdf`](showcase/fqh-letter/final-letter/supplement.pdf)，30 页）均由作者（Hongyi Liu，西湖大学理学院）重新完全撰写**，新增高斯屏蔽库仑势排除定理、修订全部证明与配图，并独立核验全部代数与有限球面计算；**作者对新版正文与补充材料的全部科学内容承担完全责任**。`GPT-6.2 Sol` 与 `Gemini 4 Neon` 参与了审校、编辑以及核验/绘图脚本修订。本稿未经同行评审，REVTeX `prb` 仅作排版格式使用。
+> **AI 使用声明**：早期草稿由 `GPT-6.2 Astra` 在 *Open Inquiry Kit* **v2.1.1** 工作流中辅助生成（归档于 [Zenodo: 10.5281/zenodo.24684472](https://doi.org/10.5281/zenodo.24684472)）。**修订版主文 Letter（[`main.pdf`](showcase/fqh-letter/final-letter/main.pdf)，6 页）与补充材料（[`supplement.pdf`](showcase/fqh-letter/final-letter/supplement.pdf)，31 页）均由作者（Hongyi Liu，西湖大学理学院）重新完全撰写**，新增高斯屏蔽库仑势排除定理、修订全部证明与配图，并独立核验全部代数与有限球面计算；**作者对新版正文与补充材料的全部科学内容承担完全责任**。`GPT-6.2 Sol` 与 `Gemini 4 Neon` 参与了审校、编辑以及核验/绘图脚本修订。本稿未经同行评审，REVTeX `prb` 仅作排版格式使用。
 
 | 阶段 | 随附文件 | 核心科学产出 |
 |---|---|---|
 | **阶段 1：v2.1.1 自主直出基线** | [baseline main.pdf](showcase/fqh-letter/baseline-autonomous/main.pdf)（5 页）· [supplement.pdf](showcase/fqh-letter/baseline-autonomous/supplement.pdf)（15 页） | **Open Inquiry Kit v2.1.1**（`GPT-6.2 Astra`）自主直出结果：证明固定双圆剪切权重的等谱准局域反例族（$s_4 = s_4^0 + \epsilon$，$\Delta s_6/R^4 \to \epsilon/24$）与应变空间 $(U,V)$ 伸缩律，同时保持全部对称扇区有限球面能谱完全一致。 |
-| **阶段 2：作者完全重写修订版（2026-12-21）** | [main.pdf](showcase/fqh-letter/final-letter/main.pdf)（6 页）· [supplement.pdf](showcase/fqh-letter/final-letter/supplement.pdf)（30 页）——作者自写修订版，仅收录编译 PDF（LaTeX 源码不随包发布） | **正文与 30 页补充材料均由作者完全重写并独立核验**：等谱固定剪切族（Secs. S1–S7）、$H_1$ 处普适六阶线性驻定定理（Secs. S8–S9）、正半定三体 $V_R$ 上穿与排斥环状二体 $A_0(R)$ 下弯解析解释前人数值（Secs. S10–S12）、精确饱和径向二体条件刚性及新增**高斯屏蔽库仑势排除定理** $s_4 > 1/12$（Sec. S14）、实空间计数窗口（Sec. S13）、有限球面弦长/测地检验（Sec. S15）与密度对孔径探测（Sec. S16）。 |
+| **阶段 2：作者完全重写修订版（2026-12-21）** | [main.pdf](showcase/fqh-letter/final-letter/main.pdf)（6 页）· [supplement.pdf](showcase/fqh-letter/final-letter/supplement.pdf)（31 页）——作者自写修订版，仅收录编译 PDF（LaTeX 源码不随包发布） | **正文与 31 页补充材料均由作者完全重写并独立核验**：等谱固定剪切族（Secs. S1–S7）、$H_1$ 处普适六阶线性驻定定理（Secs. S8–S9）、正半定三体 $V_R$ 上穿与排斥环状二体 $A_0(R)$ 下弯解析解释前人数值（Secs. S10–S12）、精确饱和径向二体条件刚性及新增**高斯屏蔽库仑势排除定理** $s_4 > 1/12$（Sec. S14）、实空间计数窗口（Sec. S13）、有限球面弦长/测地检验（Sec. S15）与密度对孔径探测（Sec. S16）。 |
 
 ### 2. 迁移研究与自动化场景验证
 

@@ -39,6 +39,6 @@ python3 validation/test_v3.py
 
 1. **分数量子霍尔效应 Letter 实战（[`showcase/fqh-letter/`](showcase/fqh-letter/README.md)）**
    - **v2.1.1 自主直出基线**：[main.pdf](showcase/fqh-letter/baseline-autonomous/main.pdf)（5 页）与 [supplement.pdf](showcase/fqh-letter/baseline-autonomous/supplement.pdf)（15 页）——**Open Inquiry Kit v2.1.1**（`GPT-6.2 Astra`）自主直出结果，直接证明固定双剪切权重的等谱准局域反例族（$s_4 = s_4^0 + \epsilon$，$\Delta s_6/R^4 \to \epsilon/24$ 及 $(U,V)$ 伸缩律）。
-   - **作者完全重写修订版（2026-12-21）**：6 页 [main.pdf](showcase/fqh-letter/final-letter/main.pdf)、30 页 [supplement.pdf](showcase/fqh-letter/final-letter/supplement.pdf) 编译 PDF——**正文与补充材料均由作者（Hongyi Liu，西湖大学）完全重写、独立核验并承担全部责任**，新增高斯屏蔽库仑势排除定理，并系统涵盖 $H_1$ 六阶线性驻定定理、正三体与排斥环状二体相反静态曲率、精确饱和条件刚性、实空间计数窗口、有限球面检验与密度对孔径探测。自写版本 LaTeX 源码不随包发布。
+   - **作者完全重写修订版（2026-12-21）**：6 页 [main.pdf](showcase/fqh-letter/final-letter/main.pdf)、31 页 [supplement.pdf](showcase/fqh-letter/final-letter/supplement.pdf) 编译 PDF——**正文与补充材料均由作者（Hongyi Liu，西湖大学）完全重写、独立核验并承担全部责任**，新增高斯屏蔽库仑势排除定理，并系统涵盖 $H_1$ 六阶线性驻定定理、正三体与排斥环状二体相反静态曲率、精确饱和条件刚性、实空间计数窗口、有限球面检验与密度对孔径探测。自写版本 LaTeX 源码不随包发布。
 2. **加权环谱隙迁移研究（[`validation/transfer/`](validation/transfer/README.md)）**
    - 两页独立报告（[report.pdf](validation/transfer/report.pdf)）及可编辑源码（[report.tex](validation/transfer/report.tex)、[figure.py](validation/transfer/figure.py)），包含跨会话检查点恢复、`UPDATE.md` 中途修订衔接与冷读改稿记录。
