@@ -1,45 +1,24 @@
-# Formalize Claims, Sources, and Discriminating Theory
+# State the claim and check its reach
 
-## When to Load
+Use when translating a question, importing a result, changing representation or moving from an observation to a broader claim.
 
-Load this module when:
-- Turning a prose question into a formal quantified statement;
-- Running a bounded exploratory derivation to uncover a new mathematical structure or candidate mechanism;
-- Checking whether an external theorem or prior proof applies to your local object;
-- Distinguishing exact equality/attainment from asymptotic approximation; or
-- Designing a probe when two candidate explanations agree on your current observable.
+## Specify the decision
 
-## 1. Pin Down Quantifiers, Limits, and Equality
+- Write a sentence whose truth would answer the question. State its negation in the same terms. Separate constants that can depend on an instance from those that must work uniformly. Specify limit order and equality conventions where relevant.
+- For an empirical inquiry identify the unit, population, comparison, observation window, outcome and estimand. Distinguish what was recorded from what the decision concerns. Make the link to the latter explicit or leave it open. Ask which changes in assignment, measurement or missingness could reverse an inference.
+- Check membership of a proposed witness in the full class before using it. A successful instance proves existence in that class. A sequence approaching a bound supports attainment only if an admissible limiting object exists and preserves both hypotheses and the target value. Proving a sharp supremum can require less.
+- If the task asks for a characterization, check necessity and sufficiency. For a numerical answer check units, endpoint behavior and the exact denominator. Separate an unknown fact about one instance from a provable statement about all instances consistent with the evidence.
 
-1. **Write one exact quantified sentence**: Explicitly separate constants fixed *within each instance* from constants *uniform over the whole object family*, and specify the exact order of limits, scalings, or differentiations.
-2. **Audit class membership before measuring violation**: For any candidate counterexample, verify every admissibility constraint (positivity, symmetry, domain, complexity/resource restriction, normalization) *before* computing the target quantity.
-3. **Separate exact equality from approaching equality**:
-   - For **exact equality** (or exact attainment of a bound), identify the nullspace, constraint, or matched pair of inequalities that forces equality in a single admissible instance.
-   - A sequence of instances approaching equality tests continuity or sharpness of an infimum/supremum; it produces an **equality witness** only if an admissible limit object exists, preserves every hypothesis, and converges in the target observable.
+## Import a result with its conditions
 
-## 2. Verify Primary Literature and Map Hypotheses
+Inspect the primary statement and the relevant argument. Record version and locator, source hypotheses, corresponding local facts, bridge proof and any dependence of constants. A change of normalization, resource model, sampling scheme or domain may break the transfer. An unread source is a lead. A missing bridge leaves the claim OPEN. If an added assumption completes the proof, state that conditional proposition separately.
 
-1. **Read primary text, not secondary summaries**: Search both standard domain terms and equivalent mathematical/physical mechanisms. Inspect the exact theorem statement *and* its proof range; record paper version, section/equation locator, normalization, symmetry/regime sectors, and constant dependencies.
-2. **Record unavailable texts as leads**: Never cite an unread source as verified proof support.
-3. **Build an explicit assumption map** whenever importing an external theorem:
-   - `External hypothesis` -> `Local object/fact` -> `Bridge proof needed` -> `Constant dependencies`
-   - Any unproved bridge leaves the proof **unclosed (`OPEN`)**. Only when the complete proof is closed by explicitly adopting an additional hypothesis as an explicit assumption may the resulting claim be labeled **`CONDITIONAL`** (relative to the original statement).
-4. **Use literature for tools as well as priority**: Look for transferable lemmas, inequalities, or constructions. Protect private/unpublished project text when querying external search engines.
-5. **Self-contained problems**: A direct mathematical proof settles internal validity without a literature search; scope priority/novelty claims strictly to what was actually checked.
+Search by the relation or construction as well as domain terms when authorized. Use verified work for transferable tools and for priority. A self-contained proof can settle the internal question. Novelty needs its own evidence.
 
-## 3. Bounded Structural Exploration & Degeneracy-Breaking Probes
+## Choose a revealing probe
 
-1. **Bounded free derivation**: When no clear mechanism or candidate construction exists yet, allocate an explicit small time/step cap to freely derive reformulations, test ansatz families, or explore new mathematical structures. Once a concrete candidate emerges, switch to a discriminating test before committing larger resources.
-2. **Choose a symmetry-breaking or degeneracy-breaking probe**: When two representations or hypotheses agree on a scalar/control check, pick an observable or test regime where they diverge—for example:
-   - operator ordering, non-diagonal/phase or polarization response, symmetry/charge sector, ensemble, boundary condition, or scale (physics/math);
-   - adversarial instance family, worst-case gadget, or edge-case input distribution (TCS/discrete math).
-3. **Expand full observables in perturbative or asymptotic work**: Include normalization factors, background terms, boundary/contact terms, and parameter-dependent generators. Test the **combined** expression on an exact zero/control model where cancellations are forced by symmetry or identity (so sign errors cannot hide behind nonnegative terms).
+When two accounts agree, find the smallest setting in which their predictions differ. Vary ordering at fixed totals, compare groups inside matched strata, change an input distribution or compare a uniform resource cap with an average. In a perturbative argument expand the whole observable including normalization, boundary terms and moving inputs. Use a control with known behavior that could expose an error.
 
-## 4. Record Failed Routes Cleanly
+For a change of representation, derive the map and state which direction is valid. Check whether every transformed solution corresponds to an admissible original object. If information is lost, characterize what survives. A useful one-sided implication deserves its own statement.
 
-- Keep exact equalities, inequalities, asymptotic estimates, and domain restrictions in separate claims.
-- For every failed proof route, record the exact missing condition that would reopen it (e.g., a uniform tail estimate, a realizability/positivity construction, or a missing tightness reduction).
-
-## Output Contract
-
-Return in `inquiry/`: (1) the formal quantified statement, (2) any primary-source assumption-mapping table with locators, and (3) the discriminating observable, new structural candidate, or explicit gap preventing closure.
+Keep the exact claim, the source map if used, the decisive derivation and the first missing condition in the research files. Use [discovery](discovery.md) for new ideas, [tests](tests.md) for the strength of a check and [persistence](persistence.md) for an obstacle.

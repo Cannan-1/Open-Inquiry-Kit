@@ -1,34 +1,44 @@
-# 实测验收记录与能力边界（v2.1.1）
+# 验证套件与实战案例（Open Inquiry Kit 3.0.0）
 
-[English Validation Ledger (Default)](VALIDATION.md) · **中文验收说明**
+[English](VALIDATION.md) · [中文说明](README.zh-CN.md) · [v3 场景记录](validation/v3/README.md)
 
-本页汇总 `Open Inquiry Kit` 经过实测的能力、真实交付样例、客户端实测区分，以及明确不作担保的边界。
+## 自动化测试套件
 
-## 一、直接阅读真实交付样例
+在解压后的工具包根目录运行以下脚本（仅需 Python 3.10+ 标准库；Windows 下可将 `python3` 替换为 `python`）：
 
-1. **前沿理论物理实战案例（`showcase/fqh-letter/`）**：
-   - **阶段 1（Harness + Skills 自主直出基线）**：[baseline main.pdf](showcase/fqh-letter/baseline-autonomous/main.pdf)（5 页）与 [baseline supplement.pdf](showcase/fqh-letter/baseline-autonomous/supplement.pdf)（15 页）——直接证明同时固定两个手性剪切权重的等谱准局域反例族（$s_4 = s_4^0 + \epsilon$，$\Delta s_6/R^4 \to \epsilon/24$ 及 $(U,V)$ 应变空间伸缩律）。
-   - **阶段 2（人工引导 + 作者人工改写终稿）**：已署名 Letter 独立源码（[final-letter/main.tex](showcase/fqh-letter/final-letter/main.tex)、7 页 [final-letter/main.pdf](showcase/fqh-letter/final-letter/main.pdf)、55 页 [final-letter/supplement.pdf](showcase/fqh-letter/final-letter/supplement.pdf)），新增 $H_1$ 普适六阶驻定定理（Thm. S9.2）、排斥二体径向壳层下弯 $-I_h R^3/12$（Thm. S12.1）、静态三体越界（Thm. S11.1）、精确饱和径向二体条件刚性（Thm. S14.1）、不交计数窗口（Sec. S13）与孔径读数（Sec. S16）。使用模型 `GPT-6.2 Astra`（消耗约 100 美元 Pro 周额度的 50%）；正文已充分经过作者（Hongyi Liu，西湖大学理学院）审阅并人工改写，55 页 SM 仍为 AI 撰写尚未经人工润色；作者对科学内容承担全部责任。
-2. **独立迁移盲测样例（`validation/transfer/`）**：
-   - **两页独立报告**：[validation/transfer/report.pdf](validation/transfer/report.pdf)
-   - **可编辑源码与复现说明**：[report.tex](validation/transfer/report.tex) · [figure.py](validation/transfer/figure.py) · [README.md](validation/transfer/README.md) · [SHA256SUMS](validation/transfer/SHA256SUMS)
-   - **原始有限实验与逐步证明**：[first-check-output.json](validation/transfer/inquiry/first-check-output.json) · [proof.md](validation/transfer/inquiry/proof.md)
-   - **事先冻结的盲测协议**：[validation/PROTOCOL.md](validation/PROTOCOL.md)
+```bash
+python3 validation/check_release.py
+python3 validation/test_recovery.py
+python3 validation/test_v3.py
+```
 
----
+- **[`validation/check_release.py`](validation/check_release.py)**：核对根目录与迁移研究的 `SHA256SUMS` 清单；在隔离临时副本中校验 4 组 v3 项目的检查点、工作文件与命题依赖图；检查只改稿输出，并独立复算有限组合与数值结论（924 种线性/环形平衡二元序列、41 种路由成功率差、货损范围、报警率差及相邻标签排列）。
+- **[`validation/test_recovery.py`](validation/test_recovery.py)**：覆盖索引发布前中断、索引截断、归档证据损坏、检查点记录损坏、并发写入锁、旧基线拒绝、stdin 草稿、大文件纯哈希索引、旧版本日志兼容与安装升级流程。
+- **[`validation/test_v3.py`](validation/test_v3.py)**：覆盖最新记录整份删除（含旧项目授权更新遗失）、`HEAD` 标记损坏 fail-closed、`status`/`audit`/`delivery` 枚举硬校验、`OPEN` 交付必填 `stop_reason`、多层依赖传递失效、8 类畸形图拦截、中文题目卡安装、`--diff` 空跑与技能内部链接完整性。
+- **排版与指南校验**（[`guide/README.md`](guide/README.md)）：在排版环境中运行 `python3 guide/build.py --check`，重编中英文使用指南与中文写作示例（各 4 页），自动核查页边界、字体嵌入、文本提取、书签、页脚、重算矢量图及 108 dpi 逐页渲染一致性。
 
-## 二、客户端实测范围区分
+## 工作流场景快照（`validation/v3/`）
 
-| 客户端 / 环境 | 实测级别 | 实际覆盖的能力 | 尚未验证的部分 |
-|---|---|---|---|
-| **WSL/Linux Codex CLI**（实测版本 `0.172.0`） | **已端到端实测核心链路** | 原生 `app-server` `skills/list` 项目级发现（v2.1.0 复测通过）；`codex exec` 与 `codex exec resume` 独立冷重建及对抗审计；跨上下文磁盘检查点恢复；一次 **9 秒只读** TUI `/goal` 启动加载检查（确认目标创建、技能与题卡读取、预算复述）。 | **短时只读 `/goal` 启动检查不等于完整长程无人值守运行保证**；未在迁移题上实测跨数小时连续自主计算与客户端断线重连。 |
-| **Claude Code / 其他读取 `SKILL.md` 的客户端** | **仅安装路径兼容** | `install.py --target .claude/skills` 等参数可将标准 `SKILL.md` 及配套文件原子安装到对应项目技能目录。 | 原生技能发现、交互目标模式、子代理调用与跨会话恢复**未经本工具包实测**。 |
+五组独立场景覆盖构造性证明、不完整记录反驳、全称不可能证明与深化、开放问题规范交付以及无日志纯改稿：
 
----
+| 场景 | 产出结果 | 留存文件 |
+|---|---|---|
+| [相邻标签](validation/scenarios/ordering.md) | 从失败的周期重复排列转向，构造出 11 个互异相邻对并归纳推广至任意 $k \ge 3$ | [成稿](validation/v3/ordering/deliverables/adjacent-labels.md) · [验证脚本](validation/v3/ordering/inquiry/verify.py) |
+| [汇总记录](validation/scenarios/records.md) | 刻画全部 41 种可行成功率差，并给出足以确定排名的最小三值汇总指标 | [成稿](validation/v3/records/deliverables/routing-comparison.md) |
+| [随机源](validation/scenarios/sampler.md) | 排除所有具有统一最坏有限上限的精确采样程序，并进一步推导平均代价上下界 | [证明](validation/v3/sampler/deliverables/proof-note.md) |
+| [货损记录](validation/scenarios/evidence.md) | 将不可观测的实际货损数保持为 `OPEN`，证明精确范围 8–18 并构造 15/16 相容样例完成交付 | [成稿](validation/v3/evidence/deliverables/shipment-audit.md) · [STATE.md](validation/v3/evidence/.research-journal/STATE.md) |
+| [只改稿](validation/scenarios/revision.md) | 改写摘要、引言、讨论与结论，保留报警率数据并撤回无依据的安全与可靠性断言，不建立研究日志 | [改稿](validation/v3/revision/response.md) · [试读记录](validation/v3/reader.md) |
 
-## 三、已验证能力与边界要点
+## 检查点与依赖图校验架构
 
-- **授权回退防护与双故障注入**：[validation/test_recovery.py](validation/test_recovery.py) 验证了“损坏最新检查点归档证据块”与“截断最新记录 JSON”两类故障注入：`restore` 仅恢复较早科学证据并进入 `RECOVERY_PENDING_CONFIRMATION`，挂起旧 `authorization`/`budget`/`next`，`verify` 保持失败且普通 `save` 被拒，直至重新确认并带 `--confirm-recovery` 保存后恢复 `CLEAN`。
-- **`journal.py verify` 实际校验范围**：校验最新序号记录无更新损坏阻挡、规范 JSON SHA-256、全部 `inline` 归档字节与 `hash-only` 元信息，以及 `STATE.md` 精确一致；**不**比对实时工作区文件（用 `inspect`）、不回溯更早历史记录、不验证科学真伪、外部账户额度或防御本地恶意写入。
-- **隔离编译与双语指南校验**：`showcase/fqh-letter/final-letter/main.tex` 通过隔离目录 `latexmk -pdf` 编译验证（7 页，零未定义引用）；`guide/build.py --check` 校验中英文 PDF 确定性重建、字体嵌入与逐页文本提取；`validation/transfer/SHA256SUMS` 在公开发行包内完整保留并通过 `sha256sum -c SHA256SUMS`。
-- **不作担保的边界**：盲测上下文共享本机文件系统（非操作系统级防串读隔离）；短时 `/goal` 启动验证不担保长程运行；重计算护栏需由宿主机/集群调度器承担；POSIX `journal.py` 需在 WSL/Linux/macOS 下运行。
+- **跨平台锁与原子写入**：POSIX 采用目录 `flock` + `fsync`；Windows 采用 `.writer.lock` 字节范围锁、刷盘临时文件与同目录原子 `os.replace`。
+- **高水位防回滚保护**：通过 `.research-journal/HEAD` 与 `STATE.md` 记录最高已提交序号；若最新记录丢失或损坏，自动进入 `RECOVERY_PENDING_CONFIRMATION`，挂起旧的 `authorization`、`budget`、`next` 控制字段，须核实后通过 `--confirm-recovery` 解除。
+- **核心校验命令**：`journal.py verify` 核验最新记录的规范 SHA-256、归档证据与 `STATE.md` 精确匹配；`journal.py inspect` 对比实时工作区变动并列出检查点后新增文件；`claims.py check` 校验 DAG 无环性、跨态依赖规则与传递 SHA-256 `basis` 指纹。
+
+## 实战与迁移研究案例
+
+1. **分数量子霍尔效应 Letter 实战（[`showcase/fqh-letter/`](showcase/fqh-letter/README.md)）**
+   - **v2.1.1 自主直出基线**：[main.pdf](showcase/fqh-letter/baseline-autonomous/main.pdf)（5 页）与 [supplement.pdf](showcase/fqh-letter/baseline-autonomous/supplement.pdf)（15 页）——**Open Inquiry Kit v2.1.1**（`GPT-6.2 Astra`）自主直出结果，直接证明固定双剪切权重的等谱准局域反例族（$s_4 = s_4^0 + \epsilon$，$\Delta s_6/R^4 \to \epsilon/24$ 及 $(U,V)$ 伸缩律）。
+   - **作者完全重写修订版（2026-12-15）**：完整可编译双篇 LaTeX 源码（[main.tex](showcase/fqh-letter/final-letter/main.tex)、[supplement.tex](showcase/fqh-letter/final-letter/supplement.tex)、16 个 `sections/*.tex` 与 10 张矢量图）及 6 页 [main.pdf](showcase/fqh-letter/final-letter/main.pdf)、30 页 [supplement.pdf](showcase/fqh-letter/final-letter/supplement.pdf)——**正文与补充材料均由作者（Hongyi Liu，西湖大学）完全重写、独立核验并承担全部责任**，新增高斯屏蔽库仑势排除定理，并系统涵盖 $H_1$ 六阶线性驻定定理、正三体与排斥环状二体相反静态曲率、精确饱和条件刚性、实空间计数窗口、有限球面检验与密度对孔径探测。
+2. **加权环谱隙迁移研究（[`validation/transfer/`](validation/transfer/README.md)）**
+   - 两页独立报告（[report.pdf](validation/transfer/report.pdf)）及可编辑源码（[report.tex](validation/transfer/report.tex)、[figure.py](validation/transfer/figure.py)），包含跨会话检查点恢复、`UPDATE.md` 中途修订衔接与冷读改稿记录。

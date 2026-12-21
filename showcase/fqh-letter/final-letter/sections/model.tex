@@ -1,0 +1,69 @@
+\section{Conventions, hexagon generator, and calibration}\label{sec:model}
+
+\subsection*{Geometry, guiding-center algebra, and structure factors}
+
+In magnetic-length units ($\ell_B=1$), all spatial coordinates and wave vectors ($\bm q,\bm k,\bm p$, with $q=|\bm q|$ and $k=|\bm k|$) are dimensionless. On the Haldane sphere \cite{Sphere}, $N$ spin-polarized electrons in the lowest Landau level (LLL) at filling $\nu=1/3$ and shift $\mathcal S=3$ occupy $M=Q+1$ orbitals with $Q=N_\phi=3(N-1)$ flux quanta, single-particle spin $j=Q/2$, and sphere radius $r_Q=\sqrt{Q/2}$. The contact parent Hamiltonian $H_{1,Q}$ (denoted $H_1$ in the planar limit) sums the unit pair-spin $Q-1$ projector over unordered pairs in every particle sector, and $\Omega_Q$ denotes its unique normalized $N$-particle Laughlin zero mode. We compare radii in the same homogeneous tangent-plane limit $\omega_0$ of the spherical singlets.
+
+In the planar LLL, the dimensionless guiding-center coordinates $\bm X=(X_1,X_2)=\bm R/\ell_B$ obey $[X_1,X_2]=i$, realized by oscillator operators $X_1=(b+b^\dagger)/\sqrt{2}$ and $X_2=(b-b^\dagger)/(i\sqrt{2})$ with $[b,b^\dagger]=1$. Writing $z=x+iy$, define the Weyl displacement operator $W(z)=\exp[(z b^\dagger-\bar z b)/\sqrt{2}]$ and coherent orbital $|z\rangle=W(z)|0\rangle$. Let $a_z=a(|z\rangle)$, where the antilinear fermionic annihilator $a(f)$ obeys the canonical anticommutation relations (CAR) $\{a(f),a^\dagger(g)\}=\langle f,g\rangle$, and write $z\wedge w=\operatorname{Im}(\bar z w)$. By the Baker--Campbell--Hausdorff identity,
+\begin{equation}
+ \begin{gathered}
+  W(z)W(w)=e^{-iz\wedge w/2}W(z+w),\qquad
+  \langle z|w\rangle=e^{-|z-w|^2/4+iz\wedge w/2},\\
+  T(q)W(z)=e^{-iq\cdot z}W(z)T(q),\qquad
+  T(q)=e^{-iq\cdot X}.
+ \end{gathered}
+ \label{weyl}
+\end{equation}
+Reversing the magnetic-field orientation flips the sign of both wedge phases. The projected guiding-center density is $\bar\rho(q)=d\Gamma(T(q))$, whose opposite-momentum components commute. Its centered variance per orbital coincides with the per-flux variance in the thermodynamic bulk. With planar measure $\dd m(x)=\dd^2 x/(2\pi)$, twirling the coherent projector $|x\rangle\langle x|$ yields
+\begin{equation}
+ \int e^{-iq\cdot x}|x\rangle\langle x|\,\dd m(x)=e^{-q^2/4}T(q),
+ \label{resolution}
+\end{equation}
+since covariance under magnetic translations fixes the operator up to its vacuum matrix element. For $\delta A=A-\omega(A)$, the operator-ordered covariance is
+\[
+ \cov(A,B)=\omega\big((\delta A)^\dagger\delta B\big)
+           =\omega(A^\dagger B)-\overline{\omega(A)}\,\omega(B).
+\]
+With the coherent occupation $n_x=a_x^\dagger a_x$, the bulk guiding-center structure factor is
+\[
+ \sbar(q)=e^{q^2/2}\int e^{-iq\cdot y}\cov(n_0,n_y)\,\dd m(y).
+\]
+
+To relate $\sbar(q)$ to the full electronic density $\rho_{\rm el}(q)=\sum_i e^{-iq\cdot r_i}$, let $P$ be the many-body LLL projector. Because the cyclotron vacuum carries form factor $e^{-q^2/4}$, $P\rho_{\rm el}(q)P=e^{-q^2/4}\bar\rho(q)$. In the full electronic structure factor per electron, distinct-particle pairs acquire $e^{-q^2/2}$ while self-pairs contribute unity, giving $S_{\rm el}(q)=1-e^{-q^2/2}+e^{-q^2/2}\sbar(q)/\nu$ \cite{GMP,SelfDual}. We write $s_j=[q^j]\sbar(q)$ and $\Delta s_j=s_j-s_j^0$ for the coefficient and its shift from the Laughlin value. In Secs.~\ref{sec:match}--\ref{sec:shape}, $d_j^{\rm u}(R)=\tfrac{1}{2}\partial_\lambda^2 s_j(0,R)$ denotes curvature along the unitary orbit. In Secs.~\ref{sec:input}--\ref{shell}, $d_j^{\rm st}(W)\equiv[t^2]s_j(H_1+tW)=\tfrac{1}{2}\partial_t^2 s_j(H_1+tW)|_{t=0}$ denotes second-order static curvature.
+
+In real space, define the radial covariance moments $m_j=\int|y|^j\cov(n_0,n_y)\,\dd m(y)$. Lemma~\ref{le:path} establishes finite moments of all orders together with charge and dipole sum rules $m_0=m_2=0$. Since the angular average of $e^{-iq\cdot y}$ is $J_0(q|y|)=\sum_{a\ge 0}(-1)^a(q|y|)^{2a}/[4^a(a!)^2]$, multiplying by $e^{q^2/2}$ gives
+\[
+ s_4=\frac{m_4}{64},\qquad s_6=\frac{m_4}{128}-\frac{m_6}{2304}.
+\]
+The term $m_4/128$ comes from the Gaussian form factor, and the minus sign of $m_6/2304$ from the alternating series for $J_0$. A common decay envelope $|\cov(n_0,n_y)|\le C e^{-|y|/\xi}$ implies $|m_6|\le 7!\,C\xi^8$ and hence $|s_6-s_4/2|\le35C\xi^8/16$. For the tuned hexagon family, any such envelope with fixed $C$ requires $\xi_R\to\infty$ (Sec.~\ref{sec:counts}).
+
+\subsection*{Hexagon transfer generator and fixed-shear theorem}
+
+Let $c_h=(\cos(h\pi/3),\sin(h\pi/3))$ ($h=0,\dots,5$) be the unit hexagon vertices, $O_\theta$ planar rotation by $\theta$, and $z_h=x+R O_\theta c_h$. With even- and odd-triangle three-electron annihilators $C_e=a_{z_4}a_{z_2}a_{z_0}$ and $C_o=a_{z_5}a_{z_3}a_{z_1}$, the hexagon transfer operator $B(x,\theta)=C_e^\dagger C_o$ and its Euclidean average read
+\begin{equation}
+ B(x,\theta)=a^\dagger_{z_0}a^\dagger_{z_2}a^\dagger_{z_4}a_{z_5}a_{z_3}a_{z_1},
+ \qquad
+ G_R=\int B(x,\theta)\,\dd m(x)\frac{\dd\theta}{2\pi}.
+ \label{G}
+\end{equation}
+Both equilateral triangles have vanishing centroid ($\sum c_{2j}=\sum c_{2j+1}=0$) and identical second-moment tensor ($\sum c_{2j}c_{2j}^{\mathrm T}=\sum c_{2j+1}c_{2j+1}^{\mathrm T}=\tfrac{3}{2}I$). Equal centroids cancel the overall magnetic-translation phase of $B(x,\theta)$. Rotating by $\pi/3$ maps $B(x,\theta)$ to $B^\dagger(x,\theta)$ up to even permutations within the triples, making $G_R$ Hermitian and number-conserving. Complex conjugation in the oscillator occupation basis reflects the centers and reverses their angular order. A single transposition within each triangle restores the fermionic sign, so this antiunitary symmetry leaves both $\omega_0$ and $G_R$ invariant while sending $\lambda\mapsto -\lambda$. Hence $\sbar_{\lambda,R}(q)$ is an even function of $\lambda$.
+
+On the Haldane sphere at flux $Q$, we place the six spin-coherent spinors $\bigl(\cos(R/2r_Q),\allowbreak e^{ih\pi/3}\sin(R/2r_Q)\bigr)^{\otimes Q}$ around the north pole to form $B_{\rm north}$, and average over $SU(2)$ with normalized Haar measure $\dd g$ to obtain $G_{Q,R}=M\int_{SU(2)}\alpha_g(B_{\rm north})\,\dd g$. A $\pi/3$ north-pole rotation cyclically permutes the reference orbitals up to a common phase that cancels between creation and annihilation triples, while $\alpha_g$ preserves spin-coherent phases under general rotations. Thus $G_{Q,R}$ is a Hermitian rotational scalar whose fixed-$R$ tangent-plane limit recovers Eq.~\eqref{G} (Sec.~\ref{sec:dyn}).
+
+\begin{theorem}[Fixed fourth coefficient, unbounded sixth coefficient]\label{th:slice}
+For every $\epsilon>0$ and every sufficiently large finite radius $R$, there exists a real coupling $\lambda_R=O(R^{-1/2})$ such that the isotropic, charge-conserving, quasi-local Hamiltonian $e^{i\lambda_R G_{Q,R}}H_{1,Q}e^{-i\lambda_R G_{Q,R}}$ (with an exponentially summable interaction tail on locality scale $O(1+R)$) satisfies, in the fixed-$R$ planar bulk limit,
+\begin{equation}
+ s_4(\lambda_R,R)=s_4^0+\epsilon,\qquad
+ s_6(\lambda_R,R)-s_6^0=\left(\frac{\epsilon}{24}+o(1)\right)R^4.
+ \label{sm:slice}
+\end{equation}
+The finite-sphere energy spectra coincide with those of $H_{1,Q}$ in every $(N,L)$ sector, and the fixed-$R$ bulk liquid retains its neutral gap and Laughlin topological invariants. On a droplet, the boundary construction in Sec.~\ref{sec:dyn} preserves a single chiral edge branch. For every fixed local CAR observable $A$, $\|\alpha_{-\lambda_R,R}(A)-A\|\to0$ and therefore $\omega_{\lambda_R,R}(A)\to\omega_0(A)$ as $R\to\infty$.
+\end{theorem}
+
+The proof concludes in Sec.~\ref{sec:tune}. Section~\ref{sec:shape} derives the inner scale $q=\eta/R^2$ for strained hexagons.
+
+\subsection*{Laughlin calibration and chirality regimes}
+
+Equation~(114) of Ref.~\cite{CLW} gives the homogeneous $\nu=1/3$ Laughlin electronic structure factor $S_{\rm el}(q)=q^2/2+q^4/8+0\cdot q^6+O(q^8)$. Converting via $\sbar_0=\nu e^{q^2/2}(S_{\rm el}-1+e^{-q^2/2})$ yields $s_4^0=1/12$ and $s_6^0=5/144$. The positive branch of Eq.~(26) in Kumar and Haldane \cite{KH} reads $\{12\nu[(S_{\rm GC}/p)^2+\mathrm{var}(s)]-(c_--\nu)\}/96$. In the Abelian $K$-matrix convention \cite{Shift}, $\mathrm{var}(s)=s^{\mathrm T}K^{-1}s/\nu-(s^{\mathrm T}K^{-1}t/\nu)^2$ with $\nu=t^{\mathrm T}K^{-1}t$. Setting $K=(3)$, $t=1$, and $s=3/2$ gives $\nu=1/3$, $\mathcal S=3$, $S_{\rm GC}/p=-(\mathcal S-1)/2=-1$, chiral central charge $c_-=1$, and $\mathrm{var}(s)=0$, reproducing $s_6^0=5/144$.
+
+In per-flux normalization, the integrated circular spin-$2$ shear weights $w_\pm\ge 0$ satisfy $s_4=w_++w_-$ and $w_+-w_-=\nu|\mathcal S-1|/8$ \cite{MetricBound,SelfDual,Golkar,Magnetorotons,Stress,KH}, so $s_4=s_4^0+2w_-$. A unidirectional edge permits $w_->0$ in the bulk (Secs.~\ref{sec:model}--\ref{shell}), whereas exact saturation requires $w_-=0$ (Sec.~\ref{sec:exactpair}). Chirality of the full real-space entanglement spectrum is a separate microscopic condition \cite{KH,Entangle}. Particle--hole conjugation \cite{PHDual} takes $\nu=1/3$ to $2/3$ and preserves the per-flux structure factor. The branch sign in Eq.~(26) of Ref.~\cite{KH} changes accordingly.

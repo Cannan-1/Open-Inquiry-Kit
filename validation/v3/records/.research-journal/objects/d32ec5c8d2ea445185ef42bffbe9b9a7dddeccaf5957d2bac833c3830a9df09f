@@ -1,0 +1,89 @@
+{
+  "target": "Q",
+  "claims": [
+    {
+      "id": "L",
+      "statement": "The possible observed A minus B rate differences are exactly k/24 for every integer k from -18 through 22, with A successes equal to k + 33.",
+      "assumptions": [
+        "60 A requests and 40 B requests partition 100 binary outcomes with 55 successes. Only these totals are fixed."
+      ],
+      "status": "PROVED",
+      "audit": "SELF_CHECK",
+      "depends_on": [],
+      "evidence": [
+        "problem-card.md",
+        "inquiry/proof.md",
+        "inquiry/review.md"
+      ],
+      "basis": "9a652b378831308f049e32bdaa582e6170ea5297b46265872bbb0b4108cbae30"
+    },
+    {
+      "id": "Q",
+      "statement": "There is one sign of the observed A minus B success-rate difference common to every allocation with the supplied margins.",
+      "assumptions": [
+        "A tie is distinct from either strict ordering."
+      ],
+      "status": "REFUTED",
+      "audit": "SELF_CHECK",
+      "depends_on": [
+        "L"
+      ],
+      "evidence": [
+        "inquiry/proof.md",
+        "inquiry/review.md"
+      ],
+      "basis": "05100e0747f05eaa2cf0679f64738cc8c6666bfb97d8201673e2dbcc74913434"
+    },
+    {
+      "id": "C",
+      "statement": "For every admissible allocation, the observed success rate of A is at least that of B.",
+      "assumptions": [
+        "No observed team outcome counts are supplied."
+      ],
+      "status": "REFUTED",
+      "audit": "SELF_CHECK",
+      "depends_on": [
+        "L"
+      ],
+      "evidence": [
+        "inquiry/proof.md",
+        "inquiry/review.md"
+      ],
+      "basis": "9d9b0f4e8f031d80dd1d78debf5e2c2528d0f9da1c81d755b32f0d2a146f55c1"
+    },
+    {
+      "id": "R",
+      "statement": "Comparing A successes to 33 distinguishes all three signs for every compatible archive. No deterministic aggregate report with fewer than three possible answers always does so.",
+      "assumptions": [
+        "Only the report and the fixed margins are available to determine the sign."
+      ],
+      "status": "PROVED",
+      "audit": "SELF_CHECK",
+      "depends_on": [
+        "L"
+      ],
+      "evidence": [
+        "inquiry/aggregate.md",
+        "inquiry/review.md"
+      ],
+      "basis": "7410172fa66590855b347e8316722430532dfe6157d75adf7cc9e547228cf44c"
+    },
+    {
+      "id": "P",
+      "statement": "For each of the three reports comparing A successes to 33 and every request, there are compatible archives with that report in which the request succeeds and others in which it fails.",
+      "assumptions": [
+        "Team membership can be known, but no additional outcome information is assumed."
+      ],
+      "status": "PROVED",
+      "audit": "SELF_CHECK",
+      "depends_on": [
+        "L"
+      ],
+      "evidence": [
+        "inquiry/aggregate.md",
+        "inquiry/review.md"
+      ],
+      "basis": "9dbceac6c1fd467cd4a63ae85caf861ddd3b611bc454fa6c07ae06483b668d34"
+    }
+  ]
+}

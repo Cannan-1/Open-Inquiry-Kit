@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A local POSIX checkpoint journal for research status indexing and evidence verification.
+"""A local project checkpoint journal for research status indexing and evidence verification.
 
 Verification scope of `verify`:
 - Checks that the highest-numbered checkpoint record in `.research-journal/records/` is intact
@@ -16,16 +16,23 @@ import argparse
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from hashlib import sha256
+import importlib.util
+import re
 import json
 import os
 from pathlib import Path
 import sys
 import tempfile
 
-try:
+if os.name == "nt":
+    import msvcrt
+else:
     import fcntl
-except ImportError:  # pragma: no cover - Windows non-POSIX guard
-    fcntl = None
+
+# Load the companion by its exact path, also when executed through runpy.
+_spec = importlib.util.spec_from_file_location("open_inquiry_claims", Path(__file__).with_name("claims.py"))
+claims = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(claims)
 
 
 FIELDS = ("problem", "authorization", "assumptions", "status", "obstacle", "failed", "jobs", "budget", "next")
@@ -33,11 +40,6 @@ CONTROL_FIELDS = ("authorization", "budget", "next")
 IGNORED_DIRS = {".git", ".agents", ".claude", ".research-journal", "__pycache__", ".pytest_cache", ".mypy_cache"}
 CHUNK_SIZE = 1024 * 1024
 PENDING_STATE = "RECOVERY_PENDING_CONFIRMATION"
-
-
-def ensure_posix():
-    if fcntl is None or not hasattr(os, "O_DIRECTORY"):
-        raise ValueError("journal.py requires a POSIX environment (WSL, Linux, or macOS)")
 
 
 def canonical(value):
@@ -59,6 +61,8 @@ def digest_file(path):
 
 
 def sync_dir(directory):
+    if os.name == "nt":
+        return  # Windows has no POSIX directory fsync. File buffers still use fsync.
     fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
     try:
         os.fsync(fd)
@@ -102,14 +106,20 @@ def store_object(path, expected_hash, data):
 
 @contextmanager
 def locked(root, save):
-    ensure_posix()
     journal = root / ".research-journal"
     if save:
         journal.mkdir(exist_ok=True)
         sync_dir(root)
-    fd = os.open(journal, os.O_RDONLY | os.O_DIRECTORY)
+    if os.name == "nt":
+        # Byte-range locks may extend past EOF. Closing the descriptor releases the lock.
+        fd = os.open(journal / ".writer.lock", os.O_CREAT | os.O_RDWR | os.O_BINARY, 0o600)
+    else:
+        fd = os.open(journal, os.O_RDONLY | os.O_DIRECTORY)
     try:
-        fcntl.flock(fd, fcntl.LOCK_EX)
+        if os.name == "nt":
+            msvcrt.locking(fd, msvcrt.LK_LOCK, 1)
+        else:
+            fcntl.flock(fd, fcntl.LOCK_EX)
         if save:
             (journal / "records").mkdir(exist_ok=True)
             (journal / "objects").mkdir(exist_ok=True)
@@ -129,6 +139,10 @@ def read_record(journal, path):
     if (digest(canonical(record)) != envelope["sha256"] or
             path.name != f"{record['sequence']:09d}.json"):
         raise ValueError("record checksum or sequence")
+    if record.get("schema", 1) >= 3:
+        claims.check_status(record["status"], record["audit"], record["delivery"])
+        if record["status"] == "OPEN" and record["delivery"] == "DELIVERED":
+            claims.require_text(record.get("stop_reason"), "stop_reason")
     for item in record["evidence"]:
         key = item["sha256"]
         if not is_valid_hex64(key):
@@ -148,12 +162,37 @@ def read_record(journal, path):
     return record, envelope["sha256"]
 
 
+def high_water(journal, history):
+    """Compare independent evidence of the newest committed or previously seen sequence."""
+    nums = [int(p.stem) for p in history]
+    marker = journal / "HEAD"
+    if marker.exists():
+        raw = marker.read_bytes().strip()
+        if not re.fullmatch(rb"[0-9]{1,18}", raw) or int(raw) == 0:
+            raise ValueError(f"{PENDING_STATE}: unreadable HEAD, preserve the journal and verify live authority")
+        nums.append(int(raw))
+    index = journal / "STATE.md"
+    if index.is_file():
+        with index.open("rb") as stream:
+            first = stream.readline(128)
+        prior = re.match(rb"# Research checkpoint ([0-9]{1,18})(?:\s|$)", first)
+        if prior:
+            nums.append(int(prior.group(1)))
+    return max(nums, default=0)
+
+
+def publish_head(journal, n):
+    replace(journal / "HEAD", f"{n}\n".encode("ascii"))
+
+
 def inspect_records(journal):
     records_dir = journal / "records"
-    if not records_dir.is_dir():
-        return None, None, [], []
-    history = sorted(records_dir.glob("[0-9]*.json"), reverse=True)
+    history = sorted((p for p in records_dir.glob("*.json") if re.fullmatch(r"[0-9]{1,18}", p.stem)),
+                     key=lambda p: int(p.stem), reverse=True)
+    highest = high_water(journal, history)
     skipped = []
+    if highest and (not history or highest > int(history[0].stem)):
+        skipped.append({"file": f"{highest:09d}.json", "error": "previously observed newer record is missing"})
     for path in history:
         try:
             record, key = read_record(journal, path)
@@ -161,8 +200,8 @@ def inspect_records(journal):
         except (OSError, ValueError, TypeError, KeyError) as error:
             print(f"skipping damaged checkpoint {path.name}: {error}", file=sys.stderr)
             skipped.append({"file": path.name, "error": str(error)})
-    if history:
-        raise ValueError("no intact checkpoint and associated evidence found")
+    if history or highest:
+        raise ValueError(f"{PENDING_STATE}: no intact checkpoint. Preserve the journal and verify live authority")
     return None, None, history, skipped
 
 
@@ -178,6 +217,11 @@ def format_skipped_summary(skipped):
 
 
 def index_bytes(record, key, skipped=()):
+    fields_to_show = FIELDS
+    if record.get("schema", 1) >= 3:
+        fields_to_show = FIELDS[:4] + ("audit", "delivery") + FIELDS[4:]
+        if record.get("stop_reason"):
+            fields_to_show += ("stop_reason",)
     evidence = ""
     if record.get("schema", 1) >= 2:
         evidence = "\n## Evidence\n\n" + "".join(
@@ -195,7 +239,7 @@ def index_bytes(record, key, skipped=()):
             f"with `--base {record['sequence']} --confirm-recovery`.\n"
         )
         active_fields = []
-        for name in FIELDS:
+        for name in fields_to_show:
             if name in CONTROL_FIELDS:
                 val = (
                     f"[SUSPENDED — {PENDING_STATE}] Do not reuse checkpoint {record['sequence']} "
@@ -215,7 +259,7 @@ def index_bytes(record, key, skipped=()):
             f"{''.join(active_fields)}{evidence}{archived_ref}"
         ).encode("utf-8")
 
-    fields = "".join(f"\n## {name.capitalize()}\n\n{record[name]}\n" for name in FIELDS)
+    fields = "".join(f"\n## {name.capitalize()}\n\n{record[name]}\n" for name in fields_to_show)
     recovery_note = ""
     recovered = record.get("recovered_from_damage")
     if recovered:
@@ -243,7 +287,6 @@ def load_draft(root, draft_arg):
 def run(args):
     root = args.root.resolve(strict=True)
     if args.command == "status":
-        ensure_posix()
         journal = root / ".research-journal"
         if not journal.is_dir():
             print("uninitialized")
@@ -276,6 +319,9 @@ def run(args):
                 print(f"sha256: {key}")
                 print(f"index: {index_state}")
                 print(f"status: {record['status']}")
+                if record.get("schema", 1) >= 3:
+                    print(f"audit: {record['audit']}")
+                    print(f"delivery: {record['delivery']}")
                 print(f"next: {record['next']}")
             return
 
@@ -285,6 +331,7 @@ def run(args):
         if args.command == "restore":
             if record is None:
                 raise ValueError("no checkpoint to restore")
+            publish_head(journal, high_water(journal, history))
             publish_index(journal, record, key, skipped)
             if skipped:
                 print(f"{record['sequence']} {record['utc']} {key} {PENDING_STATE}")
@@ -319,12 +366,28 @@ def run(args):
                     "Re-verify live authorization, remaining budget, and next step, then pass --confirm-recovery"
                 )
             draft = load_draft(root, args.draft)
-            if any(not isinstance(draft.get(name), str) or not draft[name].strip()
+            if not isinstance(draft, dict) or any(not isinstance(draft.get(name), str) or not draft[name].strip()
                    for name in FIELDS):
                 raise ValueError("provide nonempty strings for: " + ", ".join(FIELDS))
             paths = draft.get("evidence")
             if not isinstance(paths, list) or not paths:
                 raise ValueError("provide a list of evidence paths")
+            audit, delivery = draft.get("audit", "PENDING"), draft.get("delivery", "WORKING")
+            claims.check_status(draft["status"], audit, delivery)
+            stop_reason = draft.get("stop_reason")
+            if stop_reason is not None or (draft["status"] == "OPEN" and delivery == "DELIVERED"):
+                claims.require_text(stop_reason, "stop_reason for an unresolved delivery")
+            if not all(isinstance(p, str) for p in paths):
+                raise ValueError("evidence must contain project-relative filenames")
+            graph_files = {}
+            graph_path = root / claims.GRAPH
+            if graph_path.exists():
+                target_node, graph_files = claims.snapshot(root)
+                if (target_node["status"], target_node["audit"]) != (draft["status"], audit):
+                    raise ValueError("draft status and audit must match the target in claims.json")
+            elif record and any(x["path"] == claims.GRAPH for x in record["evidence"]):
+                raise ValueError("previously recorded claims.json is missing, reconcile it before saving")
+            paths = list(dict.fromkeys([*paths, *graph_files]))
             max_inline_bytes = int(args.max_inline_mb * 1024 * 1024)
             if max_inline_bytes < 0:
                 raise ValueError("--max-inline-mb must be non-negative")
@@ -334,11 +397,13 @@ def run(args):
                     raise ValueError("evidence entries must be nonempty relative path strings")
                 source = (root / rel).resolve(strict=True)
                 relative = source.relative_to(root)
-                if Path(rel).is_absolute() or relative.parts[0] == journal.name:
+                if Path(rel).is_absolute() or not relative.parts or relative.parts[0].lower() == journal.name:
                     raise ValueError(f"expected a project evidence path: {rel}")
                 if not source.is_file():
                     raise ValueError(f"evidence path is not a regular file: {rel}")
                 obj, size = digest_file(source)
+                if rel in graph_files and obj != graph_files[rel]:
+                    raise ValueError(f"claim evidence changed during save: {rel}")
                 if args.hash_only or size > max_inline_bytes:
                     evidence.append({
                         "path": relative.as_posix(),
@@ -352,15 +417,19 @@ def run(args):
                         raise ValueError(f"evidence changed during save: {rel}")
                     store_object(journal / "objects" / obj, obj, data)
                     evidence.append({"path": relative.as_posix(), "sha256": obj})
-            last = max((int(p.stem) for p in history), default=0)
+            last = high_water(journal, history)
             record = {name: draft[name] for name in FIELDS}
-            record.update(schema=2, sequence=last + 1, parent_sha256=key, evidence=evidence,
+            if stop_reason:
+                record["stop_reason"] = stop_reason
+            record.update(schema=3, audit=audit, delivery=delivery,
+                          sequence=last + 1, parent_sha256=key, evidence=evidence,
                           utc=datetime.now(timezone.utc).isoformat(timespec="microseconds"))
             if skipped:
                 record["recovered_from_damage"] = skipped
             key = digest(canonical(record))
             target = journal / "records" / f"{record['sequence']:09d}.json"
             immutable(target, canonical({"record": record, "sha256": key}))
+            publish_head(journal, record["sequence"])
             publish_index(journal, record, key, skipped=())
             print(f"{record['sequence']} {record['utc']} {key}")
             return
@@ -391,6 +460,9 @@ def run(args):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(
         description=__doc__,
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -418,7 +490,7 @@ def main():
     )
     try:
         run(parser.parse_args())
-    except (OSError, ValueError, KeyError, TypeError) as error:
+    except (OSError, ValueError, KeyError, TypeError, RecursionError) as error:
         parser.exit(1, f"research journal: {error}\n")
 
 

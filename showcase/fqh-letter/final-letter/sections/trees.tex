@@ -1,0 +1,61 @@
+\section{Uniform momentum derivatives and the nonlinear remainder}\label{sec:trees}
+
+\begin{lemma}[Terminal angular integral for higher commutator orders]\label{le:leaf}
+For every total commutator order $s=n+m\ge 1$ and every fixed integer $j\ge 0$, there exist constants $C_{j,K_0}$, $p_j$, and $A,R_0$ (uniform over any finite set of derivative orders) such that
+\begin{equation}
+ \sup_{|\kappa|\le K_0}
+ \bigl|\partial_\kappa^j I_{nm}(\kappa/R)\bigr|
+ \le R^{-1}C_{j,K_0}A^s n!\,m!\,(1+s)^{p_j}\qquad (R\ge R_0),
+ \label{leaf}
+\end{equation}
+whether both endpoints are dressed ($n,m\ge 1$) or one endpoint is bare ($n=0$ or $m=0$).
+\end{lemma}
+
+\begin{proof}
+\proofstep{Rooted tree chart and closest-pair partition}
+For $n\ge 1$, express $D_1(k)$ by its exact six-term commutator with $B(x,\theta)$ (retaining shifted orbitals without expanding in $k$), attaching each subsequent hexagon via one overlap contraction edge. At a bare endpoint use Eq.~\eqref{resolution}. The two words contain at most $4s+4$ live mode operators. Partition the covariance integral by the closest pair of live sites between the two words (breaking ties deterministically) and join them by a terminal edge of displacement $r$ without contracting either site. Since at most one node is bare and every nontrivial tree has at least two leaves, we may choose a six-site hexagon leaf $\ell$, root the joined tree at $\ell$'s unique neighbor $p$, and orient edges away from $p$ with nominal vertex positions $X_i+\xi_{ia}(\theta_i)$ and edge variables
+\begin{equation}
+ u_{ij}=X_j+\xi_{jb}-X_i-\xi_{ia},\qquad
+ X_j=X_i+\xi_{ia}+u_{ij}-\xi_{jb},
+ \label{treechart}
+\end{equation}
+where $u=\pm r$ on the terminal edge and $u=\pm w_i$ on contracted edges. At fixed angles, Eq.~\eqref{treechart} reconstructs all centers from $X_p$ with unit Jacobian (integrating $X_p$ cancels the per-flux volume factor), while Lemma~\ref{le:cluster} bounds the connected integrand on the closest-pair cell by $C(1+s)^3(1+|r|)^{-B}$.
+
+\proofstep{Free-leaf angular integral}
+Vary $\theta_\ell$ at fixed $X_p$, edge variables, and other angles. The anchor $P=X_p+\xi_{pa}+u_{p\ell}$ and every site outside $\ell$ then remain fixed. Because $\ell$ has degree one in the tree, any live vertex $h\ne b$ on $\ell$ traces a circle $P+\xi_{\ell h}(\theta_\ell)-\xi_{\ell b}(\theta_\ell)$ of radius $cR$ ($1\le c\le 2$, up to bounded orbital shifts) as $\theta_\ell$ varies, while staying $\sim R$ away from sibling vertices on $\ell$. Isolating the charged operator at $h$ via the CAR product rule and Lemma~\ref{le:cluster} bounds the connected integrand by $\operatorname{poly}(s)$ times a sum of $O(1+s)$ terms $(1+d)^{-B}$ in $h$'s distances to exterior sites. For an upper bound, we take the geometric mean with the closest-pair estimate and discard the cell indicator, retaining $(1+|r|)^{-B/2}$. Integrating over $\theta_\ell$ against any stationary site $y$ yields, for $d>1$,
+\[
+ \int_0^{2\pi}\bigl(1+|cRe^{i\theta}-y|\bigr)^{-d}\,\frac{\dd\theta}{2\pi}
+ \le \frac{C_d}{R}
+\]
+(from $|cRe^{i\theta}-y|\gtrsim R|\theta-\arg y|$ on $cR/2\le|y|\le 2cR$ and radial separation outside). Since $h\ne b$, $\theta_\ell$ remains free even when $b$ sits on the terminal edge.
+
+\proofstep{Momentum derivatives and combinatorial bounds}
+Differentiating $j$ times in $\kappa$ inserts oscillator levels $\le j$ at the roots and phase weights bounded by $C_j(1+|r|/R+2s+\sum_i|w_i|/R)^j$, which Gaussian link moments absorb into $(1+s)^{p_j}e^{cs}$. Taking $B/2>j+2$ ensures $r$-integrability, and summing tree multiplicities via Eq.~\eqref{one} proves Eq.~\eqref{leaf}. The same estimate applies to six-site roots of bounded orbital level whose distinct vertices have chord lengths in $[cR,CR]$, with $0<c<C$ independent of $R$. The lower bound ensures the same $R^{-1}$ angular factor.
+\end{proof}
+
+\begin{proposition}[Scaled profile and suppression of bare-density interference]\label{pr:scaling}
+On every fixed compact interval $[-K_0,K_0]$,
+\begin{equation}
+ R\,\frac{\sbar_{\lambda,R}(\kappa/R)-\sbar_0(\kappa/R)}{\lambda^2}
+ = D\,H_{\rm hex}(\kappa)+o_{C^6}(1)+O_{C^6}(\lambda^2),
+ \label{fullscale}
+\end{equation}
+where $o_{C^6}(1)\to 0$ as $R\to\infty$ and $O_{C^6}(\lambda^2)$ holds uniformly on an $R$-independent interval $0<|\lambda|<\lambda_0$.
+\end{proposition}
+
+\begin{proof}
+\proofstep{Suppressing $I_{02}$ in $C^6$}
+On $[-(K_0+1),K_0+1]$, the unperturbed Laughlin structure factor obeys $I_{00}(\kappa/R)=O_{K_0}(R^{-4})$, whereas Lemma~\ref{le:leaf} gives $I_{22}(\kappa/R)=O_{K_0}(R^{-1})$. Gram positivity ($|I_{02}|^2\le I_{00}I_{22}$) bounds $g(\kappa)=R\,I_{02}(\kappa/R)$ by $\|g\|_\infty\le C R^{-3/2}$, while Eq.~\eqref{leaf} at $j=24$ gives $\|g^{(24)}\|_\infty\le C$. Applying the 24-point forward finite-difference stencil $h^{-i}\sum_{j=0}^{23}w_{ij}g(\kappa+jh)$ (exact on polynomials of degree $\le 23$) with step $h=R^{-1/16}/24$ yields
+\[
+ \|g^{(i)}\|_\infty\le C\bigl(R^{-3/2}h^{-i}+h^{24-i}\bigr)=O\bigl(R^{-3/2+i/16}\bigr)\qquad (0\le i\le 6).
+\]
+At $i=6$ the exponent is $-9/8<0$, so $R\,I_{02}(\kappa/R)\to 0$ in $C^6([-K_0,K_0])$.
+
+\proofstep{Nonlinear remainder and sixth-order coefficient}
+By Lemma~\ref{le:leaf}, terms of total order $n+m\ge 4$ in the $\lambda$-expansion sum to $O_{C^6}(\lambda^4/R)$ on a fixed interval $|\lambda|<\lambda_0$, while antiunitary reflection symmetry eliminates odd powers of $\lambda$. Combining Eq.~\eqref{hess}, Lemma~\ref{le:match}, and the interference bound above proves Eq.~\eqref{fullscale}. Multiplying the $\kappa^6$ coefficient by $R^6$ gives the second line of Letter Eq.~(6),
+\begin{equation}
+ \Delta s_6=\lambda^2 R^5\bigl\{D/32+o_R(1)+O(\lambda^2)\bigr\},
+ \label{six}
+\end{equation}
+with $\nu=1/3$ prefactor $D/32=1/(2916\sqrt{6\pi})$ (so $\partial_\lambda^2 s_6|_0=D R^5/16+o(R^5)$). All estimates hold uniformly on compact intervals of $\kappa=qR$.
+\end{proof}

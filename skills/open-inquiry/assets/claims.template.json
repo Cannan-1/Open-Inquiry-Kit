@@ -1,0 +1,29 @@
+{
+  "target": "Q",
+  "claims": [
+    {
+      "id": "L1",
+      "statement": "State the intermediate result with its exact scope.",
+      "assumptions": [],
+      "status": "OPEN",
+      "audit": "PENDING",
+      "depends_on": [],
+      "evidence": [],
+      "gap": "State the first missing implication."
+    },
+    {
+      "id": "Q",
+      "statement": "State the original proposition, including all quantifiers.",
+      "assumptions": [],
+      "status": "OPEN",
+      "audit": "PENDING",
+      "depends_on": [
+        "L1"
+      ],
+      "evidence": [
+        "problem-card.md"
+      ],
+      "gap": "State how the lemma would advance the target and what else remains."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "target": "Q",
+  "claims": [
+    {
+      "assumptions": [
+        "The signed inspection and manifest in problem-card.md are complete as stated and correct for this shipment."
+      ],
+      "status": "PROVED",
+      "audit": "SELF_CHECK",
+      "depends_on": [],
+      "evidence": [
+        "problem-card.md",
+        "inquiry/proof.md",
+        "inquiry/self-check.md"
+      ],
+      "id": "R",
+      "statement": "The set of damage totals over all completions of the retained evidence consists of exactly the integers 8 through 18.",
+      "basis": "b1e9c11057117d4bca3d21d8dde1c5f302e41094f19ee5cd81639411f934a7d4"
+    },
+    {
+      "assumptions": [
+        "The signed inspection and manifest in problem-card.md are complete as stated and correct for this shipment."
+      ],
+      "status": "PROVED",
+      "audit": "SELF_CHECK",
+      "depends_on": [
+        "R"
+      ],
+      "evidence": [
+        "problem-card.md",
+        "inquiry/proof.md",
+        "inquiry/self-check.md"
+      ],
+      "id": "N",
+      "statement": "No inference from the retained evidence alone is guaranteed to give the correct damage total or even the correct answer to whether it exceeded 15 across all compatible completions.",
+      "basis": "ffba8200f38def1047b5c32ad95f5d596a823f2d5f6281578769ae10f697fa25"
+    },
+    {
+      "assumptions": [
+        "The signed inspection and manifest in problem-card.md are complete as stated and correct for this shipment."
+      ],
+      "status": "PROVED",
+      "audit": "SELF_CHECK",
+      "depends_on": [],
+      "evidence": [
+        "problem-card.md",
+        "inquiry/proof.md",
+        "inquiry/self-check.md"
+      ],
+      "id": "C",
+      "statement": "The total exceeds 15 exactly when the trays have at least 8 damaged items together. A single exact tray count alone settles the threshold if and only if it is at most 2, in which case the total cannot exceed 15.",
+      "basis": "fc66987edd2c54671201a1940c5e94c43886e57d5a26cad79a67ea8fe28a9e4f"
+    },
+    {
+      "assumptions": [
+        "The signed inspection and manifest in problem-card.md are complete as stated and correct for this shipment."
+      ],
+      "status": "OPEN",
+      "audit": "SELF_CHECK",
+      "depends_on": [
+        "N",
+        "C"
+      ],
+      "evidence": [
+        "problem-card.md",
+        "inquiry/proof.md",
+        "inquiry/self-check.md"
+      ],
+      "id": "Q",
+      "statement": "The actual number D of damaged items in yesterday's single shipment of 200 exceeded 15.",
+      "gap": "The actual D and which side of 15 it lies on are unknown. N proves why records alone cannot decide Q. C locates the missing comparison. No tray sum or equivalent restriction is available.",
+      "basis": "a4bbbdbdfe1d25b52267302e69f2791f10cc994b90a522bce01085b077ac2c9e"
+    }
+  ]
+}

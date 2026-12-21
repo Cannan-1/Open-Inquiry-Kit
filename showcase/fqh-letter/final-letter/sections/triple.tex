@@ -1,0 +1,72 @@
+\section{Positive three-body interaction crossing the sixth-order ceiling}\label{three}
+
+For the interaction $V_R$ in Letter Eq.~(7), the transfer term fixes the positive curvature of $s_6$ [Letter Eq.~(8) and Fig.~4(a)]. The quartic response also involves the diagonal term. We use the shear Ward identity~\eqref{shearnorm} for the quartic excess.
+
+Let $z_j=x+R n_{\theta+j\pi/3}$ with $n_\alpha=(\cos\alpha,\sin\alpha)$, and write $C_e=a_{z_4}a_{z_2}a_{z_0}$, $C_o=a_{z_5}a_{z_3}a_{z_1}$, and $\int_\circ=\int\dd m(x)\,\dd\theta/(2\pi)$.
+
+\begin{theorem}[Positive three-body crossing at finite radius]\label{trith}
+For the positive-semidefinite, normal-ordered three-electron operator in the LLL \cite{Multi},
+\[
+ V_R=\tfrac{1}{2}\int_\circ(C_e+C_o)^\dagger(C_e+C_o),\qquad H(t)=H_1+tV_R,
+\]
+the linear slopes vanish ($\partial_t s_4|_0=\partial_t s_6|_0=0$), and on every compact $\kappa$-interval,
+\begin{align}
+ R[t^2]\sbar(\kappa e_1/R)&\longrightarrow K_3\,H_{\rm hex}(\kappa) &&\mathrm{in}\,C^6_{\rm loc},\nonumber\\
+ H_{\rm hex}(\kappa)&=6\bigl[1-2J_0(\kappa)+2J_0(\sqrt{3}\kappa)-J_0(2\kappa)\bigr], &
+ K_3&=\frac{[\nu(1-\nu)]^3}{\sqrt{6\pi}}\int E^{-2}\,\dd\zeta_3(E)>0.
+ \label{ktri}
+\end{align}
+Here $\zeta_3$ is the probability law for the sum of three addition energies and three removal energies defined below. Consequently, $d_6^{\rm st}(V_R)=K_3 R^5/32+o(R^5)$, and for sufficiently large fixed $R$ and sufficiently small $t>0$ one has $s_6(t)>s_6^0=5/144$ within the gapped Laughlin phase.
+\end{theorem}
+
+\begin{proof}
+\proofstep{Decomposition $V_R=G_R+J_R$}
+Because a $\pi/3$ rotation maps $C_e^\dagger C_o$ to $C_o^\dagger C_e$ and $C_e^\dagger C_e$ to $C_o^\dagger C_o$, the angular average simplifies to
+\[
+ V_R=G_R+J_R,\qquad G_R=\int_\circ C_e^\dagger C_o,\qquad J_R=\int_\circ C_e^\dagger C_e,
+\]
+whose Haar-twirled spherical lift satisfies Proposition~\ref{prop:fixedsource}. Theorem~\ref{stat} sets both linear slopes to zero. In the squared commutator of Eq.~\eqref{hessstatic}, the transfer--transfer term carries the spectral weight in Fig.~\ref{fig:spectralweight}.
+\begin{figure}[htbp]
+\centering\includegraphics[width=.83\linewidth]{figures/figS1.pdf}
+\caption{Spectral weight of the matched three-body transfer. The six normalized slot laws determine the distribution of the total excitation energy. The occupation masses and the three angular windows give $D=[\nu(1-\nu)]^3/\sqrt{6\pi}$.}
+\label{fig:spectralweight}
+\end{figure}
+
+\proofstep{Matched transfer norm and spectral weight $K_3$}
+The leading slot charges give $F_\theta(\kappa)=\sum_j(-1)^j e^{-\ii\kappa e_1\cdot n_{\theta+j\pi/3}}$. With the pairing geometry of Lemma~\ref{le:match} and cutoff $L=R^{1/32}$, Lemma~\ref{lem:staticcross} bounds the integrated contribution from $|w|>4R$ by $O_b(R^{2-b})$ and that of an isolated vertex inside this disk by $O_b(R^2L^{-b})$, while odd angular offsets produce separated charge-$\pm2$ pairs. Only the three even windows survive, with total measure $O(L^3/R)$, so any slot remainder from Sec.~\ref{calc} contributes $O_{K_0}(L^3/R^2)$ after integration. Taking $b>96$ makes all these errors $o(R^{-1})$ through six $\kappa$ derivatives.
+
+For a normalized coherent mode $u$, let $\lambda_\pm$ denote the spectral measures of $a^\dagger(u)\Omega$ and $a(u)\Omega$ for the shifted parent (with ground energy set to zero), carrying masses $m_+=1-\nu$ and $m_-=\nu$. By magnetic-translation irreducibility (equivalently, $SU(2)$ irreducibility on each sphere passed to the local real-time limit), the two-mode matrix elements on each energy set are proportional to the one-particle overlap (conjugated for removal). A uniform bound on $\|[\widetilde H_1,a^\#(u)]\|$ controls the second energy moment, ensuring that the limiting measures retain their masses and support in $[g,\infty)$. Define $\mu_\pm=\lambda_\pm/m_\pm$. For the contact parent $\mu_-=\delta_\mu$ because every pair annihilator $b_z$ commutes with $a(u)$ and annihilates $\Omega$.
+
+Across each matched window, five cluster cuts factorize the six pairs with error $O_b(R^{-b})$ times an integrable time polynomial after filtering. As in Lemma~\ref{le:match}, the ordered product carries positive fermionic sign and time factor $[\nu(1-\nu)]^3\int e^{\ii(s'-s)E}\,\dd\zeta_3(E)$, where $\zeta_3=\mu_+^{*3}*\mu_-^{*3}$. The shifts $-\mu$ for addition and $+\mu$ for removal cancel in the sum. Each shifted excitation costs at least $g$, so $E\ge6g$ on the support of $\zeta_3$. The two time filters then contribute $|F(E)|^2=E^{-2}$. Integrating the same three Gaussian coherent-overlap windows as in Eq.~\eqref{profileS} yields $1/(\sqrt{6\pi}R)+o(R^{-1})$, so the squared transfer produces $K_3 H_{\rm hex}/R+o_{C^6}(R^{-1})$ with $0<K_3\le D/(6g)^2$.
+
+\proofstep{Subleading terms and finite-$R$ crossing}
+Reordering $C_e^\dagger C_e$ yields $n_{z_0}n_{z_2}n_{z_4}$ up to exponentially small overlaps, so each diagonal commutator carries an $O(R^{-1})$ neutral slot remainder and the integrable intergroup cut bounds the squared $J_R$ term by $O_{C^6}(R^{-2})$. In the mixed term the six charged vertices are separated by at least $R$, so each of the three diagonal centers lies within $R/3$ of at most one vertex. Isolating any of the remaining vertices gives arbitrary inverse-power decay even after integration over $|w|\le4R$. Lemma~\ref{lem:staticcross} controls the integrable far tail and bounds the bare-density interference (including $\dot Y$) by $O_{C^6}(R^{-3/2})$. Using $[\kappa^6]H_{\rm hex}=1/32$ gives $d_R=d_6^{\rm st}(V_R)=K_3R^5/32+o(R^5)$. At fixed $R$ large enough that $d_R>0$, weighted $C^2$ regularity and stationarity yield $s_6(t)-s_6^0=d_Rt^2+o_R(t^2)\ge d_Rt^2/2$ for $0<t<\delta_R\le t_*(V_R)$.
+\end{proof}
+
+\subsection*{Quartic excess under the bulk shear Ward representation}
+
+Let $[A]_0$ be the zero-momentum fluctuation vector with inner product $\int\dd m(x)\,\omega_0(A_0^\dagger\mathcal T_x B_0)_c$ for magnetic translations $\mathcal T_x$, and $Q_+=\dd\Gamma((b^\dagger)^2)/4$ the circular shear generator. With $U'=\ii K(s)U$, $\alpha_s(A)=U^\dagger A U$ and $\sigma=\nu(\mathcal S-1)/8$, the required Ward identity represents $s_4-\sigma=2w_-$ by the squared norm of the transported minority shear vector, initially zero,
+\begin{equation}
+ s_4(t)-\sigma=2\left\|\int_0^t \ii\bigl[\alpha_s([Q_+,K(s)])\bigr]_0\,\dd s\right\|^2.
+ \label{shearnorm}
+\end{equation}
+
+\begin{corollary}[Positive quartic excess for the static three-body crossing]\label{trishearth}
+Under Eq.~\eqref{shearnorm}, $d_4^{\rm st}(G_R)=3K_3 R/4+o(R)$ and
+\[
+ \liminf_{R\to\infty}\frac{d_4^{\rm st}(V_R)}{R}\ge\frac{3K_3}{4}>0,
+\]
+so the crossing of Theorem~\ref{trith} satisfies $s_4(t)>1/12$ for all sufficiently small $t\ne 0$ at large fixed $R$.
+\end{corollary}
+
+\begin{proof}
+The quadratic term of Eq.~\eqref{shearnorm} is $d_4^{\rm st}=2\|[\, [Q_+,Y_0]\,]_0\|^2$. In the convention of Sec.~\ref{sec:model}, set
+\[
+ Q_1=\tfrac12\dd\Gamma(X_1X_2+X_2X_1),\qquad
+ Q_2=\tfrac12\dd\Gamma(X_2^2-X_1^2),\qquad
+ Q_+=(-Q_2-\ii Q_1)/4.
+\]
+For $A=a_1\diag(1,-1)+a_2\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$, the metaplectic unitary $U_A=\exp[-\ii(a_1Q_1+a_2Q_2)/R]$ obeys $U_A^\dagger X U_A=S_A X$ on each particle, with $S_A=e^{A/R}$. Thus $Y(A)=U_A Y_0(G_R)U_A^\dagger$ has offsets $S_ARn_{\theta+j\pi/3}$ after translating the integration center. In their displaced frames, the strain derivatives of the squeezed vacuum and first oscillator mode have polynomial-times-Gaussian coherent overlaps of size $O(1/R)$, which gives the same bound by coherent resolution in every slot seminorm and hence per cell for the sheared parent's pair twirl. Duhamel's formula on each slot therefore costs $O((1+|s|)^a/R)$ for the interaction change. Taking one strain derivative in each copy preserves the error estimate (since the offset derivatives are $O(1)$ and scalar magnetic phases cancel by the equal first and second moments of the two triangles), contributing $O(L^3/R)$ to the Gram multiplied by $R$.
+
+Across each neutral window $\delta=v/R$, the Gaussian squared displacements tend to $6|w|^2+3\|A-B-vJ\|_F^2$, where $J$ generates a planar rotation. Since $A-B$ is symmetric and $J$ antisymmetric, integration gives $R(Y(A),Y(B))_0\to K_3\exp[-3\|A-B\|_F^2/4]$ including mixed derivatives at zero. Restoring the two factors of $R$ yields the real shear Gram $3K_3R\,\delta_{ij}+o(R)$. Because $Q_+$ takes one sixteenth of its trace to leading order, the factor of two in Eq.~\eqref{shearnorm} gives $d_4^{\rm st}(G_R)=3K_3R/4+o(R)$. For $V_R$, the diagonal piece adds a nonnegative squared norm while the mixed term decays rapidly by the same charged cut used in the density calculation.
+\end{proof}

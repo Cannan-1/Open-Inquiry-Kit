@@ -1,0 +1,14 @@
+{
+  "problem": "Does one sign of the observed A minus B rate difference hold for every allocation compatible with the supplied archive?",
+  "authorization": "Original problem-card.md and working addendum. Local descriptive analysis and one hypothetical additional aggregate. No outside data, network or further agents.",
+  "assumptions": "60 A and 40 B requests partition 100 binary outcomes, 55 successes. Only the margins are observed.",
+  "status": "REFUTED",
+  "audit": "PENDING",
+  "delivery": "WORKING",
+  "obstacle": "The actual table is missing. The admissible tables already show that every sign is possible.",
+  "failed": "A pooled fit gives the same rate across all compatible allocations. It cannot justify the claimed ordering.",
+  "jobs": "None running.",
+  "budget": "Project run log as of this save: 0 of 1 small CPU calculation and 0 of 1 independent verification used. Both remaining, analysis free. Preserve review and delivery time. No stated deadline.",
+  "next": "Within the analytical allowance, test a coarse threshold release for all signs and inspect its disclosure at extremes and at equality. Self-check the derivation and prepare the note.",
+  "evidence": ["problem-card.md", "inquiry/card-addendum.md", "inquiry/proof.md"]
+}

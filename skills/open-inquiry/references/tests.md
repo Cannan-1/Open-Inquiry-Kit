@@ -1,48 +1,26 @@
-# Design Discriminating Computations and Exact Certificates
+# Match the test to the decision
 
-## When to Load
+Choose the lightest mode that supports the claim. The mode describes the use of evidence, independent of whether the calculation is symbolic, numerical or observational.
 
-Load this module **before** running a numerical experiment, symbolic check, finite search, or counterexample construction—and whenever converting finite observations into rigorous conclusions.
-
-## 1. Pre-Register Before Running
-
-Write a short pre-registration note in `inquiry/` *before* executing the computation:
-- **Target implication**: which two live explanations/hypotheses the test separates, and what each possible outcome will change.
-- **Exact specification**: observable definition, sign/normalization conventions, units, baseline/control case, parameter sweep, and resource cap.
-- **Controlled variation**: change one identifying condition at a time.
-- **Cross-definition & arithmetic checks**:
-  - When multiple definitions agree in the target limit, evaluate them on the **exact same samples/instances**.
-  - Where numerical error is a real risk, pair direct/analytic differentiation or solver output with a signed-step check or independent arithmetic/implementation check.
-- **Resource guards**: For non-trivial runs, enforce the project's authorized CPU/memory/wall-clock limits and stay inside the remaining budget.
-
-## 2. Preserve All Raw Evidence
-
-- Save raw inputs, raw outputs, exact script/code version, units, definitions, residuals, and exit status inside `inquiry/`.
-- **ALWAYS** retain interrupted, negative, unexpected-sign, or unsupported runs. Never selectively keep sizes, parameters, or plots that favor an expected narrative.
-
-## 3. Separate Three Epistemic Levels
-
-Never blur these three levels in notes, checkpoints, or reports:
-
-| Level | What it establishes | Example |
+| Mode | Before the work | What it earns |
 |---|---|---|
-| **1. Measured finite object** | Floating-point or empirical reading on specific finite instances (`EMPIRICAL_SUPPORT` only). | Eigenvalue scan, finite-size ED/Monte Carlo, empirical runtime curve. |
-| **2. Exact finite certificate** | Deductive fact about a specific finite object. | Exact matrix/operator with rational/integer minor, symbolic identity, interval-arithmetic enclosure, explicit algebraic inequality, or verified counterexample instance. |
-| **3. Target-class conclusion** | General statement across the authorized class (`PROVED` / `REFUTED` / `CONDITIONAL`). | Requires an explicit bridge past the finite object—OR a single admissible finite counterexample against an explicitly finite universal claim. |
+| Explore | Name the uncertainty and a small cap. Batch informal probes. | A pattern, countermodel candidate, hypothesis or new representation. Keep unexpected and failed runs. |
+| Discriminate | Write the rival predictions, control, smallest useful contrast, budget and next decision under each outcome. | A reason to choose a route. Record inconclusive or low-resolution outcomes as such. |
+| Confirm | Freeze the claim, estimand, population, comparison, inclusion rules, primary measure, uncertainty treatment, stopping rule, resource cap and decision criterion as relevant. | A scoped test on suitable independent evidence or an independently justified analytical verification. Declare every departure and exploratory reuse. |
 
-### Rules for Exact Certificates & Bridges
+A discovery can be proved immediately by a valid deduction. No fresh sample is needed to certify an exact identity. For data-dependent choices, separate the observations used to select the hypothesis from those used to evaluate it. For reused data, describe the observed comparison and how the cases were selected. Reusing the same data with another script checks implementation, not generalization. Do not impose a random split on an exhaustive finite enumeration.
 
-- State the exact **logical direction** the witness certifies (for example, a nonzero minor modulo one prime certifies nonzero rank over the rationals/integers, whereas zero modulo one prime does **not** certify zero over $\mathbb{Q}$).
-- Explicitly verify exceptional parameter values, basis/sector coverage, and non-vanishing denominators.
-- Extending a finite certificate to an infinite or general target class requires an **independent bridge** (e.g., embedding, uniform estimate, variational principle, scaling/thermodynamic limit theorem, or valid reduction) with all hypotheses stated. List any missing bridge inputs explicitly.
+## Design
 
-## 4. Respond to Disagreement and Resolution Limits
+- Specify sign, units, normalization, sample or instance construction and controls. Measure competing definitions on the same inputs. Account for pairing, clustering, missingness, multiple comparisons and confounding when they change inference. Use a factorial or joint contrast when interaction is the question.
+- Estimate which scale or precision distinguishes the predictions. For a noisy null result report the range of effects still compatible with the measurement. A failed significance test alone does not establish equivalence. Distinguish validity of an estimator from validity of a mechanism.
+- Check the full expression on exact controls. When consequential, verify sensitivity by an alternative implementation, signed perturbation, independent derivation or certified arithmetic. Verify boundary cases, exceptional values and nonzero denominators.
+- Enforce the authorized time, memory, run and spending caps with the host tools available. Include failed and interrupted attempts in actual resource accounting. Reconcile live jobs before restarting.
 
-1. When signs or trends depend on the estimator or discretization, preserve **both** definitions and values on the common input.
-2. Check whether finite size or resolution actually reaches the asymptotic/discriminating regime *before* spending budget to tighten solver tolerance.
-3. Re-label any affected claim (`EMPIRICAL_SUPPORT` / `SUPERSEDED` / `OPEN`) and choose either a better-resolved probe or an exact witness.
-4. **Exit criterion**: Stop computing once the result has a reproducible scope and changes (or settles) the target decision.
+## Evidence and exit
 
-## Output Contract
+Save in `inquiry/` the input, code or formula version, raw output, units, relevant seeds, residuals, exit status and deviations. Preserve unfavorable cases. A small exploratory batch can use a single file.
 
-Return in `inquiry/`: (1) pre-registration note, (2) executable script + raw output artifacts, (3) exact witness/certificate statement (if applicable), and (4) explicit separation of finite result vs target-class implication.
+Distinguish a finite reading, an exact certificate and a target-class statement. State which logical direction the certificate establishes. A single admissible counterexample refutes a universal proposition. A finite list of failed witnesses rarely rules out existence. Moving from sampled or finite behavior to a wider claim needs a valid argument, reduction or stated empirical design.
+
+When definitions disagree, retain both readings, inspect the resolution and test what differs. End a run once the planned decision is reached. If the target remains unresolved, return to [persistence](persistence.md) or [discovery](discovery.md).

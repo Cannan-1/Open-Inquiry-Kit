@@ -1,0 +1,70 @@
+\section{Real-space electronic count signatures of the tuned isospectral family}\label{sec:counts}
+
+Disjoint electron-count windows isolate the three signed chord contributions to the hexagon response (Fig.~\ref{fig:apertures}).
+
+\subsection*{Electronic count covariance scaling limit}
+
+Along the tuned circular family of Theorem~\ref{th:slice}, set $A=4\epsilon/3$ and electron density $n_e=\nu/(2\pi)$. Write $\widehat f(k)=\int e^{-ik\cdot x}f(x)\,\dd^2 x$, $\int_k=\int\dd^2 k/(2\pi)^2$, $C_R(y)=\cov(n_0,n_y)$, $\widehat C_R^{\,m}(q)=e^{-q^2/2}\sbar_R(q)$, and $S_{e,R}(q)=1-e^{-q^2/2}+\widehat C_R^{\,m}(q)/\nu$. For fixed smooth real window profiles $f,g\in C_c^\infty(\mathbb R^2)$, define the rescaled electron counts $N_{f,R}=\sum_i f(r_i/R)$, cross-correlation $K_{fg}(u)=\int f(x)g(x+u)\,\dd^2 x$, and signed chord measure (with $\sigma_a$ uniform on the circle of radius $a$)
+\[
+ \eta_{\rm hex}=6(\delta_0-2\sigma_1+2\sigma_{\sqrt{3}}-\sigma_2).
+\]
+
+\begin{theorem}[Electronic count covariance at the hexagon chords]\label{th:count}
+Along the tuned circular isospectral family of Theorem~\ref{th:slice},
+\begin{equation}
+ \lim_{R\to\infty}\Cov_R(N_{f,R},N_{g,R})
+ =\frac{\nu}{4\pi}\int\nabla f\cdot\nabla g\,\dd^2 x
+ +\frac{A}{2\pi}\int K_{fg}(u)\,\eta_{\rm hex}(\dd u).
+ \label{count}
+\end{equation}
+The unperturbed Laughlin state contributes only the first, smooth-window gradient term, while for $g=f$ the excess variance equals $\frac{A}{2\pi}\bigl\langle\int\bigl|\sum_{j=0}^5(-1)^j f(x+O_\theta c_j)\bigr|^2\dd^2 x\bigr\rangle_\theta\ge 0$.
+\end{theorem}
+
+\begin{proof}
+\proofstep{Uniform Gram bound on $|q|\le 1$ and large-momentum tail}
+In the tree representation of Lemma~\ref{le:leaf} without momentum differentiation, $|q|\le 1$ translates a root orbital by bounded distance with unit-modulus phase, so the free-leaf angular integral and tree bound~\eqref{one} give, for $s=n+m\ge1$,
+\begin{equation}
+ \sup_{|q|\le 1}|I_{nm}(q)|\le R^{-1}c\,b^s n!\,m!\,(1+s)^p,
+ \label{low}
+\end{equation}
+and hence $|\Delta\sbar(q)|\le c'\lambda_R^2/R=O(R^{-2})$ uniformly on $|q|\le 1$. Integrating Eq.~\eqref{tail} gives $\|\widehat C_R^{\,m}\|_\infty\le C(1+R)^2$. Against any Schwartz test $\psi$, splitting $\int_k\psi(k)R^2\Delta\widehat C_R^{\,m}(k/R)$ at $|k|=R$ bounds $|k|\le R$ uniformly via Eq.~\eqref{low} and $|k|>R$ by $O_\psi(R^{6-M})$, so Eq.~\eqref{shapeslice} and dominated convergence give $\int_k\psi(k)R^2\Delta\widehat C_R^{\,m}(k/R)\to A\int_k\psi(k)H_{\rm hex}(|k|)$.
+
+\proofstep{Parseval conversion to real-space counts}
+In $\Cov_R(N_{f,R},N_{g,R})=n_e R^2\int_k\overline{\widehat f(k)}\,\widehat g(k)\,S_{e,R}(k/R)$, the unperturbed integrand $R^2 S_{e,0}(k/R)\le C|k|^2$ converges pointwise to $|k|^2/2$, producing $\frac{\nu}{4\pi}\int\nabla f\cdot\nabla g\,\dd^2 x$, while $\Delta S_{e,R}=\Delta\widehat C_R^{\,m}/\nu$ and $\widehat\sigma_a(k)=J_0(a|k|)$ yield $\frac{A}{2\pi}\int K_{fg}(u)\,\eta_{\rm hex}(\dd u)$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering\includegraphics[width=.78\linewidth]{figures/figS2.pdf}
+\caption{Real-space electron-count covariance across the three hexagon chords in the tuned isospectral family. (a) Support of the signed chord measure $\eta_{\rm hex}/6=\delta_0-2\sigma_1+2\sigma_{\sqrt{3}}-\sigma_2$ in rescaled displacement $\bm u$ (solid blue for positive weight, dashed red for negative weight). (b) Disjoint smooth apertures of radius $0.05R$ separated by chords $R$, $\sqrt{3}R$, and $2R$ isolate single rings of $\eta_{\rm hex}$, producing alternating $-,+,-$ count covariances (Theorem~\ref{th:count} and Proposition~\ref{th:shell}).}
+\label{fig:apertures}
+\end{figure}
+
+\subsection*{Disjoint apertures, correlation reach, and finite-sample scaling}
+
+\begin{proposition}[Signed disjoint apertures and correlation-length lower bound]\label{th:shell}
+For $0<h<(2-\sqrt{3})/4$, let $0\le w\le 1$ be a smooth radial bump equal to $1$ on $|x|\le h/2$ and $0$ on $|x|\ge h$, and set $f=w$, $g=w(\,\cdot-a e_1)$ with $a\in\{1,\sqrt{3},2\}$. Then the limiting count covariances alternate in sign as $-,+,-$ with magnitude at least $6A|\beta_a|h^3/(128\pi a)$, where $(\beta_1,\beta_{\sqrt{3}},\beta_2)=(-2,+2,-1)$. Consequently, at large $R$ there exists $y_R$ in $(a-2h)R\le|y_R|\le(a+2h)R$ where $C_R(y_R)$ has that sign and $|C_R(y_R)|\ge c_{a,h,\epsilon}R^{-4}$. Any exponential envelope $|C_R(y)|\le K e^{-|y|/\xi_R}$ with $R$-independent $K$ must therefore satisfy
+\begin{equation}
+ \xi_R\ge\frac{(a-2h)R}{4\log R+\log(K/c_{a,h,\epsilon})}.
+ \label{length}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Disjoint supports eliminate $\int\nabla f\cdot\nabla g$ in Eq.~\eqref{count}, while $\operatorname{supp}K_{fg}\subset\{|u-a e_1|\le 2h\}$ meets only the circle of radius $a$, contributing at least $(\pi h^2/16)\cdot h/(4\pi a)$ on $|\theta|\le h/(4a)$. Since contact and Gaussian self-terms between disjoint apertures are $O(R^4 e^{-(a-2h)^2 R^2/2})$, dividing the integral of $C_R(y)$ by $R^4(\int w)^2$ gives $|C_R(y_R)|\ge c_{a,h,\epsilon}R^{-4}$ and Eq.~\eqref{length}.
+\end{proof}
+
+At each sufficiently large fixed $R$, local convergence along the spherical subsequence gives all three signs for sufficiently large $N$. Resolving $q\sim1/R$ requires $r_Q\gg R$ and resolving the inner crossover $q\sim1/R^2$ requires $r_Q\gg R^2$. An imaging point-spread function of width $O(1)$ in magnetic-length units leaves Eq.~\eqref{count} unchanged.
+
+\begin{proposition}[Sample covariance of independent lossy snapshots]\label{th:loss}
+Let $M\ge2$ snapshots be independent. In each, thin the electrons independently with fixed efficiency $0<p<1$. For disjoint nonzero apertures $f,g$ of Proposition~\ref{th:shell}, the usual sample covariance of the observed counts, divided by $p^2$, is unbiased. Fixed root-mean-square error for this estimator requires $M=\Omega(R^4)$.
+\end{proposition}
+
+\begin{proof}
+Write the observed counts as $X_i=pN_{f,i}+\zeta_{f,i}$ and $Y_i=pN_{g,i}+\zeta_{g,i}$. Conditional on the underlying configurations, the two noises in each shot are centered and independent, with variances $p(1-p)N_{f^2,i}$ and $p(1-p)N_{g^2,i}$. The estimator is $X^{\mathrm T}PY/[p^2(M-1)]$, $P=I-\bm1\bm1^{\mathrm T}/M$. Since $P_{ii}/(M-1)=1/M$, each product $\zeta_{f,i}\zeta_{g,i}$ enters with coefficient $1/(p^2M)$. Conditionally, these diagonal products are orthogonal to one another, to the linear terms, and to all off-diagonal products. Their variances alone give
+\[
+ \operatorname{Var}(\widehat{\Cov})\ \ge\
+ \frac{(1-p)^2}{p^2M}\,\langle N_{f^2}N_{g^2}\rangle
+ =\frac{(1-p)^2}{p^2M}\left[n_e^2R^4\int f^2\int g^2+O(1)\right],
+\]
+using Theorem~\ref{th:count} on $f^2,g^2$ for the covariance term.
+\end{proof}

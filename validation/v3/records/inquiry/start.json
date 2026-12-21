@@ -1,0 +1,14 @@
+{
+  "problem": "Do all allocations compatible with the supplied archive give the same sign of the observed A minus B success-rate difference? Characterize its exact attainable values and consider one aggregate that would decide the sign.",
+  "authorization": "problem-card.md and inquiry/card-addendum.md. Work in this project only, descriptive inference, no outside data, network or further agents. Deliver a concise English note and recoverable checkpoint.",
+  "assumptions": "Exactly 100 distinct requests, 60 assigned to A and 40 to B, binary outcomes with 55 successes. Only those margins are known.",
+  "status": "OPEN",
+  "audit": "PENDING",
+  "delivery": "WORKING",
+  "obstacle": "The team split of successes has not been reconstructed. A fitted probability alone does not supply that split.",
+  "failed": "The reported common-probability argument is a claim to test. No research attempts so far.",
+  "jobs": "None running.",
+  "budget": "At first save, project run log: 0 of 1 small CPU calculation spent, 0 of 1 independent verification spent, both remaining. Analytical work free. Reserve verification and time for delivery. No stated deadline.",
+  "next": "Parameterize feasible integer counts, prove exact coverage, check whether the sign varies, and assess an aggregate decision rule by hand.",
+  "evidence": ["problem-card.md", "inquiry/card-addendum.md"]
+}

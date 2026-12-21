@@ -1,0 +1,68 @@
+\section{General strained shape distributions and the inner momentum window}\label{sec:shape}
+
+\subsection*{Strained hexagon generator and susceptibilities}
+
+For $s=(s_1,s_2)\in\mathbb R^2$, let $Z(s)$ be the symmetric traceless matrix with $Z_{11}=-Z_{22}=s_1$ and $Z_{12}=Z_{21}=s_2$. Averaging the six-site transfer~\eqref{G} over deformed vertices $z_h=x+R O_\theta e^{Z(s)/R}c_h$ against a finite, compactly supported, radially invariant real measure $\mu(\dd s)$ prior to squaring defines a strained generator $G_R$. Because $O_\alpha Z(s)O_{-\alpha}=Z(O_{2\alpha}s)$, radial invariance of $\mu$ preserves Hermiticity and antiunitary reflection symmetry (and lifts via north-pole exponential charts and Haar averaging to the sphere). With $M_*=\sup_{\mathrm{supp}\,\mu}|s|$ and total variation $\|\mu\|_{\rm TV}$, vertex chords stay bounded by $2Re^{M_*/R}$ with $O_{M_*}(1)$ deviations from the regular hexagon, preserving all tree and derivative bounds of Secs.~\ref{sec:dyn}--\ref{sec:trees}.
+
+\begin{theorem}[Resolved shape susceptibilities]\label{th:shape}
+Let $d_j^{\rm u}=\tfrac{1}{2}\partial_\lambda^2 s_j(0,R)$ and $K(s)=e^{-3|s|^2/2}$. Then
+\begin{equation}
+ \lim_{R\to\infty}\frac{32 d_6^{\rm u}}{D R^5}=A_\mu,\qquad
+ \lim_{R\to\infty}\frac{8 d_4^{\rm u}}{D R}=B_\mu,\qquad
+ (A_\mu,B_\mu)=\iint (K,-\Delta K)(s-t)\,\dd\mu(s)\dd\mu(t).
+ \label{two}
+\end{equation}
+Both limits are strictly positive for every nonzero measure $\mu$. For the dilated family $\mu_b$ (pushforward under $s\mapsto bs$), $U(b)=A_{\mu_b}$ and $V(b)=B_{\mu_b}/6$ obey $V=U+(b/2)U'$.
+\end{theorem}
+
+\begin{proof}
+\proofstep{Sixth-order susceptibility $A_\mu$}
+Condition on strain vectors $s,t$ in Lemma~\ref{le:match}, shifting the cutoff by $O_{M_*}(1)$. In a neutral window write $\theta'=\theta+\alpha_0+\delta$, with $\alpha_0=2\pi a/3$ and $\delta=v/R$. Relabel the second hexagon by $c_{j-2a}=O_{-\alpha_0}c_j$. The two matrices acting on the same $c_j$ are now
+\[
+ L=O_\theta e^{Z(s)/R},\qquad
+ L'_{\rm eff}=O_{\theta+\delta}e^{Z(t')/R},\qquad t'=O_{2\alpha_0}t .
+\]
+By radial invariance we may replace $t'$ by $t$ under the integral. Equal centroids and second moments cancel all Weyl phases, leaving the overlap $p\exp[-3|u|^2/2-3R^2\|L-L'_{\rm eff}\|_F^2/4]$. In all three windows $R O_{-\theta}(L'_{\rm eff}-L)\to vJ+Z(t-s)$, with squared norm $2v^2+2|t-s|^2$. Integration in $(u,v)$ thus gives $D K(t-s)/R$ to leading order. The strain correction to $F_\theta(\kappa)$ is $O_{K_0,M_*}(1/R)$ in $C^6$. Lemma~\ref{le:leaf} and Proposition~\ref{pr:scaling} give the first limit in Eq.~\eqref{two}.
+
+\proofstep{Quartic susceptibility $B_\mu$}
+Applying independent shears $h,h'$ as in Lemma~\ref{le:shear} shifts the body-frame matrix to $vJ+Z(t-s)+(h'-h)O_{-\theta}L_0 O_\theta$ with $L_0=\bigl(\begin{smallmatrix}0&0\\1&0\end{smallmatrix}\bigr)$. Integrating out $v$ leaves $K(t-s+(h'-h)u_\theta/2)$ for a unit vector $u_\theta$ rotating at angle $2\theta$. Differentiating in $h,h'$ brings down $-(u_\theta\cdot\nabla)^2 K/4$, whose $\theta$-average is $-\Delta K/8$. Restoring $R^2$ gives $\|J_1\|_0^2/R\to D B_\mu/8$ and the second limit in Eq.~\eqref{two}.
+
+\proofstep{Positivity and dilation law}
+With $\hat\mu(\xi)=\int e^{-is\cdot\xi}\dd\mu(s)$ and $\hat K(\xi)=(2\pi/3)e^{-|\xi|^2/6}$, Plancherel's theorem gives $(A_\mu,B_\mu)=\frac{2\pi}{3}(\|g\|_2^2,\|\nabla g\|_2^2)$ for $\hat g(\xi)=e^{-|\xi|^2/12}\hat\mu(\xi)$. Both norms are positive for $\mu\ne0$. Differentiating $U(b)=\iint K(b(s-t))\,\dd\mu(s)\dd\mu(t)$ and using $-\Delta K=(6-9|s|^2)K$ gives $U+(b/2)U'=V(b)$. At $\mu=\delta_0$, $(A_{\delta_0},B_{\delta_0})=(1,6)$ ($U=V=1$).
+\end{proof}
+
+For a uniform ring at radius $a$, setting $z=3a^2b^2$ gives
+\begin{equation}
+ U=e^{-z}I_0(z),\qquad V=e^{-z}\bigl[(1-z)I_0(z)+z I_1(z)\bigr],
+ \label{ring}
+\end{equation}
+whose ratio $U/V\to 2$ as $z\to\infty$. For a compactly supported radial density $f\in H^1$, rescaling $\widehat{\mu_b}(\xi)=\hat f(b\xi)$ gives $b^2 U\to(2\pi/3)\|f\|_2^2$ and $6b^4 V\to(2\pi/3)\|\nabla f\|_2^2$, so $U/V\sim 6b^2\|f\|_2^2/\|\nabla f\|_2^2$ grows quadratically with strain width $b$ [e.g., $U/V\sim 9b^2/10$ for the $C^1$ profile $f(r)=3(1-r^2)_+^2/\pi$].
+
+\begin{proposition}[Exact quartic tuning for general shape laws]\label{pr:shapeslice}
+For any fixed compactly supported radial probability law $\mu$, put $U=A_\mu$ and $V=B_\mu/6$. For every $\epsilon>0$, $\Delta s_4=\epsilon$ admits solutions $\lambda_R$ at all sufficiently large $R$ satisfying
+\begin{equation}
+ R\lambda_R^2\longrightarrow\frac{4\epsilon}{3DV},\qquad
+ \frac{\Delta s_6}{R^4}\longrightarrow\frac{\epsilon U}{24V},\qquad
+ R^2\Delta\sbar(\kappa/R)\longrightarrow\frac{4\epsilon U}{3V}\,H_{\rm hex}(\kappa),
+ \label{shapeslice}
+\end{equation}
+with the third limit holding in $C^6$ on compact intervals.
+\end{proposition}
+
+\begin{proof}
+For $R\ge 2(1+\sup_{\mathrm{supp}\,\mu}|s|)$, all free-leaf chords remain in $[e^{-1/2}R,2e^{1/2}R]$ and integrating an $(n+m)$-node tree against $\mu$ multiplies its bound by $\|\mu\|_{\rm TV}^{n+m}$, preserving Eqs.~\eqref{leaf} and \eqref{Jbound} on a common interval. Bracketing $\Delta s_4=\lambda^2 R[3DV/4+o_\mu(1)+O_\mu(\lambda^2)]=\epsilon$ by continuity yields Eq.~\eqref{shapeslice}.
+\end{proof}
+
+\subsection*{Inner momentum window \texorpdfstring{$q=\eta/R^2$}{q = eta/R2}}
+
+Along the tuned sequence of Proposition~\ref{pr:shapeslice}, put $g_R(x)=R^2\Delta\sbar(x/R)$, which converges to $g=\frac{4\epsilon U}{3V}H_{\rm hex}$ in $C^6([-1,1])$ with $g_R(0)=g_R''(0)=0$, $[x^4]g_R=\epsilon/R^2$, and $[x^6]g_R\to\epsilon U/(24V)$. By Taylor's theorem through fifth order,
+\[
+ \left|g_R(x)-\frac{\epsilon x^4}{R^2}-\frac{g_R^{(6)}(0)}{6!}x^6\right|
+ \le\frac{|x|^6}{6!}\sup_{|z|\le|x|}\bigl|g_R^{(6)}(z)-g_R^{(6)}(0)\bigr|.
+\]
+Setting $x=\eta/R$ on $|\eta|\le L$ and multiplying by $R^6$ gives, uniformly on compact $\eta$-intervals,
+\begin{equation}
+ R^8\Delta\sbar(\eta/R^2)\longrightarrow\epsilon\eta^4+\frac{\epsilon U}{24V}\,\eta^6.
+ \label{innerS}
+\end{equation}
+The quartic and sixth-order contributions to the increment cross at $\eta=\sqrt{24V/U}$ ($\eta=\sqrt{24}$ for the regular hexagon $U=V=1$ in Letter Fig.~2(b)). Because $B_\mu>0$ for every nonzero compactly supported radial measure $\mu$ (Theorem~\ref{th:shape}), any nonzero octupole deformation in this class carries a positive leading quartic shear cost.

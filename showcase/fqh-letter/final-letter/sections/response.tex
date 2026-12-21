@@ -1,0 +1,59 @@
+\section{General static quadratic response and multi-time interference}\label{calc}
+
+Since $s_4$ and $s_6$ are stationary at $H_1$ (Theorem~\ref{stat}), we compare $V_R$ and $A_0(R)$ through the quadratic response $[t^2]\sbar(q)=\tfrac{1}{2}\partial_t^2\sbar_t(q)|_{t=0}$.
+
+\subsection*{Static quadratic response formula}
+
+Let $\widetilde H_1=H_1+\mu(N-\hat N)$ generate real-time evolution $\tau_s=\exp(\ii s\mathcal L_{\widetilde H_1})$. Use the cutoff of Sec.~\ref{sec:input}, $F(E)=\int f(s)e^{\ii sE}\,\dd s=-1/E$ for $|E|\ge g/2$, where $g$ is a uniform full-Fock gap and $f$ is purely imaginary and odd. With $t$ the static coupling, $Y_t=F(\mathcal L_{\widetilde H_1+tW})W$, $U'=Y_t U$, $Y=Y_0$, and per-flux covariance $(A,B)_q=M^{-1}\cov(A,B)$, differentiating $\sbar_t(q)$ twice at $t=0$ gives
+\begin{align}
+ D_1&=[\bar\rho(q),Y], &
+ E_2&=[[\bar\rho(q),Y],Y]+[\bar\rho(q),\dot Y],\nonumber\\
+ \dot Y&=\ii\int f(s)\,\dd s\int_0^s\dd u\,[\tau_u W,\tau_s W], &
+ [t^2]\sbar(q)&=(D_1,D_1)_q+\operatorname{Re}(\bar\rho(q),E_2)_q,
+ \label{hessstatic}
+\end{align}
+where $\dot Y=\partial_tY_t|_{t=0}$ arises from Duhamel differentiation of $e^{\ii s(\widetilde H_1+tW)}W e^{-\ii s(\widetilde H_1+tW)}$ at $t=0$. For $\widetilde H_1=\diag(0,\Delta)$, $W=\bigl(\begin{smallmatrix}0&c\\c&d\end{smallmatrix}\bigr)$ and $A=\sigma_x+a\sigma_z$, the three terms reproduce $[t^2]\operatorname{var}_t A=(4a^2c^2-4c^2-4acd)/\Delta^2$, with the last term coming from $\dot Y$.
+
+\subsection*{Multi-time locality and static interference bound}
+
+\begin{lemma}[Multi-time cluster cut and static interference]\label{lem:staticcross}
+In the shifted gapped parent $\widetilde H_1$, consider interactions with a bounded number of coherent slots per root (separated by at most $O(R)$, with rapid local seminorms evaluated at each slot center) and bounded angular/radial measures as in Secs.~\ref{three} and \ref{shell}.
+\begin{enumerate}
+ \item For two groups of slots evolved at times $|s_i|\le T$, the graded factorization error obeys
+ \[
+  \bigl|\omega(A_{\rm I}A_{\rm II})-\omega(A_{\rm I})\omega(A_{\rm II})\bigr|
+  \le C_b(1+T)^{a_b}\sum_{i\in{\rm I},\,j\in{\rm II}}(1+|z_i-z_j|)^{-b}.
+ \]
+ \item For $X_R(\kappa)=(\bar\rho,E_2)_{\kappa e_1/R}$ on any compact interval $|\kappa|\le K_0$ and all $R\ge 1$,
+ \[
+  (E_2,E_2)_{\kappa e_1/R}\le C_{K_0},\qquad
+  |X_R(\kappa)|\le C_{K_0} R^{-2},\qquad
+  \|\partial_\kappa^j X_R\|_\infty\le C_{K_0,j}R^{-2+j/12}\quad (0\le j\le 6).
+ \]
+ The momentum derivatives refer to the planar limit. The real-space bounds are uniform in sphere size, $R$, and internal slot separations.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\proofstep{Multi-time graded cluster cut}
+Consider the ordered products $P=\prod_{i\in{\rm I}}\tau_{s_i}A_i$ and $Q'=\prod_{j\in{\rm II}}\tau_{s_j}A_j$ of parity-homogeneous physical slots, normalized in a sufficiently high seminorm $p_{z_i,l'}$. Applying the graded product rule twice and approximating each pair in disjoint balls as in Eq.~\eqref{bilcluster} yields
+\[
+ \|[\tau_v P,Q']_{\rm gr}\|
+ \le C_D(1+T+|v|)^{M_D}
+       \sum_{i,j}(1+d(z_i,z_j))^{-D},
+\]
+which depends only on the individual slot centers. Since $\tau_{s_i}$ commutes with $\widetilde H_1$, $\|[\widetilde H_1,P]\|$ is likewise bounded by summing the single-slot generator norms. Because the full-Fock gap applies to both centered spectral orderings (including opposite nonzero charges), applying the contact and principal-value estimates of Sec.~\ref{sec:input} with $D\ge2b$ and $1+T+|v|\le(1+T)(1+|v|)$ establishes part~1 independently of the internal group diameters. Any time-dependent local remainder enters as an additional slot weighted by its seminorm, graded exchanges reorder interleaved groups at the same pairwise cost, and the filters integrate every resulting time polynomial (including the extra segment of length $|s|$ in $\dot Y$).
+
+\proofstep{Integrating the connected commutators}
+Using Eq.~\eqref{resolution} for each density, let $L_{AB}$ denote the sum of inverse distance powers between slots in blocks $A$ and $B$. The norm of $[[A,B],C]$ is bounded by a time polynomial times either $L_{AB}$ or (by the Jacobi identity) $L_{AC}+L_{BC}$, so their geometric mean links the three blocks by two edges. The same bound governs the two nestings in $[\bar\rho,[\tau_u W,\tau_s W]]$. In a covariance, part~1 applied to the expanded products supplies an additional link across the two groups, and taking the geometric mean with the internal commutator bounds yields a sum over spanning trees in which every link retains any prescribed decay exponent $p$ (since the initial decay order is arbitrary).
+
+At fixed angles, each planar edge displacement $w_e$ is a relative translation plus fixed vertex offsets, giving unit Jacobian in tree coordinates with one density center fixed per flux (on the sphere, integrating from the leaves uses the bounded area density of each free vertex under Haar rotation). Because each block has diameter $O(R)$, the separation between the two density centers divided by $R$ is at most $C+\sum_e|w_e|/R$, so 24 momentum derivatives cost integrable edge moments whenever $p>26$, yielding $(E_2,E_2)_{\kappa e_1/R}\le C_{K_0}$ and $\|\partial_\kappa^{24}X_R\|_\infty\le C_{K_0}$ on $|\kappa|\le K_0+1$. Combining this with $\sbar_0(\kappa/R)=O_{K_0}(R^{-4})$ via Cauchy--Schwarz gives $|X_R|\le C_{K_0}R^{-2}$, and applying the 24-point stencil of Sec.~\ref{sec:trees} with step $R^{-1/12}/24$ extends the bound to $O(R^{-2}R^{j/12})$ through $j=6$ on $|\kappa|\le K_0$.
+\end{proof}
+
+For later use, let $A_z$ be an evolved slot of charge $h$ and factor out its center phase. By Eq.~\eqref{resolution},
+\[
+ e^{\ii q\cdot z}[\bar\rho(q),A_z]
+ = e^{q^2/4}\int e^{-\ii q\cdot(y-z)}[n_y,A_z]\,\dd m(y)
+ = h A_z+\epsilon_z .
+\]
+At $q=\kappa e_1/R$ the remainder and its first six $\kappa$ derivatives are $O_{K_0}((1+|s|)^a/R)$ in any prescribed slot seminorm. Since $\int[n_y,A_z]\,\dd m(y)=hA_z$, the Taylor remainder is bounded by spatial moments of $[n_y,A_z]$, finite by Lemma~3.4(ii) of Ref.~\cite{Stability} with weight $(1+|y-z|)^k$. For the neutral density $b_z(s)=\tau_s(n_z-\nu)$ the linear term is $-q_1\partial_{z_2}b_z(s)$, since $i[d\Gamma(X_1),b_z(s)]=\partial_{z_2}b_z(s)$ by translation invariance. Taylor subtraction to this order leaves $O_{K_0}((1+|s|)^a/R^2)$ with the same derivatives.

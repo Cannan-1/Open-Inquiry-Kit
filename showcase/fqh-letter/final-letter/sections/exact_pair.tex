@@ -1,0 +1,275 @@
+\section{Exact shear saturation and radial two-body parent rigidity}\label{sec:exactpair}
+
+At $s_4=1/12$ the minority shear polarization vanishes. The ordered Ward identity then propagates the zero bulk variance of the Hamiltonian to every iterated relative-shear commutator. At high transfer spin, Lemma~\ref{lem:pairnull} identifies the null space with vacant incoming pair channels. For a radial parent, the resulting finite differences [Letter Eq.~(10)] force $p_1=0$, and the two-sided variational bound~\eqref{eq:ep-select} fixes the state. As in quantum Hall bootstrap bounds on the energy~\cite{Bootstrap}, the argument uses positivity of reduced density matrices and allows signed pseudopotentials.
+
+\subsection*{Hypotheses and main rigidity theorem}
+
+At $\nu=1/3$ in the conventions of Sec.~\ref{sec:model}, consider a homogeneous, rotation- and charge-invariant planar bulk state $\omega$ extracted along a common convergent subsequence of spherical singlets $\Phi_Q$ at $Q=3(N-1)$ alongside the unit-$V_1$ Laughlin singlets $\Omega_Q\to\omega_0$. We impose four conditions.
+\begin{itemize}
+ \item[{\upshape\bfseries (A1)}] \emph{Neutral bulk gap:} $\omega$ is a ground state with a strictly positive spectral gap $g>0$ on its centered local neutral excitation space.
+ \item[{\upshape\bfseries (A2)}] \emph{Rapid charged-operator spatial clustering:} At every fixed word length $a$ and exponent $l>0$, projected coherent creation and annihilation words cluster across any cut of minimum separation $d$ with error $C_{a,l}(1+d)^{-l}$, uniformly over internal positions within each group and with the fermionic grading signs for charged groups (Lemma~\ref{le:cluster} for $\omega_0$). By coherent resolution of the identity, any fixed local oscillator excitation $|z;m\rangle$ or spatial derivative $\partial_z^\gamma|z\rangle$ expands in displaced coherent states weighted by polynomial--Gaussian kernels and Weyl-phase polynomials, which are absorbed by the arbitrary inverse-power decay of {\upshape\bfseries (A2)} to yield rapid joint relative-moment bounds for ordered cumulants and their spatial derivatives.
+ \item[{\upshape\bfseries (A3)}] \emph{Ordered bulk shear Ward identity:} For every fixed neutral local probe $B$ (and finite products of rapidly localized probes) with $\delta B=B-\omega(B)$, set
+ \begin{equation}
+  L_B(q)=e^{|q|^2/4}\int e^{-\ii q\cdot y}\,\omega(\delta B^\dagger\delta n_y)\,\dd m(y),
+  \qquad q_\pm=q_x\pm\ii q_y.
+  \label{eq:ep-leg}
+ \end{equation}
+ The two circular quadratic coefficients $[q_\pm^2]L_B$ are represented in the connected zero-momentum fluctuation space by circular shear vectors whose squared norms sum to $s_4=w_++w_-$ and differ by $\sigma=\nu(\mathcal S-1)/8$ \cite{MetricBound,SelfDual,Golkar,KH}. In our magnetic orientation (verified on $\omega_0$ in Sec.~\ref{sec:soft}), the minority vector represents $[q_+^2]L_B$ with squared norm $w_-=(s_4-\sigma)/2$. For given $s_4$, Letter Eq.~(2) fixes $w_\pm$. Condition~{\upshape\bfseries (A3)} requires a common pair of vectors for all such probes and products.
+ \item[{\upshape\bfseries (A4)}] \emph{Rapidly decaying radial two-body parent:} Up to $\hat N$-dependent scalars, the Hamiltonian is a Hermitian radial two-electron interaction with odd relative pseudopotentials $h_m$ ($m=1,3,\dots$) obeying $\sup_{m\,\text{odd}}(1+m)^l|h_m|<\infty$ for every $l>0$. This covers all finite-range pseudopotentials as well as rapidly decaying radial potentials $V_{\rm phys}(r)$ whose profile $\widetilde V(u)=V_{\rm phys}(2\sqrt{u})$ ($u=r^2/4$) satisfies $\int_0^1 u|\widetilde V(u)|\,\dd u<\infty$ [splitting $h_m=\int_0^\infty e^{-u}u^m \widetilde V(u)\,\dd u/m!$ at $u=m/2$].
+\end{itemize}
+
+\begin{theorem}[Exact quartic saturation for radial pair parents]\label{th:exactpair}
+Let $\omega$ be a shift-three bulk liquid satisfying hypotheses {\upshape\bfseries (A1)}--{\upshape\bfseries (A4)}. If it saturates Haldane's bound, $s_4=1/12$ ($w_-=0$), then up to particle-number scalars its pair interaction is $a H_1$ with $a>0$, where $H_1=\sum_{i<j}P_1^{ij}$. Moreover, $\omega$ coincides with the unperturbed Laughlin state $\omega_0$ on all local observables and has $s_6=5/144$.
+\end{theorem}
+
+\subsection*{Centered energy nullity and iterated shear commutators}
+
+For any extensive neutral operator $B=\int b_x\,\dd m(x)$ with translated localized densities, let $[B]_0$ denote its connected zero-momentum fluctuation vector with squared norm $\|[B]_0\|^2=\int\omega(\delta b_0^\dagger\delta b_x)\,\dd m(x)$ and inner product $\langle[A]_0,[B]_0\rangle=\int\omega(\delta a_0^\dagger\delta b_x)\,\dd m(x)$ (equivalently, the limit of windowed covariances divided by $\int|\chi_L|^2\,\dd m$, after subtracting particle-number scalars).
+
+\proofstep{Energy nullity from the neutral gap}
+Write $H=\int h_x\,\dd m(x)$ with Hermitian local densities. For a nonzero real bump $\chi\in C_c^\infty(\mathbb R^2)$, set $\chi_L(x)=\chi(x/L)$ and $H_L=\int\chi_L(x)\delta h_x\,\dd m(x)$. By {\upshape\bfseries (A1)}, the neutral energy form satisfies
+\[
+ 2g\,\omega(H_L^2)\le\omega\bigl([H_L,[H,H_L]]\bigr),\qquad
+ [H,H_L]=\tfrac{1}{2}\iint\bigl(\chi_L(y)-\chi_L(x)\bigr)[h_x,h_y]\,\dd m(x)\dd m(y).
+\]
+In the double commutator $[h_0,[h_x,h_y]]$, two CAR overlap contractions link the three even coherent words. Gaussian overlaps and rapid relative decay~{\upshape\bfseries (A4)} make the first absolute moment $\iint|x-y|\,\|[h_0,[h_x,h_y]]\|\,\dd m(x)\dd m(y)$ finite (putting $H_L$ in the energy form domain via local truncation). By Lipschitz continuity of $\chi_L$, the right-hand side is $O(L^{-1}\int|\chi_L|\,\dd m)=O(L)$, whereas translation invariance and integrable covariance give $\lim_{L\to\infty}L^{-2}\omega(H_L^2)=\bigl(\int\chi^2\,\dd m\bigr)\|[H]_0\|^2$. Dividing by $L^2$ yields $[H]_0=0$.
+
+\proofstep{Propagating zero fluctuation under circular shear}
+Let $B=\int b_z\,\dd m(z)$ be any rapid pair source with $[B]_0=0$. For a centered local neutral probe $A$ and fixed $y$, Cauchy--Schwarz at zero momentum with the probe $\delta n_y A$ gives $\int\omega(A^\dagger\delta n_y\delta b_z)\,\dd m(z)=0$. For the reversed ordering at fixed $z$, apply Eq.~\eqref{eq:ep-leg} to $\delta b_z^\dagger A$. At exact saturation $s_4=\sigma$ ($w_-=0$), the $q_+^2$ coefficient vanishes. Because the connected ordered triple has finite second absolute moments in both relative coordinates by~{\upshape\bfseries (A2)}, integrating over $z$, Fourier transforming in $y$, and subtracting the two orderings yields
+\[
+ [q_+^2]\,\omega\bigl(A^\dagger[\bar\rho(q),B]\bigr)_c=0.
+\]
+
+On any two-electron kernel $I_{\rm cm}\otimes t$ in center-of-mass and relative coordinates $C=(\bm X_1+\bm X_2)/2$ and $r=(\bm X_1-\bm X_2)/\sqrt{2}$, the pair density is $e^{-\ii q\cdot C}2\cos(q\cdot r/\sqrt{2})$. Setting $b=(r_x+\ii r_y)/\sqrt{2}$ and $U=(b^\dagger)^2$, the commutator of $2\cos(q\cdot r/\sqrt{2})$ with $t$ has zero constant and linear terms and $q_+^2$ coefficient $-[U,t]/4$ (so $e^{-\ii q\cdot C}$ contributes no derivative at this order). Testing against anchored densities $A$ shows that the extensive lift $B_{[U,t]}$ has zero bulk norm. Commutation with $U$ multiplies shifted matrix entries by factors of at most polynomial growth in oscillator level. Each fixed iterate therefore retains rapid decay. Iterating from $H=B_{t_H}$ proves
+\begin{equation}
+ [B_{\ad_U^n t_H}]_0=0\qquad (n=0,1,2,\dots),
+ \label{eq:ep-iterates}
+\end{equation}
+where $B_t$ denotes the extensive lift of $I_{\rm cm}\otimes t$ summed over unordered pairs.
+
+\subsection*{Relative Weyl symbols, pair Grams, and positivity of \texorpdfstring{$\bar S(k)$}{S(k)}}
+
+Write $\dd\kappa(k)=\dd^2 k/(2\pi)$ and $\dd m(x)=\dd^2 x/(2\pi)$. Extend every physical (odd-parity) relative pair kernel by zero on the even oscillator subspace, let $P$ be relative parity, and set $T_r(k)=\exp(-\ii k\cdot r)$. Define the Hilbert--Schmidt isometry $\mathcal W$, symplectic Fourier exchange $\mathcal F$, and physical antisymmetrizer $\Pi$ by
+\begin{equation}
+ \mathcal W w=\sqrt{2}\int w(k)T_r(\sqrt{2}k)\,\dd\kappa(k),\qquad
+ \mathcal F w(k)=\int e^{\ii k\wedge p}w(p)\,\dd\kappa(p),\qquad
+ \Pi=\frac{1-\mathcal F}{2}.
+ \label{eq:ep-exchange}
+\end{equation}
+We evaluate the Weyl traces by Abel regularization with the relative number operator $N_r=b^\dagger b$. As $\varepsilon\downarrow 0$, $\operatorname{Tr}[e^{-\varepsilon N_r}T_r(k)]=(1-e^{-\varepsilon})^{-1}\exp\!\bigl[-\tfrac{|k|^2}{4}\tfrac{1+e^{-\varepsilon}}{1-e^{-\varepsilon}}\bigr]\to 2\pi\delta^{(2)}(k)$ in $\mathcal D'(\mathbb R^2)$ (vanishing pointwise for $k\ne 0$ with $\int\operatorname{Tr}[e^{-\varepsilon N_r}T_r(k)]\,\dd\kappa(k)=2/(1+e^{-\varepsilon})\to 1$) and $\operatorname{Tr}[e^{-\varepsilon N_r}T_r(k)P]=(1+e^{-\varepsilon})^{-1}\exp\!\bigl[-\tfrac{|k|^2}{4}\tfrac{1-e^{-\varepsilon}}{1+e^{-\varepsilon}}\bigr]\to 1/2$. Consequently, $\|\mathcal W w\|_{\rm HS}=\|w\|_2$ and $(\mathcal W w)P=\mathcal W(\mathcal F w)$ for all $w\in L^2(\mathbb R^2)$. On even symbols, left and right parity coincide, so physical pair kernels correspond precisely to even symbols obeying $\mathcal F w=-w$ (so $I_{\rm cm}\otimes\mathcal W w=\sqrt{2}\int w(k)\,T(k)\otimes T(-k)\,\dd\kappa(k)$ is already antisymmetric in both electron pairs). On positive even transfer spin $j$, $t=\mathcal W w$ has matrix elements $|m+j\rangle\langle m|$ ($m$ odd) and $w(k)$ transforms with angular factor $e^{-\ii j\theta}$. For any smooth compactly supported even test $f$, the normal-ordered density interaction $V_f=N_\phi^{-1}\sum_k f(k):\bar\rho(k)\bar\rho(-k):$ (without factor $1/2$) has pair kernel $2\int f(k)T_r(\sqrt{2}k)\,\dd\kappa(k)$ on odd states, i.e., $V_f=B_{\mathcal W(\sqrt{2}\Pi f)}$, which is a physical Schwartz interaction.
+
+Let $\Gamma_{\rm p}$ and $\Gamma_{\rm hole}$ denote the two-electron and two-hole removal Gram operators on normalized antisymmetric pair orbitals. For normalized exterior states $F,G$, $\langle G|\Gamma_{\rm p}|F\rangle=\omega(A^\dagger(F)A(G))$ and $\langle G|\Gamma_{\rm hole}|F\rangle=\omega(A(G)A^\dagger(F))$. Subtracting the disconnected one-body contractions leaves a four-field cumulant decaying faster than any inverse power of its diameter by~{\upshape\bfseries (A2)}, giving a bounded operator commuting with irreducible center-of-mass magnetic translations and therefore factoring as $I_{\rm cm}\otimes(\text{relative})$. Evaluating between coherent center-of-mass vacua shows that the connected deviations
+\begin{equation}
+ \Delta_{\rm p}=\Gamma_{\rm p}-\nu^2 I_{\rm odd},\qquad
+ \Delta_{\rm hole}=\Gamma_{\rm hole}-(1-\nu)^2 I_{\rm odd}
+ \label{eq:ep-ends}
+\end{equation}
+are Schwartz oscillator operators, diagonal by rotational invariance. The per-flux occupation of relative channel $m$ is $p_m=2\Gamma_{{\rm p},m}$ (the factor $2$ being the per-flux trace of $I_{\rm cm}$, since common translation by $x$ shifts the normalized center-of-mass oscillator by $\sqrt{2}x$).
+
+\paragraph*{Strict positivity of $\sbar(k)$ for $k\ne 0$.}
+Write $\xi(k)=\sbar(k)-s_\infty$ with $s_\infty=\nu(1-\nu)$. Before taking the bulk limit, subtract the covariance of the gauge-invariant quasifree state of filling $\nu$, whose coherent covariance $s_\infty e^{-|y|^2/2}$ contributes $s_\infty$ to $\sbar$. For a smooth real window $\chi_L$, the one-body kernel of the windowed mode of $n_x$ is
+\[
+ A_L(k)=\int\widehat\chi_L(k-p)e^{-|p|^2/4}T(p)\,\dd\kappa(p).
+\]
+Both the one-particle term and disconnected means cancel in this subtraction, leaving the pair trace of $A_L^\dagger\otimes A_L+A_L\otimes A_L^\dagger$ against $I_{\rm cm}\otimes\Delta_{\rm p}$ on antisymmetric pairs. The center-of-mass trace equates the two Fourier variables with a factor of $2$, division by $\int|\chi_L|^2\,\dd m$ concentrates the window measure to unit mass at $p=k$, and the factor $e^{|k|^2/2}$ removes the coherent form factor, yielding the ordinary Weyl trace of a Schwartz operator,
+\[
+ \xi(k)=4\operatorname{Tr}_{\rm odd}\!\left[\Delta_{\rm p}\cos(\sqrt{2}\,k\cdot r)\right],
+\]
+which is therefore Schwartz.
+
+Suppose $\sbar(k)=0$ at some $k\ne0$. Applying the same modulated windows to the density and to translates of a localized neutral probe $A$, equality of the two density-ordering variances together with fiber Cauchy--Schwarz forces both ordered mixed covariances to vanish, so their difference, the absolutely convergent localized commutator expectation $\omega([d\Gamma(T(k)),A])$, also vanishes. Choosing $A$ to lift the pair kernel $M=|0_{\rm cm}\rangle\langle0_{\rm cm}|\otimes|u\rangle\langle v|$ for finite odd oscillator states $u,v$, this expectation equals $\operatorname{Tr}\big(M[I_{\rm cm}\otimes\Gamma_{\rm p},T_1(k)+T_2(k)]\big)$. Because $T_1(k)+T_2(k)=2e^{-\ii k\cdot C}\cos(k\cdot r/\sqrt{2})$ and $\langle 0_{\rm cm}|e^{-\ii k\cdot C}|0_{\rm cm}\rangle=e^{-|k|^2/8}>0$, every odd matrix element of $[\Delta_{\rm p},\cos(k\cdot r/\sqrt{2})]$ vanishes. In a rotated Schr\"odinger representation, $\cos(c x)$ ($c\ne 0$) has zero-measure level sets and thus no $L^2$ eigenfunction. Any nonzero finite-dimensional eigenspace of the compact self-adjoint operator $\Delta_{\rm p}$ would be invariant under $\cos(cx)$, forcing $\Delta_{\rm p}=0$. The one- and two-body reduced density matrices would then be quasifree, giving $\sbar(k)\equiv s_\infty=\nu(1-\nu)>0$, a contradiction.
+
+\subsection*{High-spin pair null-space classification}
+
+\begin{lemma}[Incoming vacancies exhaust the high-spin pair null space]\label{lem:pairnull}
+Under hypotheses {\upshape\bfseries (A1)}--{\upshape\bfseries (A3)}, let $P_{\rm z}$ denote the projection onto vacant incoming odd relative pair orbitals, $\ker\Gamma_{\rm p}$. There exists a state-dependent spin threshold $j_0$ such that for every positive even transfer spin $j\ge j_0$, a physical Hilbert--Schmidt pair kernel $t$ on harmonic $j$ has zero operator-ordered bulk variance $\mathcal V(t)=\|[B_t]_0\|^2=0$ if and only if $t=tP_{\rm z}$ [with $\mathcal V$ extended continuously from Schwartz kernels via Eq.~\eqref{eq:ep-gram}].
+\end{lemma}
+
+\begin{figure}[tb]
+ \centering
+ \includegraphics[width=.82\linewidth]{figures/figS3.pdf}
+ \caption{Two of the 50 ordered partitions in the pair variance. Slots $1$--$4$ belong to $B_t^\dagger$ and $5$--$8$ to $B_t$. (a) In the $4+4$ partition the two neutral four-blocks $(1458)(2367)$ leave one free planar vector and contribute $\tfrac12\int\xi(k)^2|w(k)|^2\,\dd\kappa(k)$. (b) The single eight-field cumulant $(12345678)$ fixes every relative coordinate. The 32 partitions with free vectors give the explicit terms of Eq.~\eqref{eq:ep-gram}, and the remaining 18 contribute to $K$.}
+ \label{fig:pairroutes}
+\end{figure}
+
+\begin{proof}
+\proofstep{The ordered pair variance}
+Let $t=\mathcal W w$ be a physical Schwartz kernel of nonzero even spin. With the $L^2(\dd\kappa)$ inner product, the ordered variance is
+\begin{equation}
+\begin{aligned}
+ \mathcal V(t)
+ ={}&2s_\infty^2\|t\|_{\rm HS}^2
+   +2(1-\nu)^2\operatorname{Tr}(t^\dagger t\,\Delta_{\rm p})
+   +2\nu^2\operatorname{Tr}(t^\dagger\Delta_{\rm hole}t)\\
+  &+\int v(k)|w(k)|^2\,\dd\kappa(k)+\langle w,Kw\rangle,\qquad
+    v(k)=4\bigl(\sbar(k)^2-s_\infty^2\bigr).
+ \end{aligned}
+ \label{eq:ep-gram}
+\end{equation}
+Here $v$ is radial and Schwartz, and $K$ is a joint Schwartz kernel independent of the angular harmonic. In particular, the form extends continuously to Hilbert--Schmidt kernels on each nonzero even harmonic.
+
+Write $B_t=\tfrac12\sum M_{ab,cd}\,a_a^\dagger a_b^\dagger a_d a_c$ with $M=I_{\rm cm}\otimes t$, antisymmetric in each orbital pair. In $B_t^\dagger B_t$ the two vertices carry $\overline M_{ab,cd}$ and $M_{a'b',c'd'}$. Number their slots in operator order,
+\[
+  (c^\dagger,d^\dagger,b,a\mid a'^\dagger,b'^\dagger,d',c') ,
+\]
+where the letters stand for fields at the named orbitals. Each cumulant block retains its slot order and carries zero charge. The permutation grouping the slots into consecutive blocks fixes the sign, independent of block order since each block has even length. Connected cumulants of length greater than two alternate under field exchange. By induction on word length, the anticommutator from interchanging adjacent fields cancels the terms with that two-point block. Cutting the longest edge of a spanning tree of minimum total length bounds each connected cumulant by an arbitrary inverse power of its diameter under~{\upshape\bfseries (A2)}.
+
+Wick-subtracting the internal $\nu I$ contractions at each vertex removes only translation-invariant one-body operators and scalars, which vanish at nonzero spin, while centering eliminates the partition into separate vertices. To enumerate the surviving terms, choose a neutral block containing the least unused slot and meeting both vertices, then repeat on its complement. For each block $I$, form rows $z_i-z_{\min I}$, $i\in I\setminus\{\min I\}$, using the coefficients of the five variables in
+\[
+ (z_1,\ldots,z_8)=(r_1,-r_1,r_2,-r_2,\ x+r'_1,x-r'_1,x+r'_2,x-r'_2).
+\]
+The row matrix has nullity $d$, the number of free planar vectors. For example, $(1458)(2367)$ admits $(x,r_1,r_2,r'_1,r'_2)=(0,-u,u,-u,u)$, whereas $(12345678)$ fixes all five vectors (Fig.~\ref{fig:pairroutes}). The $20$ partitions of type $4+2+2$ split into $2+2$ endpoint terms and $16$ neutral crossings. The census below uses $\langle g\rangle_w=\int g(k)|w(k)|^2\,\dd\kappa(k)$.
+
+\begin{center}
+\begingroup\small\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}llrcl@{}}
+\toprule
+Blocks & Representative & Count & $d$ & Sum in $\mathcal V(t)$\\
+\midrule
+$2+2+2+2$ & $(18)(27)(36)(45)$ & 4 & 2 & $2s_\infty^2\|t\|_{\rm HS}^2$\\
+$4+2+2$ & $(1278)(36)(45)$ & 2 & 1 & $2(1-\nu)^2\operatorname{Tr}(t^\dagger t\Delta_{\rm p})$\\
+         & $(18)(27)(3456)$ & 2 & 1 & $2\nu^2\operatorname{Tr}(t^\dagger\Delta_{\rm hole}t)$\\
+         & $(1458)(27)(36)$ & 16 & 1 & $8s_\infty\langle\xi\rangle_w$\\
+$4+4$    & $(1458)(2367)$ & 8 & 1 & $4\langle\xi^2\rangle_w$\\
+$4+4,\ 6+2,\ 8$ & localized blocks & $9+8+1$ & 0 & $\langle w,Kw\rangle$\\
+\bottomrule
+\end{tabular*}
+\endgroup
+\end{center}
+
+\emph{Through lines and pair endpoints.}
+An incoming cross line contracts a creation followed by an annihilation to $\nu I$, whereas an outgoing line carries the reverse order and gives $(1-\nu)I$. The reference routing $(18)(27)(36)(45)$ has even shuffle, and each of the other three matchings exchanges orbital labels in $M$ while reversing the shuffle sign. With the common vertex factor $(1/2)^2$, all four sum to $s_\infty^2\operatorname{Tr}(M^\dagger M)/N_\phi=2s_\infty^2\|t\|_{\rm HS}^2$, where the factor of $2$ is the per-flux center-of-mass trace (in which the $\sqrt{2}$ from each physical Weyl transform cancels the factor $1/2$ in $\delta^{(2)}(\sqrt{2}k)$). In the incoming block $(1278)$, the ordered four-field cumulant equals $2(I_{\rm cm}\otimes\Delta_{\rm p})_{c'd',cd}$ because a normalized exterior orbital has two ordered components of magnitude $1/\sqrt{2}$, and its two positive matchings leave $(1-\nu)^2$ on the outgoing lines. The same factors for $(3456)$ leave $\nu^2$ on the incoming lines and place $\Delta_{\rm hole}$ on the outgoing side of $t$.
+
+\emph{Neutral four-blocks.}
+In $(1458)$, the fields appear in density order $(+,-,+,-)$, so their cumulant is the covariance of the two bilinears minus the cross contraction $s_\infty\delta_{cc'}\delta_{aa'}$ and therefore has Weyl density $\xi=\sbar-s_\infty$. Both blocks of $(1458)(2367)$ share this ordering with even combined shuffle. For instance, swapping $a$ and $b$ yields $(1358)(2467)$ with odd shuffle compensated by the sign change of $\overline M$. Orbital-pair exchanges generate all eight such routings with positive net sign, while replacing either four-block by its two cross lines yields the sixteen single-neutral routings carrying one $\xi$ and one $s_\infty$.
+
+Windowing the center of mass by $2\int\chi_L(x)|\sqrt2 x\rangle\langle\sqrt2 x|\,\dd m(x)$ with real $\chi_L(x)=\chi(x/L)$, each Weyl vertex contributes $\sqrt{2}\,\widehat\chi_L(Q)e^{-|Q|^2/8}w(p)\,T(p-Q/2)\otimes T(-p-Q/2)$. For the straight double routing, $\pm(p-k)+(Q-Q')/2=0$ has unit Jacobian in $(p,Q')$ and fixes $p=k$, $Q'=Q$, while Parseval's identity produces the unit-mass measure $\dd\mu_L=|\widehat\chi_L(Q)|^2\,\dd\kappa(Q)/\int|\chi_L|^2\,\dd m$ concentrating at zero. This row therefore yields
+\[
+ \frac{(\sqrt{2})^2}{4}\iint |w(k)|^2
+ e^{-|Q|^2/4}\xi(k-Q/2)\xi(-k-Q/2)\,\dd\kappa(k)\,\dd\mu_L(Q)
+ \ \longrightarrow\ \tfrac12\langle\xi^2\rangle_w .
+\]
+Because $w(-k)=w(k)$ for the opposite momentum orientation and replacing either $\xi$ by $s_\infty$ gives $\tfrac12s_\infty\langle\xi\rangle_w$ per single-neutral row, the two families sum to $\langle 8s_\infty\xi+4\xi^2\rangle_w=\langle v\rangle_w$.
+
+\emph{The localized kernel.}
+The eighteen full-rank rows comprise eight $4+4$ routings with a $3+1$ vertex split, $(1278)(3456)$, eight $6+2$ routings, and the single eight-field cumulant. Restoring the incoming--outgoing center displacements $c,c'$ in the coherent pair dyads introduces Gaussian overlaps of modulus $e^{-(|c|^2+|c'|^2)/2}$. Writing $D$ for the largest block diameter, full rank bounds the sum of the five coordinate norms by $C(D+|c|+|c'|)$, so {\upshape\bfseries (A2)} and coherent resolution preserve rapid decay after any fixed number of relative derivatives (including polynomial factors from magnetic phases). Integrating over $x,c,c'$ leaves a Schwartz kernel in $r_1,r_2,r'_1,r'_2$. Since relative Weyl transforms interchange derivatives and moments while $\Pi$ preserves Schwartz space, the projected kernel satisfies
+\begin{equation}
+ \sup_{k,p}(1+|k|+|p|)^M\bigl|\partial_k^\alpha\partial_p^\beta K(k,p)\bigr|<\infty
+ \qquad (M\ge0,\ \alpha,\beta\in\mathbb N_0^2),
+ \label{eq:ep-schwartz}
+\end{equation}
+defining a single compact operator on $L^2(\dd\kappa)$ prior to spin projection.
+
+\proofstep{Weighted coercivity of $\mathcal V_*$ at high positive spin $j$}
+Since $\Gamma_{{\rm p},m}\to\nu^2>0$, $P_{\rm z}$ has finite rank. A pair annihilator in this subspace annihilates the ground ket, so $\mathcal V(tP_{\rm z})=0$. Fill these exact nulls by setting
+\begin{equation}
+ \mathcal V_*(t)=\mathcal V(t)+2(1-\nu)^2\|tP_{\rm z}\|_{\rm HS}^2,\qquad
+ \gamma_*=\inf\operatorname{spec}(\Gamma_{\rm p}+P_{\rm z})>0 .
+ \label{eq:ep-fill}
+\end{equation}
+This adds $P_{\rm z}$ to $\Delta_{\rm p}$ in Eq.~\eqref{eq:ep-gram}. We fix a disk radius $\Lambda$ below, then send the positive even spin $j$ to infinity at this fixed radius.
+
+\emph{(i) Low-momentum disk $|k|\le\Lambda$.} For any smooth even symbol $f$ supported in $|k|\le\Lambda$, the exact four-density cumulant identity gives
+\begin{equation}
+ \|[V_f]_0\|^2=2\int\sbar(k)^2|f(k)|^2\,\dd\kappa(k)
+ +\iint\overline{f(k)}\,C_4(k,p)f(p)\,\dd\kappa(k)\dd\kappa(p),
+ \label{eq:ep-band}
+\end{equation}
+where $C_4$ is the smooth connected four-density cumulant (derivatives bounded on $|k|,|p|\le\Lambda$ by absolute spatial moments). On angular harmonic $j>3$, subtracting the Cartesian Taylor polynomial of degree $3$ in each leg, $(1-\mathcal T_k^3)(1-\mathcal T_p^3)C_4$, leaves the integral unchanged (discarded terms carry angular momentum $\le 3$) and produces an $O_\Lambda(|k|^4|p|^4)$ remainder. Because $\sbar(k)=s_4|k|^4+O(|k|^6)$ and $\sbar(k)>0$ for $k\ne 0$, dividing by $\sbar(k)\sbar(p)$ leaves a bounded Hilbert--Schmidt operator on the disk $|k|\le\Lambda$. Compactness and strong convergence of the angular projections to zero give
+\begin{equation}
+ \bigl|\|[V_f]_0\|^2-2\|\sbar f\|_2^2\bigr|\le\eta_{\Lambda,j}\|\sbar f\|_2^2,\qquad
+ \eta_{\Lambda,j}\longrightarrow 0\quad(j\to\infty\text{ at fixed }\Lambda),
+ \label{eq:ep-bandbound}
+\end{equation}
+uniformly in the radial profile of $f$ (extending to $L^2$ symbols on the disk by continuity of Eq.~\eqref{eq:ep-gram}).
+
+\emph{(ii) Orthogonal disk and exterior components.}
+Choose $\Lambda$ so that $\sup_{|k|>\Lambda}|v(k)|<(1-\nu)^2\gamma_*/4$, and write $Q_\Lambda=\mathbf 1_{|k|\le\Lambda}$ for disk multiplication. Because $Q_\Lambda\mathcal F Q_\Lambda$ has a bounded kernel on a finite disk, it is Hilbert--Schmidt and its compression to harmonic $j$ vanishes as $j\to\infty$, making $Q_\Lambda\Pi Q_\Lambda=(Q_\Lambda-Q_\Lambda\mathcal F Q_\Lambda)/2$ uniformly invertible on that disk harmonic for large $j$. Any physical symbol therefore splits orthogonally ($\langle\Pi f,h\rangle=\langle f,h\rangle=0$) as
+\begin{equation}
+ w=\Pi f+h,\qquad f=(Q_\Lambda\Pi Q_\Lambda)^{-1}Q_\Lambda w,\qquad
+ Q_\Lambda f=f,\quad \Pi h=h,\quad Q_\Lambda h=0 .
+ \label{eq:ep-split}
+\end{equation}
+On the disk, $B_{\mathcal W\Pi f}=V_{f/\sqrt2}$, so Eq.~\eqref{eq:ep-bandbound} gives $\mathcal V_*(\mathcal W\Pi f)\ge(1-o(1))\|\sbar f\|_2^2$. On the exterior, the reference and filled incoming terms contribute at least $2(1-\nu)^2\gamma_*\|h\|_2^2$. Since all outgoing orbital levels exceed $j$, both the Schwartz tail of $\Delta_{\rm hole}$ and the compact operator $K$ contribute $o(1)\|h\|_2^2$, while our choice of $\Lambda$ bounds the remaining multiplier to yield $\mathcal V_*(\mathcal W h)\ge b\|h\|_2^2$ with $b=(1-\nu)^2\gamma_*>0$.
+
+\emph{(iii) Mixed term at the quartic zero.}
+The scalar cross term vanishes by orthogonality. Because left and right multiplication by the Schwartz operators $\Delta_{\rm hole}$ and $\Delta_{\rm p}+P_{\rm z}$ preserve physical parity and have Weyl kernels $a(k-p)e^{\pm\ii k\wedge p}$ with $a$ Schwartz, the disk bra may be written as $f$. For $v$, the direct term $\langle f,vh\rangle$ vanishes, leaving an exchange kernel proportional to $e^{\ii k\wedge p}v(p)$, while Eq.~\eqref{eq:ep-schwartz} controls the $K$ term. Every resulting kernel $m(k,p)$ thus satisfies $|\partial_k^\alpha m(k,p)|\le C_{\Lambda,l}(1+|p|)^{-l}$ on the disk for $|\alpha|\le4$ and every $l$.
+
+For $j>3$ the degree-three Taylor polynomial $\mathcal T_k^3m$ pairs to zero. Its remainder is $O(|k|^4)$. Since $\inf_{0<|k|\le\Lambda}\sbar(k)/|k|^4>0$, the kernel
+$R_m(k,p)=\mathbf1_{|k|\le\Lambda}(1-\mathcal T_k^3)m(k,p)/\sbar(k)$
+is Hilbert--Schmidt and independent of $j$. Denoting the angular projection by $P_j$, we obtain
+$|\langle f,mh\rangle|\le\|P_jR_mP_j\|_{\rm op}\|\sbar f\|_2\|h\|_2$,
+where compactness gives $\eta_j=\sum_m\|P_jR_mP_j\|_{\rm op}\to0$ at fixed $\Lambda$.
+
+Combining the diagonal and mixed bounds gives the quadratic form
+\[
+ \mathcal V_*(\mathcal W w)
+ \ge a\|\sbar f\|_2^2+b\|h\|_2^2-2\eta_j\|\sbar f\|_2\|h\|_2
+ \qquad (a=\tfrac{1}{2},\; b=(1-\nu)^2\gamma_*).
+\]
+Choosing $j_0$ large enough that $\eta_j^2<ab/4$ for all $j\ge j_0$ yields the weighted coercive lower bound
+\begin{equation}
+ \mathcal V_*(\mathcal W w)\ge c\bigl(\|\sbar f\|_2^2+\|h\|_2^2\bigr),\qquad c>0.
+ \label{eq:ep-weight}
+\end{equation}
+Positivity of $\sbar(k)$ for $k\ne0$ makes the right side zero only for $w=0$. When $\mathcal V(t)=0$, the null component $tP_{\rm z}$ drops out of the covariance by Cauchy--Schwarz, so $\mathcal V_*(t(1-P_{\rm z}))=0$. Applying Eq.~\eqref{eq:ep-weight} proves
+\begin{equation}
+ \mathcal V(t)=0\quad\Longleftrightarrow\quad t=tP_{\rm z}
+ \qquad(j\ge j_0,\;j\text{ positive and even}).
+ \label{eq:ep-null}
+\end{equation}
+The disk norm in Eq.~\eqref{eq:ep-weight} carries the weight $\sbar(k)^2\sim s_4^2|k|^8$. At fixed $j\ge j_0$, unit disk symbols $f$ supported in successively smaller neighborhoods of zero have $\mathcal V(\mathcal W\Pi f)\to0$ by Eq.~\eqref{eq:ep-bandbound}, while the lower bound on $Q_\Lambda\Pi Q_\Lambda$ keeps $\|\Pi f\|_2$ positive uniformly. Normalizing the projected kernels to unit Hilbert--Schmidt norm thus gives a sequence with variance tending to zero.
+\end{proof}
+
+\subsection*{Pseudopotential finite differences and Laughlin-state pinning}
+
+\proofstep{Vacant channels from finite differences}
+For $t_H=\sum_{m\,\text{odd}}h_m|m\rangle\langle m|$, each $U^{n-i}t_H U^i$ contributes $\sqrt{(m+2n)!/m!}\,h_{m+2i}$ between $|m\rangle$ and $|m+2n\rangle$. The binomial expansion gives Letter Eq.~(10),
+\begin{equation}
+ \langle m+2n|\ad_U^n t_H|m\rangle
+ =\sqrt{\frac{(m+2n)!}{m!}}\sum_{i=0}^n(-1)^i\binom{n}{i}h_{m+2i}.
+ \label{eq:ep-difference}
+\end{equation}
+Fix $n$ with $2n\ge j_0$. Equation~\eqref{eq:ep-iterates} and Lemma~\ref{lem:pairnull} [Eq.~\eqref{eq:ep-null}] force the sum in Eq.~\eqref{eq:ep-difference} to vanish on every occupied odd incoming orbital $m$ ($\Gamma_{{\rm p},m}>0$).
+
+Since $\Gamma_{{\rm p},m}\to\nu^2>0$, all sufficiently large odd $m$ are occupied. On this tail the $n$th forward difference of $a_l=h_{2l+1}$ vanishes. Thus $a_l$ is a polynomial of degree $\le n-1$, zero by rapid decay~{\upshape\bfseries (A4)}. The gap~{\upshape\bfseries (A1)} excludes a scalar Hamiltonian, so a last nonzero $h_{m_*}$ exists.
+
+Now fix an odd $m\le m_*$ and set $d=(m_*-m)/2$. Varying $n\ge\max(d,j_0/2)$ reduces the sum in Eq.~\eqref{eq:ep-difference} to $\sum_{i=0}^d(-1)^i\binom{n}{i}h_{m+2i}$, a polynomial of degree $d$ in $n$ with leading coefficient $(-1)^d h_{m_*}/d!\ne0$. On an occupied channel it would vanish for every such $n$. Hence
+\begin{equation}
+ p_1=p_3=\cdots=p_{m_*}=0.
+ \label{eq:ep-empty}
+\end{equation}
+
+\proofstep{Two-sided variational bound at $p_1=0$}
+Along the common subsequence of spherical singlets $\Phi_Q$ ($M=Q+1$), resolve the pair-spin $Q-1$ projector into rotations of the highest-weight pair at a fixed pole. With $A_{1,Q}$ its annihilator, singlet invariance gives
+\[
+ \frac{\langle H_{1,Q}\rangle_{\Phi_Q}}{M}
+ =\frac{2Q-1}{Q+1}\langle A_{1,Q}^\dagger A_{1,Q}\rangle_{\Phi_Q}
+ \longrightarrow 2\Gamma_{{\rm p},1}=p_1=0,
+\]
+since $A_{1,Q}$ converges in the north-pole chart to the unit center-of-mass coherent, relative-$m=1$ pair annihilator with uniformly rapid tails.
+
+Take any neutral Hermitian local observable represented by rapidly localized chart operators $A_Q$, and form its Haar twirl $W_Q=M\int_{SU(2)}\alpha_u(A_Q)\,\dd u$, so that every singlet satisfies $\langle W_Q\rangle/M=\langle A_Q\rangle$. Applying Proposition~\ref{prop:fixedsource}(i) to the contact parent $H_{1,Q}+sW_Q$ in the central sector gives a $Q$-independent interval $|s|<s_*(A)$ on which the central ground-state energy per orbital $e_Q(s)$ is twice continuously differentiable with $e_Q(0)=0$, $e_Q'(0)=\langle A_Q\rangle_{\Omega_Q}$ (by Feynman--Hellmann), and uniformly bounded second derivative $|e_Q''(u)|\le 2C_A$. Taylor's theorem yields
+\[
+ -C_A s^2\le e_Q(s)-s\langle A_Q\rangle_{\Omega_Q}\le C_A s^2\qquad (|s|<s_*(A)).
+\]
+Combining $s\langle A_Q\rangle_{\Omega_Q}-C_A s^2\le e_Q(s)$ with the variational upper bound $e_Q(s)\le\langle H_{1,Q}\rangle_{\Phi_Q}/M+s\langle A_Q\rangle_{\Phi_Q}$ on both signs of $s$ gives
+\begin{equation}
+ \bigl|\langle A_Q\rangle_{\Phi_Q}-\langle A_Q\rangle_{\Omega_Q}\bigr|
+ \le\frac{\langle H_{1,Q}\rangle_{\Phi_Q}}{M|s|}+C_A|s|\qquad (0<|s|<s_*(A)).
+ \label{eq:ep-select}
+\end{equation}
+Take $Q\to\infty$ first. The first term vanishes since $\langle H_{1,Q}\rangle_{\Phi_Q}/M\to p_1=0$. Then $s\to0$ gives $\omega(A)=\omega_0(A)$, hence equality on the local CAR algebra.
+
+\proofstep{Occupation of $m=3$ and the sign of $a$}
+Let $f(q)$ denote the first energy moment per flux of the guiding-center density in $\omega_0$ for $H_1$. The neutral gap $g_1>0$ gives $f(q)\ge g_1\sbar_0(q)$. Since $P_1^{ij}\Om=0$, $f(q)$ equals the per-flux sum of $\|P_1^{ij}\bar\rho(q)\Om\|^2$. The quartic term comes solely from squaring the $m=3\to1$ amplitude $-\sqrt{6}\,q_-^2/4+O(|q|^4)$ of Sec.~\ref{sec:soft}, giving $f(q)=(3p_3^0/8)|q|^4+O(|q|^6)$ and hence $3p_3^0/8\ge g_1 s_4^0>0$. Equation~\eqref{eq:ep-empty} therefore forces $m_*=1$ and $t_H=a P_1$ ($a=h_1$).
+
+The centered occupation $n_0-\nu$ has variance $\nu(1-\nu)>0$ and excitation energy at least $g_1$ for the unit contact parent. A negative $a$ would make its energy form negative, while $a=0$ would violate {\upshape\bfseries (A1)}. Thus $a>0$. The two states have the same occupation covariance at each separation, and {\upshape\bfseries (A2)} makes its sixth moment integrable. The Laughlin calibration of Sec.~\ref{sec:model} \cite{CLW} therefore gives $s_4=1/12$ and $s_6=5/144$, proving Theorem~\ref{th:exactpair}. \hfill$\square$
+
+\paragraph*{Gaussian-screened Coulomb interaction.}
+For $V(r)=e^{-r^2/(2\xi_{\rm sc}^2)}/r$ and $\alpha=1+2/\xi_{\rm sc}^2$, the substitution $u=r^2/4$ in {\upshape\bfseries (A4)} gives
+\[
+ h_m=\frac1{m!}\int_0^\infty e^{-u}u^m V(2\sqrt u)\,\dd u
+     =\frac{\Gamma(m+\tfrac12)}{2m!\,\alpha^{m+1/2}} .
+\]
+Kumar and Haldane used $\xi_{\rm sc}=6$, or $\alpha=19/18$ \cite{KH}. At any finite positive screening length the odd coefficients are positive and decay as $O(\alpha^{-m}/\sqrt m)$. Changing finitely many coefficients preserves this tail. Theorem~\ref{th:exactpair} thus gives $s_4>1/12$ at finite $\xi_{\rm sc}$ for a homogeneous shift-three ground state satisfying {\upshape\bfseries (A1)--(A3)}. At $\xi_{\rm sc}=\infty$ the tail falls as $m^{-1/2}$, outside {\upshape\bfseries (A4)}.

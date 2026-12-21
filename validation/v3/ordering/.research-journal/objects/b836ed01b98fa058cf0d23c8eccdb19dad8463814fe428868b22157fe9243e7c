@@ -1,0 +1,14 @@
+{
+  "problem": "Maximum distinct unequal ordered internal pairs for 12 slots with three each of A, B, C, D, and for k >= 3 with k-1 copies of each label.",
+  "authorization": "Original problem-card.md. Short note, analytical extension and verification inside this project only.",
+  "assumptions": "Every permutation of the required counts is admissible. Only left-to-right internal gaps count.",
+  "status": "OPEN",
+  "audit": "PENDING",
+  "delivery": "DRAFT",
+  "obstacle": "Proposed value 11 and extension k(k-1)-1 have a written proof. Check the transcription and the induction step before signoff.",
+  "failed": "Repeating ABCD supplies only AB, BC, CD and DA. The new construction instead inserts one return trip at each old label.",
+  "jobs": "None.",
+  "budget": "Two small CPU checks allowed. Zero spent, two remain, one reserved for verification. No deadline specified. Analytical proof and file maintenance excluded.",
+  "next": "Use one reserved small check on the delivered text under inquiry/plan.md and review induction and ordinary endpoints analytically.",
+  "evidence": ["problem-card.md","inquiry/scope.md","inquiry/plan.md","inquiry/proof.md","inquiry/verify.py","deliverables/adjacent-labels.md"]
+}

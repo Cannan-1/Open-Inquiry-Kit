@@ -1,48 +1,23 @@
-# Independent Audit of Load-Bearing Claims
+# Check the argument at the step that matters
 
-## When to Load
+Use this for a substantive proof, counterexample, numerical inference or disputed result. For a short revision, check the supplied evidence in place. For a research project, keep the record of review in `inquiry/` and the audit field of the checkpoint. Put any resulting correction where the reader needs it in the argument.
 
-Load this module whenever a substantive proof, counterexample, key lemma, or final conclusion rests on a contested, subtle, or load-bearing step. Skip for trivial routine calculations.
+## Reconstruct, then challenge
 
-## 1. Freeze the Audit Packet
+Freeze the exact claim, hypotheses, necessary inputs and candidate argument. Identify the step most likely to change the answer.
 
-Before starting an audit, freeze in `inquiry/`:
-- The exact candidate claim (with quantifiers and domain);
-- Its explicit dependency list (external theorems, lemmas, numerical/exact certificates);
-- The frozen proof or counterexample artifact.
+1. **Reconstruct from the inputs.** Start with the question, definitions, allowed objects and established facts. Try to reach the conclusion or a counterexample. For a genuinely blind reconstruction, give an authorized fresh reviewer those inputs before revealing the method, verdict or prior notes.
+2. **Inspect the candidate.** Give the reviewer the argument. Locate the first implication that could fail. Check the relevant boundary, exceptional case, sign, denominator, limit or sampling decision. For data analysis, check that the measured quantity answers the stated question.
+3. **Resolve each material objection.** Supply the missing implication, a corrected calculation, a counterexample or a more precise claim. Reopen any downstream claim that loses its support. Use [claim tracking](claims.md) when the dependencies are substantial.
 
-## 2. Two-Pass Audit Protocol
+Within a single context, reconstruct the result from definitions and try to break the decisive step. Record `SELF_CHECK` internally. For a separate substantive review, record what the reviewer saw, the inputs and responses, any shared access and the outcome. Keep prior exposure distinct from independence. A cold reading of the prose tests comprehension.
 
-1. **Pass A — Blind Cold Reconstruction**:
-   - Provide **only**: the problem statement, exact definitions, admissible object class, verified external facts, and the target claim to test.
-   - **Withhold**: the proposed proof, verdict, and prior audit notes.
-   - Goal: force reconstruction from primary definitions to surface hidden assumptions or alternative countermodels.
-2. **Pass B — Adversarial Step Audit**:
-   - Provide the full frozen proof and ask the auditor to find the **first invalid implication**, missing hypothesis, unhandled degeneracy/edge case, sign/normalization discrepancy, or broken boundary limit.
-3. **Context integrity**: Give both passes the unredacted scientific domain and actual compute/time costs. Preserve raw audit inputs and raw replies in `inquiry/`.
+## Decide what the evidence establishes
 
-## 3. Execution Mechanism & Honest Fallback
+Use the verdicts in the main skill. A complete proof covers every necessary step. Refutation establishes the negation with the quantifiers in the right order. A complete argument under extra assumptions establishes a separate conditional claim. A gap in an argument keeps that target open. Give a scoped empirical result its own statement.
 
-- **Preferred (True Fresh Context)**: Run Pass A and Pass B in an isolated subagent or a separate fresh CLI session (e.g., `codex exec` / isolated worker).
-  - Always record shared filesystem access or prior exposure—a fresh conversation context is **not** OS-level access isolation.
-  - On small tasks, one independent reviewer may complete Pass A first, then receive the frozen proof for Pass B in a separately labeled follow-up pass.
-- **Fallback (Single-Context Environment)**: If the current runtime cannot spawn an isolated subagent or separate session:
-  - Re-derive the claim from raw definitions first, then attack each step adversarially.
-  - Label the record **`SELF-CHECK (no independent context)`** and disclose this limitation explicitly in the final deliverable. **NEVER** report a self-check as an independent audit.
+If a necessary objection remains, return to [persistence](persistence.md). If an explanation changes, check the affected title, figures, abstract and concluding sentences. Give the reader the corrected argument. Supply a review report when the user asks for one.
 
-## 4. Resolve Objections and Assign Verdicts
+## Adversarial novelty and priority check
 
-1. **Require substantive evidence**: Every objection must be resolved by an actual computation, explicit countermodel, missing-hypothesis repair, or deductive proof of the disputed implication.
-2. **Track ripple effects**: Record each objection alongside the resulting revision and every affected downstream claim.
-3. **Assign accurate status (strict `OPEN` vs `CONDITIONAL` boundary)**:
-   - `PROVED`: every load-bearing step and hypothesis resolved for the stated class.
-   - `CONDITIONAL`: **only** when a **complete, closed proof** has been established under explicitly stated additional assumptions beyond the original statement (zero remaining proof gaps under those stated assumptions).
-   - `REFUTED`: exhibited admissible violation of the stated claim.
-   - `OPEN`: neither proved nor refuted—**any unclosed or incomplete proof MUST remain `OPEN`**, never `CONDITIONAL`.
-   - Numerical patterns retain `EMPIRICAL_SUPPORT` separately.
-4. **Non-certificates**: Reviewer headcount, votes, file hashes, closed issues, or exit code `0` do **not** certify mathematical validity.
-5. **Reopen if needed**: If an objection alters which mechanisms remain viable, return to exploration instead of patching prose.
-
-## Output Contract
-
-Save raw audit inputs, raw replies, and an objection-resolution ledger in `inquiry/` before updating the claim status in `.research-journal/`.
+Once the core scientific argument passes technical audit and the author wants a rigorous literature positioning or novelty check, stress-test priority before drafting any novelty claim: strip field jargon to search for cross-field equivalents, align the 3–6 closest primary precedents on matched conditions, and attack each novelty claim from a hostile referee perspective. To deliver the full genealogy, prior-art stopping lines, precedent-vs-new ledger, and referee Q&A as a standalone or companion PDF, load [Positioning profile](../profiles/Positioning.md).

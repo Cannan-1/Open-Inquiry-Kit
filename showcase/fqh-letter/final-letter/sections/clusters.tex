@@ -1,0 +1,48 @@
+\section{Charged-operator spatial clustering for projected modes}\label{sec:cluster}
+
+Factorization at the six vertices requires spatial clustering of charge-changing LLL operators. Since $H_{1,Q}$ has zero-energy quasihole states at $n<N$, we isolate the Laughlin state on full Fock space with a clipped number penalty. The penalty is linear in the sectors reached by the two charged words and changes their evolution by a scalar phase. A graded Lieb--Robinson bound and positive-frequency filtering give rapid clustering.
+
+\begin{lemma}[Separation of two charged or neutral words]\label{le:cluster}
+Let $A$ and $B$ be products of $m$ and $n$ normalized LLL mode operators, respectively, with coherent centers supported in subsets $E$ and $F$. Each factor is either a coherent orbital or one of its first $h_*$ local oscillator excitations. Suppose $A$ and $B$ carry charges $h$ and $-h$ with $|h|\le J$ (including $J=0$). Then for every $b>0$ there exists a constant $C_{b,h_*,J}$ independent of flux $Q$, transfer radius $R$, and the internal diameters of $E$ and $F$ such that
+\begin{equation}
+ |\omega(AB)-\omega(A)\omega(B)|\le C_{b,h_*,J}(1+m+n)^3(1+d(E,F))^{-b}.
+ \label{cluster}
+\end{equation}
+The bound holds in the spherical singlets $\Omega_Q$ for all sufficiently large $Q$ and passes directly to their planar bulk limit $\omega_0$. For unnormalized modes, multiply the right-hand side by the product of their norms.
+\end{lemma}
+
+\begin{proof}
+\proofstep{Isolating the ground state across charge sectors}
+By Theorem~1.1 of Ref.~\cite{Fock}, $H_{1,Q}$ (with unit coefficient on each unordered pair projector onto pair spin $Q-1$, and $H_{1,Q}=0$ on $n\le 1$) satisfies $H_{1,Q}^2\ge\gamma H_{1,Q}$ simultaneously across all particle-number sectors $0\le n\le Q+1$ for all $Q\ge Q_\gamma$ and any fixed $0<\gamma<4616733319001/10^{14}$. One may take $\gamma=1/25$ here or $\gamma=1/5$ by Ref.~\cite{Gao}. At $Q=3(N-1)$, Corollary~1.2 of Ref.~\cite{Fock} identifies the unique $N$-particle zero mode $\Omega_Q$.
+
+Fermionic antisymmetry excludes even relative angular momenta, and the zero-mode condition excludes $m=1$. Every pair wave function therefore vanishes at least cubically at coincidence. Divisibility by the cubed Vandermonde determinant forces polynomial degree at least $3(n-1)$ in each spinor, exceeding $Q=3(N-1)$ whenever $n>N$. Enlarge the charge cutoff to $J\ge\max(2,|h|)$ if needed, set $\eta=\gamma/(2J)$, and define the sector-shifted Hamiltonian
+\[
+ C=H_{1,Q}-\eta\,\max\bigl(-J,\min(\hat N-N,J)\bigr).
+\]
+Its excitation energy above $\Omega_Q$ is at least $\eta$ for $n<N$, at least $\gamma-\eta J$ for $n>N$, and at least $\gamma$ on the orthogonal complement of $\Omega_Q$ in sector $N$. Thus $\Omega_Q$ is the unique zero-energy ground state of $C$ on full Fock space with uniform gap $\delta=\min(\eta,\gamma-\eta J)>0$. Both operator orderings of $A(t)$ and $B$ access only particle sectors $N$ and $N\pm h$ ($|h|\le J$), where $C$ coincides with $H_{1,Q}-\eta(\hat N-N)$ and generates the same Heisenberg evolution as $H_{1,Q}$ up to the scalar phase $e^{\pm i\eta h t}$.
+
+\proofstep{Graded propagation of projected LLL modes}
+Continuum Lieb--Robinson bounds for localized Landau-level frames are established in Theorems~3.5 and 5.6 of Ref.~\cite{Frames}. For continuous coherent orbitals the pair projector gives a direct bound. Let $f_{x,l}$ denote the spin-$j$ orbital $l$ steps below the highest-weight coherent state at $x$. At geodesic distance $d=r_Q\beta$ and levels $l,l'\le h_*$,
+\[
+ |\langle f_{x,l},f_{y,l'}\rangle|\le C_{h_*}(1+d)^{2h_*}e^{-c d^2},
+\]
+since the binomial expansion of the matrix element has terms indexed by $0\le p\le\min(l,l')$, each bounded by $C Q^{(l+l'-2p)/2}\sin^{l+l'-2p}(\beta/2)\cos^{Q-l-l'+2p}(\beta/2)$, with $\sqrt{Q}\sin(\beta/2)\le d/\sqrt{2}$, $\log\cos(\beta/2)\le-\beta^2/8$, and $Q\ge 4h_*+2$ (recovering the Gaussian overlap derivatives of Eq.~\eqref{weyl} on the plane).
+
+Setting $b_z=a(f_{z,1})a(f_{z,0})$, rotational twirling gives $H_{1,Q}=(2Q-1)\int b_z^\dagger b_z\,\dd\Omega/(4\pi)$, whose measure has uniformly bounded density per physical area $\dd A_z$. Let $F_{xy}(t)$ be the maximum norm of the graded commutator between an evolved mode at $x$ and a static mode at $y$ over $l\in\{0,1\}$ and both creation/annihilation signs. Commuting a mode past $b_z^\dagger b_z$ produces at most four cubic words weighted by an initial Gaussian overlap, and commuting the test mode at $y$ past the evolved cubic yields at most three two-mode graded commutators. Integrating the Heisenberg equation of motion gives, for any $a>0$,
+\[
+ F_{xy}(t)\le C e^{-a d(x,y)}
+ + C\int_0^{|t|}\dd t'\int e^{-a d(x,z)}F_{zy}(t')\,\dd A_z.
+\]
+After multiplication by $e^{a'd(x,y)}$ ($0<a'<a$), the spherical annulus estimate $\dd A\le 2\pi r\,\dd r$ bounds the row norm by $2\pi C/(a-a')^2$, and iteration yields $F_{xy}(t)\le C e^{v|t|-a'd(x,y)}$. Higher oscillator levels $l\le h_*$ modify only the initial overlap or first kernel.
+
+Applying the graded product rule twice extends this bound to the words $A$ and $B$ with factor $mn$ at separation $d(E,F)$. For $|t|\le 1$, differentiating once attaches an integrated cubic at $z$ to one of the $m$ sites of $A(t)$. Commuting $B$ with the remaining sites and convolving the Gaussian overlap against $\sum_{y\in F}e^{-a'd(z,y)}$ (bounded by $C n e^{-a''d(E,F)}$ for $a''<a'$) together with the phase derivative $\eta|h|$ gives the short-time derivative bound $C(1+m+n)^3 e^{-a''d(E,F)}$.
+
+\proofstep{Positive-frequency filtering}
+Following Hastings--Koma \cite{HK} (Theorems~2.6 and 2.8) and Nachtergaele--Sims \cite{NS} (Theorem~2), let $\sigma=(-1)^{|A||B|}$ be the fermionic grading sign. After subtracting expectations (which vanish automatically when $h\ne 0$), the two terms in $\omega(A(t)B)-\sigma\omega(BA(t))$ carry frequencies $e^{-itE}$ and $e^{itE}$ with $E\ge\delta$ under $C$. For an even bump $\chi\in C_c^\infty(-\delta/2,\delta/2)$ of unit integral, the smoothed step $s(E)=(\mathbf{1}_{(0,\infty)}*\chi)(E)$ isolates the first ordering via the inverse Fourier kernel
+\[
+ L(t)=\tfrac{1}{2}\delta_0(t)+\frac{i}{2\pi}\operatorname{pv}\frac{\int e^{itu}\chi(u)\,\dd u}{t}.
+\]
+The initial graded overlap bounds the $\delta_0(t)$ contact term. On $|t|\le1$, subtracting the value at zero cancels the principal-value pole by the short-time derivative bound. On $1<|t|\le a''d/(2v)$, the Lieb--Robinson bound decays exponentially in $d=d(E,F)$. At later times the rapid decay of $\int e^{itu}\chi(u)\,\dd u$ absorbs the operator norm. Adjusting $C_{b,h_*,J}$ for bounded $d$ proves Eq.~\eqref{cluster} uniformly in $Q$, $R$, and the internal set diameters.
+\end{proof}
+
+To apply Lemma~\ref{le:cluster} to nonadjacent subsets inside a longer product, commute the separated factors past intermediate modes using the CAR, incurring only Gaussian intergroup overlaps from Eq.~\eqref{weyl}. Iterating across well-separated neutral clusters factorizes expectations into cluster products, while any isolated cluster carrying nonzero net charge vanishes up to superpolynomial error. Across all commutator expansions below, every cluster cut isolates net charge $0$, $\pm 1$, or $\pm 2$, so a fixed charge cutoff $J=2$ suffices throughout.

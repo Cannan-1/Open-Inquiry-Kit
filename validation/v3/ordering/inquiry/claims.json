@@ -1,0 +1,90 @@
+{
+  "target": "Tray",
+  "claims": [
+    {
+      "id": "Bound",
+      "statement": "Every ordinary row of n >= 1 labels contributes at most n-1 distinct unequal ordered adjacent pairs.",
+      "assumptions": [
+        "Consecutive slots left to right, no wraparound."
+      ],
+      "status": "PROVED",
+      "audit": "SELF_CHECK",
+      "depends_on": [],
+      "evidence": [
+        "problem-card.md",
+        "inquiry/audit.md",
+        "deliverables/adjacent-labels.md"
+      ],
+      "basis": "aafee56071faf542c6604030dbeab185de57526e564350c7ac85ea337a08d9ad"
+    },
+    {
+      "id": "Layout",
+      "statement": "ADACDCABDBCB has three each of A, B, C, D and realizes exactly the 11 unequal ordered pairs other than BA.",
+      "assumptions": [
+        "Consecutive slots left to right, no wraparound."
+      ],
+      "status": "PROVED",
+      "audit": "SELF_CHECK",
+      "depends_on": [],
+      "evidence": [
+        "deliverables/adjacent-labels.md",
+        "inquiry/verify.py",
+        "inquiry/verification.txt",
+        "inquiry/audit.md"
+      ],
+      "basis": "54909f1ec983db19519bc2059be6a64e181450aad2e1b402aae52366a3923dfd"
+    },
+    {
+      "id": "Tray",
+      "statement": "The maximum number of distinct unequal ordered adjacent pairs in a row with three of each of A, B, C and D is 11.",
+      "assumptions": [
+        "All permutations allowed, ordinary row."
+      ],
+      "status": "PROVED",
+      "audit": "SELF_CHECK",
+      "depends_on": [
+        "Bound",
+        "Layout"
+      ],
+      "evidence": [
+        "problem-card.md",
+        "deliverables/adjacent-labels.md"
+      ],
+      "basis": "18649f83564df0df838f609ddaf20926a228fef9f929de044c4ecc928893a906"
+    },
+    {
+      "id": "Construction",
+      "statement": "For every integer k >= 2, starting with AB and replacing the first X of every old label by XZX for each fresh Z gives a row with k-1 copies of each of k labels and no equal or repeated ordered gaps.",
+      "assumptions": [
+        "Fresh Z is distinct from each old label. Only internal adjacent pairs are read."
+      ],
+      "status": "PROVED",
+      "audit": "SELF_CHECK",
+      "depends_on": [],
+      "evidence": [
+        "inquiry/proof.md",
+        "inquiry/audit.md",
+        "deliverables/adjacent-labels.md"
+      ],
+      "basis": "bb0c1c5247c277b18a5b0d11a2ed6094c4e988f864084f6544d26c193e12779a"
+    },
+    {
+      "id": "General",
+      "statement": "For every integer k >= 3, among ordinary rows with k-1 copies of each of k distinct labels, the largest number of distinct unequal ordered adjacent pairs is k(k-1)-1.",
+      "assumptions": [
+        "All permutations allowed, no wraparound."
+      ],
+      "status": "PROVED",
+      "audit": "SELF_CHECK",
+      "depends_on": [
+        "Bound",
+        "Construction"
+      ],
+      "evidence": [
+        "problem-card.md",
+        "deliverables/adjacent-labels.md"
+      ],
+      "basis": "6682ff0b42c52c4c1c29782a9a1c473275e5e350d485d72eed89a59c124ea006"
+    }
+  ]
+}

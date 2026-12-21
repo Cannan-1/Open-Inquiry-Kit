@@ -1,0 +1,103 @@
+\documentclass[aps,prb,reprint,floatfix,amsmath,amssymb,longbibliography]{revtex4-2}
+\usepackage{graphicx,bm,microtype}
+\usepackage{amsthm,xcolor,booktabs,tabularx,array,placeins}
+\usepackage[hidelinks]{hyperref}
+\input{reference-links}
+\hypersetup{
+  pdftitle={Supplemental Material: Unbounded Sixth-Order Structure-Factor Coefficient at Fixed Shear Weights in the Laughlin Phase},
+  pdfauthor={Hongyi Liu}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\proofstep}[1]{\par\smallskip\noindent\emph{#1.}\ }
+\newcommand{\Om}{\Omega}\newcommand{\Sg}{\bar S}\newcommand{\rr}{\bar\rho}
+\newcommand{\sbar}{\bar S}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\dm}{\dd m}\newcommand{\ii}{i}
+\newcommand{\av}[1]{\langle #1\rangle_\theta}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\R}{\mathbb R}\newcommand{\gc}{\bar S}\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\cov}{\operatorname{cov}}
+\allowdisplaybreaks
+
+\counterwithout{equation}{section}
+\counterwithout{figure}{section}
+\counterwithout{table}{section}
+\setcounter{secnumdepth}{2}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theHsection}{S\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\theHsubsection}{S\arabic{section}.\arabic{subsection}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\theHequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theHfigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHtable}{S\arabic{table}}
+
+% On minimal TeX installations scale the available optical size.
+\IfFileExists{cmex7.pfb}{}{\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}}
+\IfFileExists{msbm7.pfb}{}{\DeclareFontFamily{U}{msb}{}\DeclareFontShape{U}{msb}{m}{n}{<->msbm10}{}}
+\IfFileExists{msam7.pfb}{}{\DeclareFontFamily{U}{msa}{}\DeclareFontShape{U}{msa}{m}{n}{<->msam10}{}}
+\IfFileExists{cmmib9.pfb}{}{\DeclareFontShape{OML}{cmm}{b}{it}{<->cmmib10}{}}
+\begin{document}
+\onecolumngrid
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{1pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt minus 2pt}
+
+\begin{center}
+{\large Supplemental Material for}\\[.35em]
+{\LARGE\textbf{Unbounded Sixth-Order Structure-Factor Coefficient\\[.1em] at Fixed Shear Weights in the Laughlin Phase}}\\[.6em]
+{\normalsize Hongyi Liu}\\[.15em]
+{\small\itshape School of Science, Westlake University, 600 Dunyu Road, Xihu District, Hangzhou, Zhejiang 310030, China}
+\end{center}
+\vspace{.2em}
+
+\noindent In magnetic-length units the connected guiding-center structure factor per flux is $\sbar(q)=s_4q^4+s_6q^6+o(q^6)$. At each fixed $R$ we take the planar limit along a common convergent subsequence of shift-three spherical singlets and expand at $q=0$ before comparing coefficients at different radii. Table~\ref{tab:summary} lists the bulk results. Sections~\ref{sec:counts}, \ref{sec:spherecheck}, and \ref{sec:aperture} treat electron counting, finite spheres, and density-pair probes, respectively.
+
+\begin{table}[htb]
+\caption{Results, hypotheses and proofs. All static curvatures are evaluated at the contact parent $H_1$.}
+\label{tab:summary}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.20\linewidth}@{\hspace{1.1em}}>{\raggedright\arraybackslash}X@{\hspace{1.3em}}>{\raggedright\arraybackslash}p{.15\linewidth}@{}}
+\toprule
+Result & Physical content & Proof \\
+\midrule
+Fixed shear weights & At fixed $\epsilon=s_4-1/12>0$, an isospectral family of growing range has $(s_6-s_6^0)/R^4\to\epsilon/24$. & Secs.~\ref{sec:model}--\ref{sec:shape}\\[2pt]
+Linear stationarity & Every neutral, homogeneous, isotropic perturbation of Proposition~\ref{prop:fixedsource} has $\dot s_4=\dot s_6=0$. & Secs.~\ref{sec:input}, \ref{sec:soft}\\[2pt]
+Static curvatures & At large finite $R$, $[t^2]s_6>0$ for $V_R$ and $[t^2]s_6<0$ for the annular pair source. The strict quartic excess for $V_R$ uses Eq.~\eqref{shearnorm}. & Secs.~\ref{calc}--\ref{shell}\\[2pt]
+Exact saturation & Under \textbf{(A1)--(A4)}, $w_-=0$ fixes $H=aH_1$ modulo number scalars. An infinite screened Coulomb tail implies $s_4>1/12$. & Sec.~\ref{sec:exactpair}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\input{sections/model}
+\input{sections/clusters}
+\input{sections/dynamics}
+\input{sections/matching}
+\input{sections/trees}
+\input{sections/shear}
+\input{sections/strains}
+\input{sections/static}
+\input{sections/stationarity}
+\input{sections/response}
+\input{sections/triple}
+\input{sections/annulus}
+\input{sections/counts}
+\input{sections/exact_pair}
+\FloatBarrier
+\input{sections/spherecheck}
+\FloatBarrier
+\input{sections/aperture}
+
+\FloatBarrier
+\vspace{-0.8em}
+\renewcommand{\bibfont}{\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\bibliography{references}
+\end{document}

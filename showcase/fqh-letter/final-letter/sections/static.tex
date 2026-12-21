@@ -1,0 +1,98 @@
+\section{Static forces: stability, thermodynamic response, and particle rank}\label{sec:input}
+
+For static perturbations $H_1+tW$ [Letter Eqs.~(7)--(9)] we use the Liouvillian $\mathcal L_K A=[K,A]$ in the quasi-adiabatic spectral flow. Its commutator order is opposite to that of $\mathcal R_G A=[A,G_R]$ in Secs.~\ref{sec:model}--\ref{sec:shape}. We write $d_j^{\rm st}(W)=[t^2]s_j(H_1+tW)=\tfrac{1}{2}\partial_t^2 s_j(H_1+tW)|_{t=0}$.
+
+Let $H_{1,Q}$ be the spherical unit-$V_1$ parent and $\widetilde H_1=H_{1,Q}+\mu(N-\hat N)$ its full-Fock extension. We consider $W_Q=\int W_{Q,x}\,\dd\nu_Q(x)$ with physical, neutral, Hermitian terms of uniformly rapid per-cell localization. The cap limit below applies to $V_R$, $A_0(R)$, fixed pair pseudopotentials, and smooth compactly supported radial pair potentials.
+
+\subsection*{Fixed-source stability and differentiable sixth moments}
+
+\begin{proposition}[Stability and $C^2$ response for a fixed local static perturbation]\label{prop:fixedsource}
+Consider $H_{1,Q}$ on the shift-three spheres $Q=3(N-1)$ with a perturbation $W_Q$ as above on the bounded-density cells specified below.
+\begin{enumerate}
+ \item[\upshape\textbf{(i)}] \emph{Finite-volume stability:} There exists a flux-independent coupling radius $t_*(W)>0$ such that on $|t|<t_*(W)$ and for all sufficiently large $Q$, the central $N$-particle ground line of $H_{1,Q}+tW_Q$ stays isolated by at least half the unperturbed central gap, and $\widetilde H_1+tW_Q$ (with fixed $\mu>0$ from Ref.~\cite{Stability}) retains a unique isolated ground line on full Fock space. Transported local observables obey the uniform clustering and continuity bounds~\eqref{bilcluster}--\eqref{sdiff}, and the ground-state energy per orbital is uniformly $C^2$ on $|t|<t_*(W)$.
+ \item[\upshape\textbf{(ii)}] \emph{Planar bulk limit and weighted $C^2$ regularity:} If along the convergent subsequence $\Omega_Q\to\omega_0$ the bounded-cap integrals of $W_Q$ converge in operator norm inside the common planar CAR algebra to a Euclidean-covariant planar interaction $W$, then the perturbed bulk state retains a neutral spectral gap, connects to $\omega_0$ via a symmetry-preserving quasi-local automorphism, and has a connected coherent-occupation covariance $c_t(y)$ that is $C^2$ in $L^1((1+|y|^6)\,\dd m(y))$ near $t=0$. When $W_Q$ is an $SU(2)$ scalar, number and angular-momentum conservation preserve $m_0=m_2=0$ and isotropy, so $s_4(t)$ and $s_6(t)$ admit two-sided second-order Taylor expansions with remainder $o_W(t^2)$.
+\end{enumerate}
+\end{proposition}
+
+At fixed $W$, $t_*(W)$ and the moment bounds are uniform in $Q$. For the interactions in Secs.~\ref{three}--\ref{shell}, both depend on $R$ through the local seminorms of $W$.
+
+\subsection*{Per-cell slot norms and spectral-flow bootstrap}
+
+The unshifted parent has a gap above its zero modes in every particle sector \cite{Fock}, and Proposition~7.4 of Ref.~\cite{Stability} supplies $Q$-independent constants $\mu,g>0$ for which $\widetilde H_1\ge g(1-P_\Omega)$ has the unique physical full-Fock ground state $\Omega_Q$. The main stability theorem of Ref.~\cite{Stability} concerns one-body disorder. Its Proposition~8.1 gives a relative form bound for sums of physical, neutral, Hermitian local terms that individually annihilate $\Omega_Q$. We obtain such terms by spectral flow.
+
+\proofstep{Rapid per-cell slot seminorms}
+In the Parseval embedding of the spherical LLL into the slot CAR algebra of Ref.~\cite{Stability} [Eq.~(3.10)], define
+\[
+ p_{x,l}(B)=\|B\|+\sup_{r\ge 1}(1+r)^l\inf_{D\in\mathcal A(B_r(x))}\|B-D\|.
+\]
+Here $\mathcal A(B_r(x))$ denotes the algebra of slots in the ball $B_r(x)$. Slot counts and cell-center counts in these balls grow at most quadratically in $r$, uniformly in $Q$. Physical observables act as the identity on the complementary modes. We assume $\sup_{\rm cells}\int_{\rm cell}p_{x,l}(W_{Q,x})\,|\dd\nu_Q(x)|<\infty$ for every $l$, uniformly in $Q$, a condition preserved by Hermitian parts and gauge averages. Because Lemma~3.1 and Corollary~3.5 of Ref.~\cite{Stability} localize the coherent and first oscillator modes, products of modes within distance $R$ of their anchor satisfy these bounds at fixed $R$.
+
+\proofstep{One gap estimate for both sectors}
+Set $K_s=\widetilde H_1+sW_Q$. On the connected interval containing zero where its full-Fock gap exceeds $g/2$, charge conservation keeps the ground line inside sector $N$. Choose a smooth odd real multiplier $F$ vanishing on $|E|\le g/4$ and equal to $-1/E$ on $|E|\ge g/2$, whose inverse Fourier kernel $f$ has all absolute time moments \cite{Stability}. By Lemmas~3.6 and 3.7 of Ref.~\cite{Stability}, the anti-Hermitian generator $Y_x(s)=F(\mathcal L_{K_s})W_{Q,x}$ obeys uniform rapid per-cell bounds for $|s|\le1$, and neutrality makes this filter identical on $W_{Q,x}$ under $K_s$ and $H_{1,Q}+sW_Q$. Letting $Y=\int Y_x$ and $U'=YU$ with $U(0)=1$, the matrix elements $Y_{a0}=-W_{a0}/(E_a-E_0)$ ensure $P_s=UP_\Omega U^*$. Define
+\[
+ T_x=U^*(W_{Q,x}+[K_s,Y_x])U,\qquad A_x=T_x-\langle\Omega_Q,T_x\Omega_Q\rangle\mathbf{1}.
+\]
+Because the factor $1+(E_a-E_0)F(E_a-E_0)$ vanishes on every excited transition, we have $A_x\Omega_Q=0$, while the local commutator estimate and bounded-parameter propagation (Lemmas~3.4 and 3.6 of Ref.~\cite{Stability}) preserve the rapid per-cell bounds. Proposition~8.1 of Ref.~\cite{Stability} therefore yields $-C_W\widetilde H_1\le\int A_x=\partial_s(U^*K_sU-E_0(s))\le C_W\widetilde H_1$ on physical Fock space, and integrating in either direction gives
+\[
+ U^*K_sU-E_0(s)\ \ge\ (1-C_W|s|)\widetilde H_1.
+\]
+Hence the orthogonal complement of $\Omega_Q$ has a gap of at least $3g/4$ whenever $C_W|s|\le1/4$, closing the bootstrap uniformly in $Q$ by continuity of the finite-volume eigenvalues. Within sector $N$, $\widetilde H_1=H_{1,Q}$ and $U$ conserves particle number, so the same form inequality retains at least three quarters of the unperturbed central gap.
+
+\subsection*{Weighted sixth-moment bounds and planar \texorpdfstring{$C^2$}{C2} regularity}
+
+\proofstep{Clustering for bounded local observables}
+Let $\tau_v$ be the dynamics of $\widetilde H_1$, $\omega$ its physical ground state, and $d=d(x,y)$. Write $P=p_{x,l'}(A_x)p_{y,l'}(B_y)$. For every $D$ we may choose $l'$ so that Lemmas~3.4 and 3.6 of Ref.~\cite{Stability} give
+\[
+ \|[\tau_v A_x,B_y]_{\rm gr}\|
+ \le C_D P(1+|v|)^{M_D}(1+d)^{-D}.
+\]
+To obtain this estimate, approximate the two parity-homogeneous factors in disjoint slot balls of radius $d/3$ using $p_{x,D}(\tau_v A_x)\le C_D(1+|v|)^{M_D}p_{x,l'}(A_x)$. Parity projection preserves the bounds, so the even and odd parts cover observables of arbitrary particle rank.
+
+Center both factors and set $c(v)=\omega([\tau_v A_x,B_y]_{\rm gr})$. The two spectral orderings carry frequencies $-E$ and $+E$ with $E\ge g$. As in Sec.~\ref{sec:cluster}, smoothing the positive-frequency step by an even unit-mass bump $\chi$ supported in $(-g/2,g/2)$ isolates the first ordering via the time kernel $\delta_0/2+(i/2\pi)\operatorname{pv}\widehat\chi(v)/v$, where $\widehat\chi$ is even and Schwartz. The contact term is bounded by $C_DP(1+d)^{-D}$. On $|v|\le1$ the principal value subtracts $c(0)$. The bound $\|[\widetilde H_1,A_x]\|\le C p_{x,l'}(A_x)$ gives $|c(v)-c(0)|\le C P|v|$. Its geometric mean with the spatial bound gives $CP|v|^{1/2}(1+d)^{-D/2}$, while on $|v|>1$ the kernel integrates the full polynomial $(1+|v|)^{M_D}$. Choosing $D\ge2l$ yields, uniformly in $Q$ and hence in the bulk limit,
+\begin{equation}
+ |\omega(A_x B_y)-\omega(A_x)\omega(B_y)|\le C_l\,p_{x,l'}(A_x)p_{y,l'}(B_y)(1+d)^{-l}.
+ \label{bilcluster}
+\end{equation}
+This uses the gap only on physical vectors, including those reached by charged insertions. For $\alpha_s(B)=U^*BU$, integrating $\partial_s\alpha_s(B_x)=\alpha_s([B_x,Y_s])$ gives
+\begin{equation}
+ p_{x,l}(\alpha_s(B_x)-B_x)\le C_{l,W}|s|p_{x,l'}(B_x).
+ \label{sdiff}
+\end{equation}
+Applying Eq.~\eqref{bilcluster} to both transported factors gives the same decay in the perturbed state with constants at fixed $W$.
+
+\proofstep{Common CAR cap convergence and planar automorphism}
+Mapping north-pole spherical orbitals $|j,j-m\rangle$ ($0\le m\le Q$) isometrically to planar guiding-center orbitals $|m\rangle$ embeds finite CAR words into a common normed algebra, on which spherical coherent states converge uniformly on bounded caps to planar coherent states $|z\rangle$. Truncating $H_{Q,t}=H_{1,Q}+tW_Q$ to a cap $B_L$ of radius $L$, Duhamel's formula bounds the dynamical truncation error by
+\[
+ \bigl\|\tau_v^{(Q,t)}(A)-\tau_v^{(Q,t,L)}(A)\bigr\|
+ \le\int_0^{|v|}\int_{x\notin B_L}\bigl\|\bigl[h_{1,Q,x}+tW_{Q,x},\,\tau_u^{(Q,t)}(A)\bigr]\bigr\|\,\dd|\nu_Q|(x)\,\dd u
+ \le C_{A,D}(1+|v|)^{M_D}(1+L)^{2-D}.
+\]
+The capped Hamiltonians converge in norm uniformly on compact $t$ intervals, since the pair resolution of Corollary~3.5 of Ref.~\cite{Stability} uses rotated coherent and first oscillator modes that converge in norm on bounded caps. Filtering the capped source by the full dynamics under the $|f(v)|$ integral controls the truncation error in $Y_t$, while bounded-parameter propagation renders the commutator tail from omitted $Y_t$ centers summable against a flowed local observable. By Duhamel's formula, both flow directions converge in local norm uniformly on compact coupling intervals, so their limits define inverse automorphisms. The bulk state $\omega_t=\omega_0\circ\alpha_t$ inherits the source symmetries, and the spectral test of Lemma~\ref{le:path} carries the neutral gap to the limit.
+
+\proofstep{Weighted $C^2$ differentiability and linear response}
+Setting $B^{[0]}=B$ and $B^{[i+1]}=\partial_s B^{[i]}+[B^{[i]},Y_s]$ gives $\partial_s^i\alpha_s(B)=\alpha_s(B^{[i]})$, where each of the first two parameter derivatives of $Y_{s,x}$ inserts $W$ via Duhamel's formula
+\[
+ \partial_s\tau_v^{(s)}(B)=i\int_0^v
+       \tau_{v-u}^{(s)}[W,\tau_u^{(s)}(B)]\,\dd u .
+\]
+Each insertion invokes the summable commutator of Lemma~3.4(ii) and each real-time evolution costs a polynomial in $1+|v|$ by Lemma~3.6 of Ref.~\cite{Stability}, so the time integral of length $|v|$ and its iterates remain integrable against $|f(v)|$. Consequently, the first three derivatives of $\alpha_s(B_x)$ obey rapid local bounds uniformly in $Q$ on compact coupling intervals at fixed $W$, and the per-cell estimates bound $M^{-1}E'_0(s)=M^{-1}\int\omega(\alpha_s(W_{Q,x}))$ together with its first two derivatives.
+
+By the product rule and Eq.~\eqref{bilcluster}, the first three covariance derivatives decay as $C_{l,W}(1+r)^{-l}$ in spherical chord or planar separation $r$. On any compact coupling interval, the transported local products form a norm-compact family on which weak-$*$ state convergence is uniform by finite nets, yielding uniform pointwise convergence of the covariances. Centered finite differences approximate their first two derivatives uniformly in $Q$ with errors $O(h^2)$ and $O(h)$, so taking $Q\to\infty$ before $h\to0$ establishes interior convergence of both derivatives. Because $(1+r^6)(1+r)^{-l}r$ is integrable for $l>8$ (including in spherical chord coordinates), dominated convergence yields $C^2$ regularity in $\|c\|_{6,1}=\int(1+|y|^6)|c(y)|\,\dd m(y)$, while scalar sources preserve the singlet sum rules $m_0=m_2=0$ of Lemma~\ref{le:path}. In particular,
+\[
+ \bigl\|c_t-c_0-tc_0'-\tfrac{1}{2}t^2 c_0''\bigr\|_{6,1}
+ \le\frac{|t|^2}{2}\sup_{|s|\le|t|}\|c_s''-c_0''\|_{6,1}=o_R(t^2),
+\]
+justifying $s_6(t)=s_6^0+t\dot s_6+t^2[t^2]s_6+o_R(t^2)$ at fixed $R$.
+
+For an isotropic interaction $W=\int\mathcal T_x W_0\,\dd m(x)$ we average the anchored density $W_0$ over rotations about the origin without changing $W$. An even smooth multiplier $f_{\rm r}(E)$ vanishing near zero and equal to $1/|E|$ for $|E|\ge g/2$ defines the centered Hermitian operator $O=f_{\rm r}(\mathcal L_{H_1})W_0-\omega_0(f_{\rm r}(\mathcal L_{H_1})W_0)$, whose ground-to-excited matrix elements implement the reduced resolvent $O_{a0}=(W_0)_{a0}/(E_a-E_0)$ and yield the linear response used in Sec.~\ref{sec:soft},
+\begin{equation}
+ \dot{\sbar}(q)=-2\operatorname{Re}F(q,-q),\qquad
+ F(q,k)=\langle\delta\bar\rho(q)\,\delta\bar\rho(k)\,O\rangle_c,\qquad
+ M_2(p)=\langle\delta\bar\rho(p)\,O\rangle_c.
+ \label{defF}
+\end{equation}
+For three centered insertions, cutting a longest edge of their minimum spanning tree separates two groups by at least half their diameter, so the grouped estimate of Lemma~\ref{lem:staticcross} bounds every spatial moment of the anchored third cumulant and, together with Eq.~\eqref{bilcluster}, ensures smooth Fourier transforms in the independent momenta of Eq.~\eqref{defF}.
+
+\subsection*{Truncated six-body realization}
+
+With $\mathcal D=i[G_R,\,\cdot\,]$ and $\alpha_u=e^{u\mathcal D}$, the static truncation $K_t=H_1+t\mathcal D H_1+\tfrac{1}{2}t^2\mathcal D^2 H_1$ has rank at most six and satisfies $\alpha_{-t}K_t-H_1=-\tfrac{1}{2}\int_0^t u^2\alpha_{-u}(\mathcal D^3 H_1)\,\dd u$. The normalized remainder $t^{-3}(\alpha_{-t}K_t-H_1)$ has bounded rapid seminorms at fixed $R$. Applying Eqs.~\eqref{bilcluster} and~\eqref{sdiff} to it with coupling $t^3$ and probes $\alpha_{-t}(n_x)$ bounds the change in the weighted sixth moment by $O_R(|t|^3)$. Thus $s_6(K_t)=s_6^0+d_6^{\rm u}(R)t^2+O_R(|t|^3)$, with $d_6^{\rm u}(R)\sim DR^5/32>0$.

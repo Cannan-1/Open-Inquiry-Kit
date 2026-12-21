@@ -1,0 +1,50 @@
+\section{Physical uniform shear cost and exact tuning of \texorpdfstring{$s_4$}{s4}}\label{sec:tune}
+
+The quartic response measures the shear of the finite-width orbitals [Letter Fig.~1(c)]. The point-charge intensity starts at sixth order.
+
+\begin{lemma}[Physical uniform-shear root]\label{le:shear}
+For the circular hexagon generator $G_R$, the quartic structure-factor shift satisfies
+\begin{equation}
+ \Delta s_4=\lambda^2 R\bigl\{3D/4+o_R(1)+O(\lambda^2)\bigr\},
+ \label{four}
+\end{equation}
+uniformly on a common $R$-independent interval $|\lambda|<\lambda_0$.
+\end{lemma}
+
+\begin{proof}
+\proofstep{Quadratic shear root $J_1$}
+At fixed $R$, take $k=q e_x$ and factor $e^{-iq x_1}$ out of $[\bar\rho(q e_x),B(x,\theta)]$, leaving $\exp[-iq(X_1-x_1)]$ at each vertex. In the small-$q$ expansion, the $O(1)$ term vanishes by charge neutrality, and the $O(q)$ term is proportional to the transverse derivative $\partial_{x_2}B(x,\theta)$ (since $X_1$ generates $x_2$-translations and equal centroids cancel extra magnetic phases), which integrates to zero at momentum $(q,0)$ by continuity of the spectral density from Eq.~\eqref{cluster}. The leading $O(q^2)$ operator is therefore
+\begin{equation}
+ J_1(x,\theta)=\bigl[-d\Gamma\bigl((X_1-x_1)^2/2\bigr),B(x,\theta)\bigr].
+ \label{Jroot}
+\end{equation}
+Write $J_n=\mathcal R_G^{n-1}J_1$ (including the root angular integral) and $\|\cdot\|_0$ for the zero-momentum per-orbital connected norm.
+
+\proofstep{Uniform $O(\sqrt{R})$ bounds on higher shear roots}
+In each vertex's displaced Weyl frame ($r_h=z_h-x$), $(X_1-x_1)^2=r_{h,1}^2+2r_{h,1}X_1+X_1^2$. Because the even and odd triangles have identical second-moment tensors, the $O(R^2)$ scalar terms $r_{h,1}^2$ cancel identically, leaving linear and quadratic oscillator excitations (levels $\le 2$) with $O(1+R)$ coefficients. Applying Lemma~\ref{le:leaf} to $J_n/R$ gives
+\begin{equation}
+ \|J_n\|_0\le C A^n n!(1+n)^p\sqrt{R}.
+ \label{Jbound}
+\end{equation}
+Replacing $\exp[-iq(X_1-x_1)]$ minus its constant and linear parts by its integral Taylor remainder divided by $q^2$ yields continuous Gram convergence at fixed $R$ on the common interval $|\lambda|<\lambda_0$, justifying termwise $[q^4]$ extraction. Against a bare endpoint ($I_{00}(q)/q^4\to s_4^0$), Cauchy--Schwarz bounds the mixed coefficient by $\sqrt{s_4^0}\|J_n\|_0=O(\sqrt{R})$, subleading to the $O(R)$ diagonal norm.
+
+\proofstep{Metaplectic area-preserving shear}
+Apply independent area-preserving shears $P_h=I+(h/R)L$ with $L(x_1,x_2)=(0,x_1)$ to two copies of $G_R$ via the metaplectic unitary $S_h=\exp[ih X_1^2/(2R)]$, which satisfies $S_h^\dagger X_2 S_h=X_2+(h/R)X_1$. Write $G(h)=\alpha_{S_h}(G_R)$ for the resulting generator, with $\alpha_{S_h}$ acting on each orbital. Reparametrizing $x\mapsto P_h^{-1}x$ removes center motion up to a vanishing transverse derivative. Since $\partial_{x_2}B=i[d\Gamma(X_1),B]$ and $[x_1^2\hat N/2,B]=0$, differentiating $\alpha_{S_h}(B(P_h^{-1}x,\theta))$ at $h=0$ yields $-iJ_1(x,\theta)/R$. Because $iX_1^2|0\rangle/(2R)=i(|0\rangle+\sqrt{2}|2\rangle)/(4R)$ and local-frame derivatives produce bounded oscillator levels while linear and quadratic wedge phases cancel across matched vertices ($\sum_{j=0}^5(-1)^j z_j\wedge z_j'=0$), Lemma~\ref{le:match} allows $\partial_h\partial_{h'}$ to pass through the large-$R$ limit.
+
+\proofstep{Gaussian shear overlap}
+In the three neutral matching windows ($v=R\delta$, $J=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$), $\sum c_h=0$ and $\sum c_h c_h^{\mathrm T}=3I$ give squared vertex displacement sum $6|u|^2+3\|vJ+(h'-h)O_{-\theta}LO_\theta\|_F^2$ with overlap exponent $-1/4$ times this quantity. The skew part $J/2$ of $L$ shifts $v$, while its symmetric traceless part has squared Frobenius norm $1/2$. Integration over $(u,v)$ gives $D\exp[-3(h'-h)^2/8]$ for $R\,\cov_0(G(h),G(h'))$ in the limit. Thus $\|J_1\|_0^2=R^2\partial_h\partial_{h'}\cov_0(G(h),G(h'))|_{0,0}=(3D/4)R+o(R)$ and
+\[
+ d_4^{\rm u}=\underbrace{R^2}_{\text{two strains}}\,
+     \underbrace{(D/R)}_{\text{three windows}}\,
+     \underbrace{(3/4)}_{\text{overlap curvature}}+o(R).
+\]
+By Eq.~\eqref{Jbound} and Cauchy--Schwarz, the bare interference is $O(\sqrt{R})$ and even orders $n+m\ge 4$ sum to $O(\lambda^4 R)$ on $|\lambda|<\lambda_0$, establishing Eq.~\eqref{four}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:slice}]
+\proofstep{Exact quartic tuning and unbounded $s_6$}
+With $A=3D/4$ and $A_6=D/32$, evaluating Eq.~\eqref{four} at $\lambda_-=\sqrt{\epsilon/(2AR)}$ and $\lambda_+=\sqrt{2\epsilon/(AR)}$ gives $\Delta s_4\to\epsilon/2$ and $2\epsilon$ as $R\to\infty$. At every sufficiently large fixed $R$, continuity selects $\lambda_R\in(\lambda_-,\lambda_+)$ solving $\Delta s_4(\lambda_R,R)=\epsilon$ with $\lambda_R^2 R\to 4\epsilon/(3D)$. Substituting into Eq.~\eqref{six} yields $\Delta s_6(\lambda_R,R)/R^4\to\epsilon A_6/A=\epsilon/24$, proving Eq.~\eqref{sm:slice}. The choice $\lambda_R=R^{-2}$ gives $\Delta s_4\sim 3D/(4R^3)\to 0$ with $\Delta s_6\sim DR/32\to\infty$.
+
+\proofstep{Norm convergence of fixed local observables}
+For any $f\in L^2$, commuting $a(f)$ with $G_R$ leaves three contractions of the form $Y=\int c(u)W_u\,\dd u$ ($\dd u=\dd m(x)\dd\theta/(2\pi)$, $|c(u)|=|\langle z_h|f\rangle|$, $\|c\|_2\le\|f\|$, and $W_u$ a five-mode word). In $\{Y,Y^\dagger\}$, at most $25$ Gaussian overlap contractions each have kernel norm $2$, so Schur's test gives $\|Y\|^2\le 50\|f\|^2$ independently of $R$. By Duhamel's formula, any $l$-mode word changes in norm by at most $3\sqrt{50}\,|\lambda_R|\,l\prod_{i=1}^l\|f_i\|\to 0$ as $\lambda_R=O(R^{-1/2})\to 0$, giving pointwise norm convergence on the local CAR algebra. Isospectrality, quasi-locality, gap, and edge preservation follow from Lemma~\ref{le:path}.
+\end{proof}

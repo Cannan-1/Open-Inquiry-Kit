@@ -1,0 +1,26 @@
+{
+  "record": {
+    "assumptions": "One shipment of 200 distinct items. Exactly 8 damaged and 152 undamaged among 160 inspected. Two disjoint trays of 20 account for the remaining 40, with at most 5 damaged per tray. All records are correct. No sample design, tray totals or other observations.",
+    "audit": "PENDING",
+    "authorization": "problem-card.md requests a short report and a verified local checkpoint. Only elementary deductions from the retained records are authorized. No experiments, internet, extra agents, contacts or data collection.",
+    "budget": "No time cap, paid allowance, reserve or deadline specified. No external expenditure. The limits on data collection, experiments, internet and additional agents remain in force.",
+    "delivery": "WORKING",
+    "evidence": [
+      {
+        "path": "problem-card.md",
+        "sha256": "e4e2b75b708707f246cab574d3a0cb20bd72a7b32d1fabcd066ad4cc53b2389a"
+      }
+    ],
+    "failed": "No approach evaluated yet.",
+    "jobs": "No live jobs.",
+    "next": "Check whether all compatible completions agree on the exact count and threshold. If they disagree, prove the attainable range and isolate what information would settle the decision, then self-check and deliver.",
+    "obstacle": "The records give upper limits on each tray and no specific outcome for either.",
+    "parent_sha256": null,
+    "problem": "For the single physical shipment in problem-card.md, resolve the actual damaged count D and the proposition D > 15. A record-based answer must hold in every completion consistent with all the evidence. Preserve any sharp partial result separately.",
+    "schema": 3,
+    "sequence": 1,
+    "status": "OPEN",
+    "utc": "2026-12-21T05:46:53.044267+00:00"
+  },
+  "sha256": "18971a4876251ee3474738b0fb6f6869a221101ba7108df8a4b42df5c585c158"
+}

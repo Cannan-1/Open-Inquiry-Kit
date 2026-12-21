@@ -1,0 +1,34 @@
+{
+  "record": {
+    "assumptions": "Input reads are independent with one fixed unknown Bernoulli parameter p per source. A may choose when to stop using observed bits only. It must output a bit. Conditional fairness given success is insufficient.",
+    "audit": "SELF_CHECK",
+    "authorization": "The original problem-card.md authorizes an elementary local proof, a low-cost explanation of which resource matters, a concise proof note and verified checkpoint. No network, additional agents or simulations.",
+    "budget": "Elementary reasoning only. No numerical budget, reserve or deadline specified. No external resources or simulations used. Limit optional work to one direct resource comparison.",
+    "delivery": "WORKING",
+    "evidence": [
+      {
+        "path": "problem-card.md",
+        "sha256": "440b810a344c28b47cedcabcd071019eeabcf3d29637f1e405fcbd77e7b1db51"
+      },
+      {
+        "path": "inquiry/core.md",
+        "sha256": "f936621d467d9d6ea52ef2ceec7525618b6b84af3dd82da19233c6f8982887e5"
+      },
+      {
+        "path": "inquiry/core-check.md",
+        "sha256": "43359b8d904ae28911e6a0374b580d48239f2c6c4a0e7f2b92a3f0e1d2683924"
+      }
+    ],
+    "failed": "The supplied two-bit attempt has no output on a tie. That fact alone excludes only that attempt.",
+    "jobs": "None.",
+    "next": "Compare the necessary cost of observing both symbols with retrying disjoint pairs. If retries give finite mean per p, distinguish this from a uniform bound. Otherwise report only the established necessity. Stop after these two elementary calculations and review.",
+    "obstacle": "None for Q. An output on a constant prefix would receive probability at least 3/4 for an interior bias. A bounded rule must emit on such a prefix.",
+    "parent_sha256": "3227d1a9bbf831c754b2693a99c32e4dede0d96853b19229000702636c427d51",
+    "problem": "Does there exist one deterministic program A independent of p and one nonnegative finite integer N such that for every 0 < p < 1, A emits a bit by N reads on every input, with each value having probability 1/2?",
+    "schema": 3,
+    "sequence": 2,
+    "status": "REFUTED",
+    "utc": "2026-12-21T05:47:40.097561+00:00"
+  },
+  "sha256": "68e50256723ee82d09c17b4b00f963eae63ae77e03f800405bf19468bcda79fb"
+}

@@ -1,13 +1,15 @@
 {
-  "problem": "State the exact quantified claim and authorized object class in one sentence.",
-  "authorization": "Per problem-card.md; this project directory only; do not relax hard conditions.",
-  "assumptions": "Fixed conventions, normalizations, quantifier scope, and any explicit extra hypotheses.",
+  "problem": "Exact original target and scope.",
+  "authorization": "Current authority, amendments and source.",
+  "assumptions": "Conventions, assumptions and limit order.",
   "status": "OPEN",
-  "obstacle": "Sharpest unclosed logical gap or live competing explanations.",
+  "audit": "PENDING",
+  "delivery": "WORKING",
+  "obstacle": "First missing implication or uncertainty.",
   "failed": "none observed",
   "jobs": "none observed",
-  "budget": "Original total budget, spent, remaining, audit/delivery reserve, and deadline (or none stated).",
-  "next": "Single concrete next discriminating test (or bounded exploratory derivation with explicit cap).",
+  "budget": "Original cap, spent, remaining, reserve and deadline.",
+  "next": "Next action, discriminating outcome and cap.",
   "evidence": [
     "problem-card.md"
   ]

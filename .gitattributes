@@ -1,0 +1,2 @@
+# Preserve exact bytes of evidence, checkpoint objects and the distributed manifest.
+* -text

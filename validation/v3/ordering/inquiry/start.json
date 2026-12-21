@@ -1,0 +1,14 @@
+{
+  "problem": "Determine the largest number of distinct unequal ordered adjacent pairs in a row of three copies each of A, B, C, D. Give a layout and an impossibility proof. If the elementary bound is exact, explain its scaling to every k >= 3 with k-1 of each label.",
+  "authorization": "Original problem-card.md only. Local analysis and a short Markdown note with verifiable handoff. No network, external sources or further agents.",
+  "assumptions": "All count-preserving permutations are legal. Read only consecutive left-to-right slots, never last to first.",
+  "status": "OPEN",
+  "audit": "PENDING",
+  "delivery": "WORKING",
+  "obstacle": "Can a balanced row use every internal adjacency for a different unequal ordered pair?",
+  "failed": "The supplied ABCD repeated three times reuses the same four pair types. This constrains only that arrangement.",
+  "jobs": "None.",
+  "budget": "Two small CPU checks allowed. Zero spent, two remain, one reserved for verification. No deadline supplied. Count research checks locally per checkpoint, excluding analytical reasoning and file maintenance.",
+  "next": "Use analytical reasoning to compare the number of internal gaps with an explicit layout preserving multiplicities. Do not use the reserved check for exploration.",
+  "evidence": ["problem-card.md", "inquiry/scope.md"]
+}

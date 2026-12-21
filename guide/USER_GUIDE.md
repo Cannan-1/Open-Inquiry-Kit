@@ -1,265 +1,119 @@
 # Open Inquiry User Guide
 
-*For Theoretical Physics, Mathematics, and Theoretical Computer Science: From Finding a Question to Reproducible Delivery*
+*Open Inquiry Kit 3.0　　Inquiry, persistence, writing and publishing*
 
-This guide explains how a human researcher and an AI agent collaborate over a well-posed open problem: checking primary sources and theorem hypotheses, alternating between bounded exploratory derivation and discriminating tests, auditing candidate proofs independently, maintaining crash-recoverable disk checkpoints, and delivering a standalone report or manuscript ready for human reading and reproduction.
+> Pages 1–2 follow a question from problem framing through obstruction and deepening. Page 3 lays out modular scientific writing and publishing. Page 4 covers installation and recovery.
 
-**Target Scope**: Both this guide and the `$open-inquiry` skill are built specifically for **open problems in theoretical physics, mathematics, theoretical computer science (TCS), and small-scale quantitative theory**—where claims have exact definitions, quantifiers, limits, and verifiable analytical proofs, exact certificates, counterexamples, or discriminating finite computations. The workflow was distilled from a multi-round theoretical physics research project and Letter-format manuscript delivery (not submitted for peer review) (see [`showcase/fqh-letter/`](../showcase/fqh-letter/)), and independently blind-tested on a weighted-ring spectral-gap problem ([`validation/transfer/report.pdf`](../validation/transfer/report.pdf)).
+A machine was active for six hours out of twelve. From that summary alone, can an engineer tell how often it switched state? The question is compact enough to solve completely, yet rich enough to show which boundaries belong to the author and how the research agent advances an open problem.
 
-An inquiry may produce a complete proof (`PROVED`), an explicit counterexample (`REFUTED`), a **closed proof under explicitly stated extra hypotheses** (`CONDITIONAL`), or a sharper remaining obstruction (`OPEN`). **Any unclosed proof MUST remain `OPEN`, never `CONDITIONAL`; process completion and scientific resolution are always judged separately.**
+## 1　Frame the question before choosing a method
 
-### Four Things to Do First
+Start the problem card in your own words, then add the intended reader, non-negotiable conditions, budget, and deliverable genre. Showing that active time cannot determine the switch count requires only two distinct records. Finding a worst-case bound requires both an upper bound and an attaining example, while a full characterization must also establish that no intermediate value is missed.
 
-1. **Choose a claim you genuinely care about**: Attach the primary paper, version/revision, and exact theorem or equation locator. If you only have a broad direction, start with Mode 0 scoping to compare 2–4 concrete candidates.
-2. **Lock hard conditions and answer criteria**: Specify every definition, symmetry, normalization, quantifier, and order of limits that must never be relaxed, plus what counts as a valid proof or refutation.
-3. **Set budget and reserve upfront**: Define compute, time, or usage caps and explicitly reserve margin for **independent audit, figures, and cold-read delivery**.
-4. **Launch with a structured problem card**: Install the skill, populate `problem-card.md`, review whether the agent's initial plan captures the real scientific tension, and guide only when evidence changes scope.
+**Conventions govern the answer.** Divide the window into twelve one-hour intervals, hold the state constant inside each interval, count changes only between neighboring intervals, and keep the last interval separate from the first. Pinning down definitions, quantifiers, and limit order matters far more than prescribing a solution method up front.
 
-### Division of Responsibilities
+**Starting prompt.** Use `$open-inquiry` to investigate the question in `problem-card.md`. Keep the original target and hard constraints fixed, and choose methods freely. At an obstruction, locate the first missing implication and carry a promising alternative through a decisive step. Reserve budget for verification and delivery.
 
-| Role | Core Responsibilities |
-|---|---|
-| **Researcher (You)** | Choose worthwhile scientific questions; set hard conditions, budget, and delivery criteria; judge scientific significance; read, verify, and decide publication. |
-| **Research Agent** | Execute primary literature checks, bounded exploration, discriminating derivations/calculations, independent audit, disk checkpoints, and readable delivery; retain unfavorable data and failed routes. |
-| **Joint Decision** | Ambiguity of purpose, relaxing any hard condition, expanding budget, re-confirming authorization after checkpoint damage, or shifts in scientific value. |
+## 2　Turn the first counterexample into reusable structure
 
-**Reading Path**: Looking for a problem? Read sequentially from Chapter 1. Already have a concrete question? Jump to Chapter 3 and Appendix B. Consult Chapters 4–5 during execution, and Chapter 6 when reviewing a deliverable.
+Placing all six active hours first gives one switch; alternating active and inactive hours gives eleven. Both records share the same utilization summary. When the goal is to characterize every attainable value, the sharp next question is whether exactly eight switches can occur.
 
----
+Call a maximal block of identical states a run. Eight switches require nine alternating runs: five active and four inactive. Assign one hour to each run and attach the remaining hours of each state to its first run. The same construction realizes any target count $k$ from one to eleven, since $k+1$ alternating runs require at most six runs per state. The attainable set is therefore
 
-## Chapter 1. Finding a Worthwhile Open Problem
+$$
+\{1,2,\ldots,11\}.
+\tag{1}
+$$
 
-A strong open problem begins with a structural relation you actually want to understand: given global invariants or symmetries, how tightly do they constrain a local response or spectral gap? Does a clean numerical scaling law reflect a universal mechanism, a hidden hypothesis, or an artifact of a restricted model subclass? Either a positive or negative answer should change a theoretical inference, classification, or complexity claim.
+The reusable insight was recasting an ordering of twelve hours as an allocation of runs. On harder problems, strip away domain nouns to expose the objects, allowed moves, invariants, and target relation, then search for transferable tools by that abstract structure and verify every imported hypothesis against the local problem.
 
-### Start from Literature Where You Can Judge Significance
+<!-- page -->
 
-Start with papers you have read carefully, models you know deeply, or genuine tensions you have encountered. Watch for conjectures in main text, generalizations in Discussion sections, silent extra assumptions in appendices, and unproved steps repeatedly cited by follow-up papers. Search keywords like `conjecture`, `remains open`, `we expect`, or `not known` are only entry leads—always verify their exact meaning in context.
+## 3　Pivot substantively when a route stalls
 
-Reviews, talks, rumors, or model suggestions can surface leads, but the next step is always **locating the primary text**, checking latest revisions, errata, and direct follow-ups, and recording the search date. *"Not found in this search as of [date]"* is an auditable fact; it never automatically upgrades into a universal claim about an entire field.
+Suppose a greedy procedure fills hours left to right, trying to create a switch at every step. It finds the maximum of eleven immediately, yet overshoots at hour ten when asked for exactly eight switches. The failure is structural: a local rule chasing more switches never uses the remaining-switch budget.
 
-### Look for Unclosed Structural Gaps
+**Keep what works and replace the broken premise.** The upper bound of eleven and its attaining example remain valid; only the construction for a target count needs to change. Working backwards—fixing the number of runs first and filling their lengths afterward—directly repairs the failed eight-switch case before generalizing to every $k$.
 
-Two high-yield openings recur across theoretical physics, mathematics, and TCS:
+**Protect long derivations with intermediate milestones.** When the main theorem sits several steps away, isolate an intermediate lemma that removes an actual obstruction, prove and audit its hypotheses, and reconnect it to the original claim. If two branches hold complementary ingredients, combine their verified pieces before starting over.
 
-- **Conclusions broader than existing evidence**: Numerics cover only finite sizes or one interaction subclass while the claim discusses an entire phase; an inequality is verified on special wavefunctions or homogeneous graphs and extrapolated to general objects; an algorithm bound holds on average-case inputs without a worst-case proof. Confirm the discrepancy exists before judging whether it is a genuine gap.
-- **Nearby conditions never proved equivalent**: Same topological phase, same spectrum, identical low-order response, or asymptotic vanishing vs. exact zero—separating conflated conditions often yields crisp rigidity theorems, classifications, or constructive counterexamples.
+**Separate a fallback deliverable from settling the target.** When both a primary goal and a minimum deliverable exist, preserve the minimum early and keep working on the primary target while decisive in-scope moves fit the budget. Park a branch once further trials repeat the same information loss, record what new evidence would reopen it, and deliver cleanly at an explicit stop, a missing input, or the protected reserve.
 
-### Ask Which Degrees of Freedom Remain Unfixed
+## 4　Deepen selectively and match evidence to claim strength
 
-List every quantity fixed by the hypotheses, then inspect what remains free: interaction range, body number, boundary conditions, geometry, higher-order correlations, edge-weight distributions, or adversarial input distributions. Seek a **controlled admissible deformation** that probes whether the target observable moves—while remaining open to the opposite outcome, where conservation laws, positivity, or rigidity prevent independent variation.
+What changes in Eq. (1) if the final hour wraps back to the first? On a circle, every switch on is eventually paired with a switch off, forcing an even total. Partitioning both six-hour totals into $r$ alternating runs around the ring realizes $2r$ switches, yielding
 
-Never presuppose that finding a counterexample is the only worthwhile goal. A clean physical picture or algebraic identity can equally lead to a positive proof or sharper classification. You do not need the full solution upfront—only at least one affordable step that yields genuine discriminating information or reveals new structure.
+$$
+\{2,4,6,8,10,12\}.
+\tag{2}
+$$
 
-> **Case-Study Insight**: In the fractional quantum Hall study archived in `showcase/fqh-letter/`, external leads only initiated reading; the actual researchable problem emerged after returning to the primary text, checking exact hypotheses, and separating asymptotic approach from exact saturation. What transfers across domains is turning a vague lead into an exact, falsifiable claim.
+This compact extension explains why the boundary convention mattered in the first place. When deepening a settled answer, prioritize extensions that clarify mechanism, necessity, or governing boundaries, and store each new proposition separately from the parent claim.
 
----
+### Match the test mode to the inference
 
-## Chapter 2. Turning a Candidate into a Problem Card
+Enumerating all $\binom{12}{6}=924$ balanced records confirms Eqs. (1)–(2), whereas a claim over arbitrary record lengths still demands a general construction. Logically, one admissible counterexample refutes a universal claim, while refuting existence requires ruling out every legal construction. Empirical work obeys the same discipline: separate exploratory discovery from independent confirmation, declare comparators, units, and uncertainty, and state selection rules explicitly whenever data are reused.
 
-Draft 2–4 candidate questions and select the sharpest, highest-value entry. Compare candidates along four honest dimensions without fabricating fake numerical scores:
+<!-- page -->
 
-| Dimension | Question to Answer |
-|---|---|
-| **Scientific Value** | What changes under a positive vs. negative answer? Who changes a model, proof strategy, or measurement interpretation? |
-| **Precision** | Can the object class, hard conditions, quantifiers, and limit order be stated unambiguously? Do words like "universal" or "local" have operational definitions? |
-| **Discriminating Entry** | Is there a known benchmark, solvable limit, zero model, controlled deformation, or independently verifiable finite computation? |
-| **Budget Fit** | Within available compute and quota, can we eliminate at least one major uncertainty—even if the full claim remains `OPEN`? |
+## 5　Modular scientific writing for human readers
 
-### Six Sections of a Complete Problem Card
+Drafts become unreadable when internal research notes are dumped directly into a paper, forcing readers through dead ends before revealing the result. Draft in **reverse-reader order**: finalize figures and decisive equations first, write Results and Discussion along logical dependencies, and finish with Introduction, Conclusion, Abstract, and Title. Give each module one clear job:
 
-The bundled template `examples/problem-card.template.md` (copied automatically with `install.py --with-card`) covers six sections:
-
-1. **Core Question & Primary Source**: Exact proposition, paper version/theorem locator, and why either answer matters.
-2. **Hard Conditions & Exact Scope**: Object/model class, symmetries, normalizations, units, instance-fixed vs. family-uniform constants, and exact order of limits.
-3. **Answer Criteria**: Scope required for `PROVED`; admissibility conditions required for `REFUTED`; strict boundary that `CONDITIONAL` requires a **closed proof under explicit extra hypotheses**, while any unclosed proof stays `OPEN`.
-4. **Existing Materials & Known Leads**: Verified special cases, unverified notes, local code/data, and failed attempts—labeled separately.
-5. **Budget & Permission Boundaries**: Compute/time/usage caps, **audit and delivery reserve**, allowed local/network actions, and author-only decisions.
-6. **Desired Deliverable**: Standalone PDF report, technical Markdown + proof notes, reproducible code archive, or optional Letter author-reading edition (`profiles/Letter.md`).
-
-### When to Pause Before Investing Heavily
-
-Pause and refine before launching long runs if key terms lack operational definitions, the main bottleneck is missing inaccessible private data, the draft merely restates a known theorem in different notation, or neither positive nor negative outcomes carry clear scientific meaning.
-
----
-
-## Chapter 3. Starting an Inquiry
-
-Once the skill is installed (see Appendix B for exact commands and verified client scope), choose one of two entry modes.
-
-### Five Minimal Inputs to Provide
-
-1. **Question & primary source**: Exact statement plus key theorem/equation locators.
-2. **Hard conditions**: Definitions, model classes, and limit orders that must never be relaxed.
-3. **Prior knowledge**: Clearly separated into verified facts, unverified leads, local code, and ruled-out routes.
-4. **Budget & permissions**: Total cap, audit/delivery reserve, allowed environment/network scope, and escalation red lines.
-5. **Deliverable target**: Format, reproducibility requirements, and how you plan to audit the output.
-
-### Mode 1: Starting from a Concrete Problem Card
-
-Save your card at `problem-card.md` in the project root, start your CLI client, and send:
-
-```text
-/goal Use $open-inquiry to investigate and deliver per problem-card.md. Begin execution.
-```
-
-You may add explicit operating reminders if desired: *"Verify the problem card and save checkpoint 1 first. Use discriminating tests at major branch decisions and resource commitments, while bounded exploratory derivations are welcome within a small explicit cap. Preserve all raw data and failed routes, honor the reserve, separate PROVED/REFUTED/CONDITIONAL/OPEN strictly, and deliver a readable report with reproduction instructions."*
-
-### Mode 0: Starting from a Broad Direction (Scoping First)
-
-When you do not yet have a locked proposition, allocate a small scoping budget first:
-
-```text
-$open-inquiry I am interested in [phenomenon / paper / conjecture]. Enter scoping mode: verify primary sources, propose 2–4 concrete candidates comparing scientific value, unfixed degrees of freedom, first discriminating action, and budget fit, and draft problem-card.md for my approval before running heavy calculations.
-```
-
-### Grant Tactical Autonomy While Locking Scientific Boundaries
-
-Do not micromanage every lemma, subagent, or solver step. Ask only that major branch decisions and significant compute investments state what competing explanations they separate, and that open-ended exploratory derivations declare an explicit small budget cap upfront. New evidence may reshape technical strategy—it must never quietly redefine what counts as an answer.
-
----
-
-## Chapter 4. Judging Whether Research Is Actually Progressing
-
-Measure progress strictly by **what substantive uncertainty was eliminated or what testable structure was uncovered**—never by file counts, lemma counts, runtime, or reviewer headcount. At major milestones, a strong status update answers three questions: what is the sharpest open gap, what will the next step discriminate (or what bounded structure is being explored), and how will the outcome change the plan?
-
-### 1. Separate Approaching Equality from Exact Closure
-
-Making an error arbitrarily small does not prove exact zero in a single admissible object. An approximating sequence certifies exact attainment **only** if an admissible limit object exists inside the class, preserves every hypothesis, and converges in the target observable.
-
-- Pushing a tighter estimate counts as progress only when it crosses an explicit threshold (e.g., preserving sign at intermediate-value endpoints, making a remainder smaller than the main signal, or enabling compactness). Otherwise, pivot to nullspace or realizability conditions.
-
-### 2. Break Degeneracy with Sensitive Probes and Zero Models
-
-When two competing explanations agree on a scalar control test, switch to an observable that separates them—such as another symmetry/charge sector, off-diagonal phase, polarization, operator ordering, boundary condition, or an adversarial TCS gadget.
-
-In perturbative or asymptotic expansions, expand the **entire observable** (including normalization, background, boundary/contact terms, and parameter-dependent generators) and check the combined expression on an exact zero/control model where cancellations are forced by identity, so sign errors cannot hide behind nonnegative terms.
-
-### 3. Enforce Three Levels of Computational Evidence
-
-| Epistemic Level | What It Establishes | Examples |
+| Module | Move-by-move blueprint | Readability standard |
 |---|---|---|
-| **1. Measured finite object** | Empirical pattern on tested finite instances (`EMPIRICAL_SUPPORT` only). | Finite-size eigenvalue scans, Monte Carlo curves, empirical timing sweeps. |
-| **2. Exact finite certificate** | Deductive fact about a specific finite object. | Exact matrix with rational/integer minor, interval enclosure, symbolic identity, verified finite counterexample. |
-| **3. Target-class conclusion** | General claim over the authorized class (`PROVED`/`REFUTED`/`CONDITIONAL`). | Requires an explicit bridge (embedding, uniform bound, variational principle, scaling limit, or reduction); a single admissible counterexample directly refutes an explicit finite universal claim. |
+| **Title & Abstract** | 4-move standalone arc: tension → question → verdict + mechanism → scope | Readable in isolation; separate theorems from measurements; define rare units early |
+| **Introduction** | 4-paragraph funnel: intuition → prior benchmark → real gap → answer & roadmap | Cut generic textbook review; Page 1 already conveys the central argument |
+| **Setup & Results** | Concept before symbol; 3-beat equations (motivate → display → interpret) | Order by logic, not chronology; open long proofs with a roadmap; offload algebra to SM |
+| **Figures & Tables** | One visual, one comparison; 3-part caption: takeaway → spec & origin → reading cue | Understandable without prose; separate analytic curves, schematics, and finite data |
+| **Discussion** | 4-paragraph arc: mechanism → prior comparison → constraint ablation → 2–3 boundaries | Never recap Results; show what changes when a key assumption is perturbed |
+| **Conclusion** | Answer in the opening vocabulary with the governing condition or exact gap | One tight paragraph; never copy the Abstract or add new formulas or wishlists |
 
-Watch logical direction carefully: full rank modulo one prime certifies nonzero rank over $\mathbb{Q}$, whereas zero modulo one prime does **not** prove zero over $\mathbb{Q}$. Keep status labels strict: **any unclosed proof remains `OPEN`; only a complete, closed proof under explicitly stated extra hypotheses earns `CONDITIONAL`.**
+**Write with natural cadence.** Vary sentence length purposefully—pair a crisp claim with a developed explanation instead of stacking breathless telegraphic fragments. Strip throat-clearing, empty superlatives, mechanical antitheses, and defensive boilerplate; fold every load-bearing condition directly into the claim it governs.
 
-### 4. Preserve Unfavorable and Unexpected Results
+## 6　Cold-read QA and three delivery options (A / B / C)
 
-Sign flips, discretization disagreement, or counter-intuitive finite-size trends are high-value evidence. Save all raw inputs/outputs and inspect three causes before discarding anything: estimator definition differences, whether finite resolution even reaches the asymptotic regime (tightening solver tolerance cannot fix insufficient system size), and whether the target conjecture itself is false. Never cherry-pick sizes or parameters to make a plot look clean.
+Before handoff, read the Title, Abstract, final Introduction paragraph, Figure Captions, and Conclusion back-to-back to verify identical subjects, quantifiers, signs, denominators, units, and causal scope. Then run a five-question cold read on the standalone deliverable alone: What was uncertain and why did it matter? What is concluded and under what conditions? Which calculation or proof makes it follow? What does each figure uniquely contribute? Which **earliest** sentence caused confusion or overstatement? Fix the earliest root sentence first, then inspect every rendered page at reading size.
 
-### 5. Require Purpose for Side Branches and Independent Audit
+**Three delivery options.** **Option A** (`references/pdf.md`) renders local Markdown reports and discussion papers. **Option B** (`profiles/Letter.md`) prepares journal or arXiv LaTeX manuscripts with column-width figure audits, citation checks, and standalone SM. **Option C** (`profiles/Positioning.md`) produces a post-audit literature-positioning and novelty dossier PDF—tracing problem genealogy, prior-art stopping lines, why earlier routes stalled, a 4-tier Precedent-vs-New table, and referee Q&A (standalone or paired with A/B).
 
-Every side branch must state its role (direct answer, necessary condition, ruling out a subclass, or observable criterion); failed routes must record what new evidence would reopen them. For load-bearing derivations or counterexamples, run a two-pass audit: first **withhold the proposed proof** so a fresh context reconstructs from primary definitions, then provide the frozen proof for adversarial attack to locate the **first invalid implication**. Reviewer count, votes, hashes, or exit code `0` never certify a theorem.
+<!-- page -->
 
----
+## 7　Install, upgrade and common prompts
 
-## Chapter 5. Intervening, Pausing, and Safe Recovery
-
-### Routine Check-Ins: Ask Only Three Things
-
-> *"Report only: confirmed conclusions so far, the sharpest unclosed step, and what the next action will discriminate (or what bounded structure you are exploring). Then continue the goal."*
-
-### Amending Scope Mid-Run
-
-When changing requirements, state explicitly **which prior requirements are superseded, which remain active, and whether budget or deadlines changed**, and have the agent record the updated authorization in a new checkpoint before continuing. Label speculative ideas explicitly as *"candidate only—do not invest yet"* so compaction or session resumption cannot resurrect canceled goals.
-
-### Pausing, Resuming, and Authorization-Rollback Protection
-
-In interactive Codex CLI, `/goal`, `/goal pause`, and `/goal resume` manage active goals; always checkpoint before pausing. After a disconnect or fresh session, run `codex resume` if available, or start a fresh session and send the recovery prompt (Appendix B).
-
-**Critical Safety Mechanism (`RECOVERY_PENDING_CONFIRMATION`)**: If the newest checkpoint record or one of its archived evidence blobs is damaged, `journal.py restore` recovers only the older intact checkpoint's **scientific evidence**—it **never** reactivates the older checkpoint's `authorization`, `budget`, or `next` fields (preventing stale budgets or canceled scopes from silently overriding later user corrections). Those three control fields are marked `[SUSPENDED]`, `verify` continues to fail, and plain `save` is rejected until live authorization, remaining budget, and next steps are re-confirmed and committed with `--confirm-recovery`.
-
-### Budget Discipline & Human-Only Decisions
-
-- **Protect the reserve**: Always account for spend against the **original** budget pool; a new session, crashed job, or stale meter never grants fresh budget.
-- **No mechanical turn caps**: Continue while high-value discriminating steps or bounded structural derivations remain within budget; deliver once settled or upon hitting the delivery reserve.
-- **Always reserved for the author**: Relaxing hard conditions, adding budget, shifting core scientific purpose, confirming recovery after checkpoint damage, and any external publication or disclosure.
-
----
-
-## Chapter 6. Reading, Auditing, and Closing a Deliverable
-
-A finished deliverable must let a peer who has **never read the research journal** grasp the exact question, answer, mechanism, boundaries, and reproduction path without reconstructing the story from raw logs.
-
-### Four-Step Human Review Order
-
-1. **Verify question, answer, and scope**: Confirm the delivered verdict answers your exact question without quietly weakening quantifiers or hard conditions.
-2. **Read the mechanism and figures**: Understand *why* the result holds and what irreplaceable information each figure provides (analytic curve vs. schematic vs. finite measurement).
-3. **Audit the weakest bridge and independent reviews**: Follow in-text proof locators to inspect the load-bearing lemmas, external theorem hypothesis maps, and how audit objections were resolved.
-4. **Test the reproduction entry and open boundaries**: Verify that the standalone deliverable itself names raw data locations and a concrete reproduction command, and that remaining open problems are sharp enough to start a next round.
-
-### Four-Part Deliverable Package
-
-| Artifact | What You Verify With It |
-|---|---|
-| **Final Report or Manuscript (PDF/MD)** | Exact question, verdict, mechanism, valid domain, and key boundaries. |
-| **Proofs & Audit Ledger (`inquiry/`)** | Load-bearing dependencies, external hypothesis maps, independent objections, and revisions. |
-| **Data & Reproducible Sources** | Raw inputs/outputs, computation & figure scripts, editable TeX/MD sources, and reproduction command. |
-| **Final Checkpoint (`.research-journal/STATE.md`)** | Final status, budget ledger, failed routes, and sharpest remaining open questions. |
-
-### Closing a Round Cleanly
-
-- **When scientifically settled**: Double-check quantifiers against the original card, freeze the strongest valid result with clean boundaries, and list natural follow-up questions separately.
-- **When still `OPEN`**: Deliver a sharp residual proposition—which subclasses were ruled out, which exact hypotheses remain unproved, which candidates failed admissibility, and what single discriminating action comes next. Never hide an open gap behind vague optimism or raw volume of notes.
-
----
-
-## Appendix A. Optional Letter Profile (*Physical Review Letters* layout)
-
-Loaded **only** when explicitly requested via `skills/open-inquiry/profiles/Letter.md` (an optional Letter-format profile borrowing *Physical Review Letters* layout conventions — no submission or peer review is implied; not the default for general reports):
-
-- **Narrative arc & direct prose**: One unifying scientific question from Page 1 onward; mature, affirmative declarative sentences stripped of defensive hedging while keeping load-bearing hypotheses exact; single-purpose paragraphs with explicit transitions.
-- **Concept-before-notation & visible headings**: Explain the physical/mathematical problem before naming symbols or writing equations; keep symbols, signs, and citations synchronized across Letter, captions, and Supplement; use clearly visible standalone headings (not tiny inline italic labels) so `Discussion` and `Conclusion` are instantly scannable with no orphaned headings at column bottoms.
-- **Four full normal REVTeX double-column content pages**: References follow after page 4; recompute word equivalents under current APS length rules; adjust content priority rather than shrinking fonts or line spacing; verify primary citations and clickable PDF links.
-- **Four-paragraph Discussion + standalone Conclusion**: Paragraph 1 directly answers the core question and domain in 2–3 sentences; Paragraphs 2–3 compare directly with closest prior work and deepen the mechanism contrast through the added constraint/freedom (never a literature dump or empty superlatives); Paragraph 4 states 2–3 decisive boundaries and specific next questions; a short standalone `Conclusion` synthesizes the takeaway without copying the Abstract or opening a new wishlist.
-- **Vector figures, independent SM & cold read**: At least 3 necessary vector figures checked at final column width (caption opens with takeaway, then variables/units/normalization/source); unlimited-length, independently readable Supplemental Material with complete algebra, constant dependencies, limit exchanges, and claim–proof index; accepted via a **5-question PDF-only cold read**.
-
----
-
-## Appendix B. Quick Start, Recovery, `verify` Scope & Verified Clients
-
-Synchronized with `README.md` and `VALIDATION.md`.
-
-### 1. Verified Client Runtime vs. Path-Compatible Clients
-
-- **End-to-end verified**: **WSL / Linux Codex CLI** (native `skills/list` discovery, `codex exec` / `codex exec resume` blind audit, cross-context disk recovery, and a **9-second read-only** TUI `/goal` startup check—which does **not** guarantee multi-hour unattended long-running stability).
-- **Installation-path compatible only**: `--target .claude/skills` installs cleanly for Claude Code or other `SKILL.md` clients, but their runtime discovery and multi-session recovery have **not** been end-to-end tested here.
-
-### 2. Install & Launch (Python 3.10+, POSIX)
+Run from the extracted kit root using Python 3.10+ (standard library only, Windows and POSIX; replace `python3` with `python` on Windows as needed):
 
 ```bash
-project_dir="$HOME/research/my-first-inquiry"
-mkdir -p "$project_dir"
-git -C "$project_dir" init -q
-python3 install.py "$project_dir" --with-card
+python3 install.py ../my-inquiry --with-card
 ```
 
-Edit `$project_dir/problem-card.md`, enter the directory, start `codex` (confirming folder access on first open), and send:
+Edit `problem-card.md` inside the new project and open it in your agent client (or start with the worked variance card in `examples/problem-card.md`). Pass `--lang zh` for a Chinese card, or `--target .claude/skills` for another project-relative path.
 
-```text
-/goal Use $open-inquiry to investigate and deliver per problem-card.md. Begin execution.
+**Revise only (no journal needed).** Use `$open-inquiry` to revise the abstract, introduction, discussion, and conclusion of the supplied paper following the modular writing workflow. Write for a specialist who has never seen our notes, retain load-bearing conditions and evidence locators, and return the revised text directly.
+
+**Upgrade an existing project.** Inspect differences and save custom skill edits before replacing the skill directory atomically (existing cards and journals stay untouched):
+
+```bash
+python3 install.py ../my-inquiry --diff
+python3 install.py ../my-inquiry --upgrade
 ```
 
-### 3. Manual Checkpoint Inspection & Exact Scope of `verify`
+## 8　Checkpoints, claim tracking and publishing
 
-Resume prompt for a fresh session: `$open-inquiry Recover from the latest valid checkpoint. Inspect workspace divergence, new authorizations, live jobs, and remaining original budget before continuing.` Manual audit commands:
+Save checkpoints before heavy runs, after decisive results or scope amendments, and at handoff; store detailed proofs, failed attempts, and raw outputs inside `inquiry/`. Before resuming in any new session, check the project state from the root:
 
 ```bash
 python3 .agents/skills/open-inquiry/scripts/journal.py --root . status
 python3 .agents/skills/open-inquiry/scripts/journal.py --root . verify
 python3 .agents/skills/open-inquiry/scripts/journal.py --root . inspect
-python3 .agents/skills/open-inquiry/scripts/journal.py --root . restore
 ```
 
-- **What `verify` checks**: Highest-numbered record has no newer damaged checkpoints ahead of it, matches canonical JSON SHA-256 and sequence filename, has intact `inline` blobs and valid `hash-only` metadata, and matches `STATE.md` byte-for-byte. It does **not** check live working-tree edits (use `inspect`), older historical records, mathematical truth, or external API quotas.
-- **Resolving `RECOVERY_PENDING_CONFIRMATION`**: Re-verify live authorization, remaining budget, and next step, then save with `save - --base <N> --confirm-recovery`.
+Rebuild a stale index with `restore`. If a newer record disappears or is damaged, `HEAD` high-water tracking enters `RECOVERY_PENDING_CONFIRMATION`, preserving earlier science while suspending stale authorization, budget, and next steps until freshly confirmed via `--confirm-recovery`.
 
----
+**Track interdependent claims.** Maintain `inquiry/claims.json` when multiple lemmas feed a main target. Run `claims.py affected` before editing a premise, recheck downstream proofs and captions, record reviewed inputs in dependency order with `claims.py ack`, and verify consistency with `claims.py check`.
 
-## References
+**Everyday commands**
 
-1. OpenAI, *Long-running work* & *Slash commands in Codex CLI*: <https://learn.chatgpt.com/docs/long-running-work> · <https://learn.chatgpt.com/docs/developer-commands?surface=cli>
-2. OpenAI, *Build skills*: <https://learn.chatgpt.com/docs/build-skills>
-3. OpenAI, *AGENTS.md*: <https://learn.chatgpt.com/docs/agent-configuration/agents-md>
-4. APS, *Physical Review Letters Length Guide*: <https://journals.aps.org/authors/length-guide>
+- **Progress check**: Report the strongest established result, first open gap, evidence that shifted the route, and concrete next action, then continue the task.
+- **Freeze and deliver**: Stop expanding scope, archive raw evidence and failed routes, write the scoped deliverable with reproduction instructions, and save the final checkpoint.
+- **Publish & position**: Render discussion PDFs with `render_pdf.py` (Option A), prepare journal LaTeX via `profiles/Letter.md` (Option B), or deliver a literature-positioning & novelty dossier PDF via `profiles/Positioning.md` (Option C).

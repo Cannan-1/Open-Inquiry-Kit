@@ -10,5 +10,7 @@
   "next": "Construct equal-mean and shifted-mean sample pairs of unit variance and evaluate pooled variance.",
   "evidence": [
     "problem-card.md"
-  ]
+  ],
+  "audit": "PENDING",
+  "delivery": "WORKING"
 }

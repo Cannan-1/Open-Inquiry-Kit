@@ -1,48 +1,48 @@
-# Deliver a Readable, Reproducible Result
+# Standalone Delivery, Visual QA & Cold Read
 
-## When to Load
+## 1. Decide When to Deliver
 
-Load this module when the decisive claim is settled (proved, refuted, or sharply bounded as `OPEN`), marginal tests repeat prior information, or remaining resources reach the delivery reserve.
+Deliver when the authorized target is settled, an explicit freeze or stop is requested, the protected delivery reserve is reached, or a genuine blocker prevents further in-scope progress. Before closing an unresolved target as `OPEN`, run [persistence](persistence.md). When a credible result is in hand and budget permits, check [deepening](deepening.md) before finalizing. Always reserve time for verification, writing polish, and visual inspection.
 
-## 1. Organize Around One Question
+---
 
-1. **Lead with the verdict and exact scope**: State the question, exact answer (or sharpest remaining open obstruction), and the precise object class/assumptions where it holds.
-2. **Explain mechanism before technical algebra**: Present the core physical, mathematical, or algorithmic mechanism, then the weakest bridge and key boundaries.
-3. **Make proofs navigable**: Use visible section headings, single-purpose paragraphs, and plain meaning before introducing heavy notation.
-4. **Anchor every major claim**: Attach an explicit proof, equation, or artifact locator to every substantive claim. Bind comparisons with prior literature to the exact theorem or mechanism using primary citations.
+## 2. Assemble the Standalone Deliverable
 
-## 2. Figures, Tables, and Reproducibility
+1. **Choose the deliverable track (Option A, B, C, or a combination)**:
+   - Apply the modular section workflow and anti-defensive prose pass in [writing](writing.md) for all papers, reports, dossiers, and revisions.
+   - **Option A — Discussion paper / technical report PDF**: render local Markdown via [pdf](pdf.md).
+   - **Option B — Journal Letter / arXiv LaTeX edition**: load [Letter profile](../profiles/Letter.md) and compile with the venue's `.tex` toolchain.
+   - **Option C — Literature positioning & novelty dossier PDF**: after technical audit and adversarial priority review, load [Positioning profile](../profiles/Positioning.md) to deliver a standalone or companion PDF detailing problem genealogy, prior-art stopping lines, why earlier routes stalled, a Precedent-vs-New audit table, pain points resolved, and tough referee Q&A.
+   - For a writing-only revision or standalone Option C positioning review, return the finished deliverable cleanly without initializing a research journal; include an edit memo only if requested.
+2. **Keep the deliverable self-contained**:
+   - Lead with the subject and exact verdict; anchor every headline claim to its supporting equation, theorem, source, or measurement.
+   - For quantitative or computational projects, package editable sources, raw inputs, figure scripts, and a single runnable reproduction entry point so an outside reader never needs the internal journal to verify numbers or rebuild outputs.
+   - Keep `.research-journal/` metadata, internal audit labels, failed-run logs, and process notes in project records—never leak them into reader-facing prose. Keep user-supplied attribution intact.
 
-- For every figure or table, state explicitly:
-  1. what scientific point the reader should learn;
-  2. variables, units, and normalization;
-  3. source data or formula, distinguishing analytic curves, schematics, and finite measurements.
-- Include inside the **standalone deliverable itself**:
-  - the locator for raw data/code, and
-  - a concrete reproduction command or entry point so a reader does not need the internal journal to verify numbers or rebuild figures.
-- Provide editable sources (e.g., `.tex`, `.md`, figure scripts, raw data) alongside rendered outputs.
+---
 
-## 3. Match the Requested Format
+## 3. Publication-Grade Visual & Technical QA
 
-- Follow the author's specified deliverable format:
-  - Short standalone report (PDF or Markdown) with key proof(s) and informative figure(s);
-  - Full paper/manuscript (if the author explicitly requests *Physical Review Letters* layout for a Letter, load [Letter profile](../profiles/Letter.md));
-  - Structured proof notes, formal artifact, or reproducible code + technical report.
+Inspect actual compiled outputs before declaring delivery complete:
+- **Page-by-page visual check at final display/column width**: Inspect every rendered page and figure for clipped text, orphaned headings, awkward page breaks, overlapping curve labels or boundary markers (for example, a small positive point colliding visually with an open-zero endpoint), illegible legends, and broken hyperlinks or cross-references.
+- **Clean reproduction check**: Execute the documented build or reproduction command from a clean state and confirm outputs match reported numbers, figures, and citations.
 
-## 4. Visual Check and Cold-Read Verification
+---
 
-1. **Inspect actual rendered output**:
-   - For PDFs/documents, compile cleanly and visually inspect **every page and every figure at final display/column width**.
-   - Check for clipped text, overlapping markers or boundary symbols (e.g., a small positive data point colliding visually with an excluded-zero endpoint—resolve with a direct value label, inset, or scale adjustment), illegible legends, and broken hyperlinks or cross-references.
-   - For Markdown/code deliverables, verify clean rendering and execute the documented reproduction command from a clean state.
-2. **Conduct a Cold Read**:
-   - Provide a fresh reader **only** the final standalone deliverable—never the research journal or conversation history. (Use a fresh subagent/session if available; if unavailable, follow the honest `SELF-CHECK` disclosure rule from [audit](audit.md).)
-   - Ask the reader to restate in their own words: (a) the exact question and scope, (b) the main answer and quantifiers, (c) the core mechanism, (d) what each figure/table adds, and (e) how to locate raw data and reproduce the results.
-   - Fix every concrete misreading, ambiguity, or visual flaw, re-render, and re-verify every modified page.
+## 4. Five-Question Cold-Read Acceptance
 
-## 5. Archive and Final Handoff
+When authorized and available, pass **only** the finished standalone deliverable (never internal logs or conversation history) to a fresh reader. In a single-context run, perform an explicit cold read from the perspective of the target audience. Test five concrete questions without hinting at the intended answers:
 
-- Archive editable sources, raw evidence, assumptions, independent audit & cold-read comments, failed routes, reproduction receipts, and final checksums.
-- Save a final verified checkpoint via [state](state.md).
-- Report **process/delivery completion** and **scientific status** (`PROVED` / `REFUTED` / `CONDITIONAL` / `OPEN`) as separate explicit items.
-- Reserve authorship, external submission, and publication decisions strictly to the author.
+1. **Question & scope**: What was uncertain, for what exact class of objects or data, and why did it matter?
+2. **Verdict & conditions**: What is the strongest supported conclusion, and under what exact conditions or boundaries does it hold?
+3. **Decisive mechanism**: Which calculation, proof bridge, or comparison makes that conclusion follow?
+4. **Visual contribution**: What irreplaceable information does each figure or table provide?
+5. **First friction or misreading**: Which *earliest* sentence, symbol introduction, unit, or transition caused confusion or invited an inference stronger than the evidence supports?
+
+Repair the earliest misleading sentence first, propagate any change consistently across the Title, Abstract, Captions, Discussion, and Conclusion, re-render, and re-verify every modified page. For **Option C** positioning dossiers, also verify the four referee gates in [Positioning profile](../profiles/Positioning.md) (exact prior stopping line, strict precedent-vs-new separation, structural obstruction anatomy, and clean wide-table rendering).
+
+---
+
+## 5. Close the Research Record
+
+For research projects, archive the final deliverable, editable sources, raw evidence, failed routes, review notes, and remaining gaps in the project directory. Record `status`, `audit`, and `delivery` separately in the final checkpoint via [state](state.md) (marking `delivery: DELIVERED`—with `stop_reason` if `status` is `OPEN`—when the requested deliverable is handed over) and run `journal.py verify`. Writing-only requests require no journal.

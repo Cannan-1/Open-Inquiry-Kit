@@ -1,27 +1,35 @@
-# User Guide Sources & Deterministic PDF Build
+# Rebuild the Guides and Research Example
 
-- **English (Default)**: [USER_GUIDE.pdf](USER_GUIDE.pdf) · [USER_GUIDE.md](USER_GUIDE.md)
-- **Chinese (中文)**: [开放问题研究使用指南.pdf](开放问题研究使用指南.pdf) · [开放问题研究使用指南.md](开放问题研究使用指南.md)
+The [English](USER_GUIDE.pdf) and [Chinese](开放问题研究使用指南.pdf) guides walk through framing, discovery, persistence, modular scientific writing, and project recovery. The [research example](写作示例.pdf) pairs a three-page mathematical physics article with a fourth page analyzing the editorial choices behind its abstract, introduction, discussion, and conclusion. All three documents use the [shared discussion-paper layout](../skills/open-inquiry/references/pdf.md) bundled with the skill.
 
-## Single-Source Markdown to PDF Pipeline
+## Optional Publishing Environment
 
-Both guides are maintained directly in Markdown and compiled deterministically into PDF via `guide/build.py` (DOCX exports were removed in v2.1.0 to avoid Word pagination/rendering inconsistencies):
+The installer, checkpoint journal, and claim tracker require only the Python 3.10+ standard library. Rebuilding PDFs uses:
 
-- `source/layout-en.tex`: XeLaTeX layout for `USER_GUIDE.pdf`.
-- `source/layout.tex`: XeLaTeX / `ctexart` layout for `开放问题研究使用指南.pdf`.
+- Python 3.10+ with `reportlab`, `pypdf`, and `numpy` (plus `pypdfium2` for `--check` visual page comparison).
+- Node.js with `playwright` and `katex`, plus a local Chrome or Chromium browser (executed offline on local files; Windows defaults to the Chrome channel, or set `OIK_BROWSER=chromium`).
+- Calibri, DengXian (regular and bold), Calibri Italic, and Consolas fonts available to the browser, plus `calibri.ttf` and `Deng.ttf` for the footer (configurable via `OIK_FONT_DIR`; see [pdf.md](../skills/open-inquiry/references/pdf.md)).
 
-## Rebuild & Verify
-
-Requires Python 3.10+, Pandoc 3.x, XeLaTeX (`ctex`, `titlesec`, `titling`, `setspace`, `fvextra`, `booktabs`), `Noto Sans CJK SC`, `DejaVu Sans Mono`, and Poppler (`pdftotext`, `pdffonts`).
-
-From the repository root:
+To install dependencies into a local publishing environment (keep `node_modules` outside the release archive when repackaging):
 
 ```bash
-# Rebuild both English and Chinese PDFs
-python3 guide/build.py
-
-# Verify deterministic byte-for-byte PDF match, embedded fonts, and extracted text
-python3 guide/build.py --check
+python -m pip install reportlab pypdf numpy pypdfium2
+npm install --no-save --package-lock=false playwright katex
+npx playwright install chromium
 ```
 
-> Running the `$open-inquiry` skill for research requires **only** Python 3.10+—Pandoc and LaTeX are only needed if you rebuild these PDF guides.
+## Build & Verify
+
+Run from the extracted kit root:
+
+```bash
+python guide/build.py
+python guide/build.py --check
+python guide/build_writing.py --check
+```
+
+- `guide/build.py` recomputes `correlation.svg` from [`validation/transfer/inquiry/first-check-output.json`](../validation/transfer/inquiry/first-check-output.json) via [`figure.py`](figure.py) and renders all three PDFs.
+- `guide/build.py --check` rebuilds in a temporary directory and checks US Letter page dimensions, four pages and four outline bookmarks per document, embedded fonts, extracted text, footers, figure source equality, and 108 dpi page-by-page rendering match.
+- `guide/build_writing.py --check` verifies the Chinese research example alone. The legacy `guide/build_tex.py` entry point delegates to the same builder.
+
+For your own local Markdown manuscripts or Option C literature-positioning dossiers, invoke [`skills/open-inquiry/scripts/render_pdf.py`](../skills/open-inquiry/scripts/render_pdf.py) directly (see [`profiles/Positioning.md`](../skills/open-inquiry/profiles/Positioning.md)); for Option B journal or arXiv LaTeX papers, follow [`skills/open-inquiry/profiles/Letter.md`](../skills/open-inquiry/profiles/Letter.md).

@@ -1,0 +1,30 @@
+{
+  "record": {
+    "assumptions": "All count-preserving permutations are legal. Read only consecutive left-to-right slots, never last to first.",
+    "audit": "PENDING",
+    "authorization": "Original problem-card.md only. Local analysis and a short Markdown note with verifiable handoff. No network, external sources or further agents.",
+    "budget": "Two small CPU checks allowed. Zero spent, two remain, one reserved for verification. No deadline supplied. Count research checks locally per checkpoint, excluding analytical reasoning and file maintenance.",
+    "delivery": "WORKING",
+    "evidence": [
+      {
+        "path": "problem-card.md",
+        "sha256": "3b3135cae7cff876c5cbf453099bc7ba721e74aba950fdd0eac378d68bd98a5a"
+      },
+      {
+        "path": "inquiry/scope.md",
+        "sha256": "5d5fbcb879a2a39bd6cd692c7187d94e689671165c7bcd7d7b02b397fe9ffc3f"
+      }
+    ],
+    "failed": "The supplied ABCD repeated three times reuses the same four pair types. This constrains only that arrangement.",
+    "jobs": "None.",
+    "next": "Use analytical reasoning to compare the number of internal gaps with an explicit layout preserving multiplicities. Do not use the reserved check for exploration.",
+    "obstacle": "Can a balanced row use every internal adjacency for a different unequal ordered pair?",
+    "parent_sha256": null,
+    "problem": "Determine the largest number of distinct unequal ordered adjacent pairs in a row of three copies each of A, B, C, D. Give a layout and an impossibility proof. If the elementary bound is exact, explain its scaling to every k >= 3 with k-1 of each label.",
+    "schema": 3,
+    "sequence": 1,
+    "status": "OPEN",
+    "utc": "2026-12-21T05:44:52.106559+00:00"
+  },
+  "sha256": "23fd43dce824d3c2bc2afe365912a9d449246aaf0f655a1c79c710ffd5409b41"
+}

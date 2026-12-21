@@ -1,0 +1,30 @@
+{
+  "record": {
+    "assumptions": "Exactly 100 distinct requests, 60 assigned to A and 40 to B, binary outcomes with 55 successes. Only those margins are known.",
+    "audit": "PENDING",
+    "authorization": "problem-card.md and inquiry/card-addendum.md. Work in this project only, descriptive inference, no outside data, network or further agents. Deliver a concise English note and recoverable checkpoint.",
+    "budget": "At first save, project run log: 0 of 1 small CPU calculation spent, 0 of 1 independent verification spent, both remaining. Analytical work free. Reserve verification and time for delivery. No stated deadline.",
+    "delivery": "WORKING",
+    "evidence": [
+      {
+        "path": "problem-card.md",
+        "sha256": "ca731541c2df93dd8c3d53e0d3f934e4727a023813441dd12b6fec31f9414014"
+      },
+      {
+        "path": "inquiry/card-addendum.md",
+        "sha256": "fa07ceff017aa4231c6f4440303379830b123f50d69d4ae365cd733986f51987"
+      }
+    ],
+    "failed": "The reported common-probability argument is a claim to test. No research attempts so far.",
+    "jobs": "None running.",
+    "next": "Parameterize feasible integer counts, prove exact coverage, check whether the sign varies, and assess an aggregate decision rule by hand.",
+    "obstacle": "The team split of successes has not been reconstructed. A fitted probability alone does not supply that split.",
+    "parent_sha256": null,
+    "problem": "Do all allocations compatible with the supplied archive give the same sign of the observed A minus B success-rate difference? Characterize its exact attainable values and consider one aggregate that would decide the sign.",
+    "schema": 3,
+    "sequence": 1,
+    "status": "OPEN",
+    "utc": "2026-12-21T05:44:54.234961+00:00"
+  },
+  "sha256": "bb4575d8276b14f948a64209c643d79e3b6b16ba8c9d9557ad0b22cda1800180"
+}

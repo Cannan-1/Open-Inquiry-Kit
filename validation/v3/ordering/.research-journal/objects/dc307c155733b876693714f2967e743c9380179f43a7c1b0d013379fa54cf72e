@@ -1,0 +1,7 @@
+Counts A=3 B=3 C=3 D=3
+Gaps AD DA AC CD DC CA AB BD DB BC CB
+Distinct unequal pairs 11 | Missing BA
+Repeated ABCD AB BC CD DA
+After adding C ACABCB
+After adding D ADACDCABDBCB
+PASS

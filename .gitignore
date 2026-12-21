@@ -12,3 +12,6 @@ Thumbs.db
 *.blg
 showcase/**/*.log
 validation/transfer/*.log
+
+.writer.lock
+guide/tex-output/

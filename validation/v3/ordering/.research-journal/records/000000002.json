@@ -1,0 +1,46 @@
+{
+  "record": {
+    "assumptions": "Every permutation of the required counts is admissible. Only left-to-right internal gaps count.",
+    "audit": "PENDING",
+    "authorization": "Original problem-card.md. Short note, analytical extension and verification inside this project only.",
+    "budget": "Two small CPU checks allowed. Zero spent, two remain, one reserved for verification. No deadline specified. Analytical proof and file maintenance excluded.",
+    "delivery": "DRAFT",
+    "evidence": [
+      {
+        "path": "problem-card.md",
+        "sha256": "3b3135cae7cff876c5cbf453099bc7ba721e74aba950fdd0eac378d68bd98a5a"
+      },
+      {
+        "path": "inquiry/scope.md",
+        "sha256": "5d5fbcb879a2a39bd6cd692c7187d94e689671165c7bcd7d7b02b397fe9ffc3f"
+      },
+      {
+        "path": "inquiry/plan.md",
+        "sha256": "aa32b81185d531d197360e52330d9fd8458c2001220af64509afbc483c034be6"
+      },
+      {
+        "path": "inquiry/proof.md",
+        "sha256": "e900dcb08981e4fa64b544cbd60202d860e7301b1504b416a98b18c5240bafc0"
+      },
+      {
+        "path": "inquiry/verify.py",
+        "sha256": "1ada4430c81f977c2522d0530aa7552759d9d930638e7937c02e7da6fac4416f"
+      },
+      {
+        "path": "deliverables/adjacent-labels.md",
+        "sha256": "e900dcb08981e4fa64b544cbd60202d860e7301b1504b416a98b18c5240bafc0"
+      }
+    ],
+    "failed": "Repeating ABCD supplies only AB, BC, CD and DA. The new construction instead inserts one return trip at each old label.",
+    "jobs": "None.",
+    "next": "Use one reserved small check on the delivered text under inquiry/plan.md and review induction and ordinary endpoints analytically.",
+    "obstacle": "Proposed value 11 and extension k(k-1)-1 have a written proof. Check the transcription and the induction step before signoff.",
+    "parent_sha256": "23fd43dce824d3c2bc2afe365912a9d449246aaf0f655a1c79c710ffd5409b41",
+    "problem": "Maximum distinct unequal ordered internal pairs for 12 slots with three each of A, B, C, D, and for k >= 3 with k-1 copies of each label.",
+    "schema": 3,
+    "sequence": 2,
+    "status": "OPEN",
+    "utc": "2026-12-21T05:45:38.801402+00:00"
+  },
+  "sha256": "f07784d6147091ac8d1228a95ee04af6169b684bf9d416ec492e7fcab87f04bf"
+}

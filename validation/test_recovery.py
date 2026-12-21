@@ -12,7 +12,7 @@ INSTALLER = REPO_ROOT / "install.py"
 
 
 def run_cli(cli, *args, succeeds=True, input_text=None):
-    result = subprocess.run(cli + list(args), input=input_text, capture_output=True, text=True)
+    result = subprocess.run(cli + list(args), input=input_text, capture_output=True, text=True, encoding="utf-8")
     assert (result.returncode == 0) == succeeds, (args, result.stdout, result.stderr)
     return result
 

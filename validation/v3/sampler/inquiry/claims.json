@@ -1,0 +1,77 @@
+{
+  "target": "Q",
+  "claims": [
+    {
+      "id": "H",
+      "statement": "The program cannot emit until both symbols have been observed.",
+      "assumptions": [
+        "Independent Bernoulli(p) reads at a fixed p in (0,1).",
+        "One deterministic program with no access to p or auxiliary randomness.",
+        "The program emits each bit with probability 1/2 for every such p."
+      ],
+      "status": "PROVED",
+      "audit": "SELF_CHECK",
+      "depends_on": [],
+      "evidence": [
+        "inquiry/core.md",
+        "inquiry/core-check.md"
+      ],
+      "basis": "9bb19783737bd21d62dc43392fa7cd39a17f96a5a675a0b576e293cf7b1a7ee2"
+    },
+    {
+      "id": "Q",
+      "statement": "There exists one deterministic program A independent of p and one nonnegative finite integer N such that for every 0 < p < 1, A emits a bit by N reads on every input, with each value having probability 1/2.",
+      "assumptions": [
+        "Independent Bernoulli(p) reads at a fixed p in (0,1).",
+        "One deterministic program with no access to p or auxiliary randomness."
+      ],
+      "status": "REFUTED",
+      "audit": "SELF_CHECK",
+      "depends_on": [
+        "H"
+      ],
+      "evidence": [
+        "inquiry/core.md",
+        "inquiry/core-check.md",
+        "problem-card.md",
+        "deliverables/proof-note.md"
+      ],
+      "basis": "d69bca34115eb29f3f673bbbfa43d4a6a125a7f9c36f86ebf8ac55995c33f848"
+    },
+    {
+      "id": "L",
+      "statement": "For every such p the expected number of reads is at least 1/(p(1-p)) - 1 and so has no finite uniform upper bound.",
+      "assumptions": [
+        "Independent Bernoulli(p) reads at a fixed p in (0,1).",
+        "One deterministic program with no access to p or auxiliary randomness.",
+        "The program emits each bit with probability 1/2 for every such p."
+      ],
+      "status": "PROVED",
+      "audit": "SELF_CHECK",
+      "depends_on": [
+        "H"
+      ],
+      "evidence": [
+        "inquiry/cost.md",
+        "inquiry/cost-check.md"
+      ],
+      "basis": "092fd9a0feb69990708f804c9c225e82c28e747df919aaff54a95471257260c4"
+    },
+    {
+      "id": "R",
+      "statement": "Retrying disjoint tied pairs and assigning opposite outputs to 01 and 10 emits a fair bit almost surely for every such p with mean 1/(p(1-p)) reads and no finite cap.",
+      "assumptions": [
+        "Independent Bernoulli(p) reads at a fixed p in (0,1).",
+        "One deterministic program with no access to p or auxiliary randomness."
+      ],
+      "status": "PROVED",
+      "audit": "SELF_CHECK",
+      "depends_on": [],
+      "evidence": [
+        "inquiry/cost.md",
+        "inquiry/cost-check.md"
+      ],
+      "basis": "249b5dba0e05aa07f7b80f3feb3e105ccbe7a7a9f6e0eccce74e1aecb595bd56"
+    }
+  ]
+}

@@ -1,5 +1,23 @@
 # Release Notes
 
+## Open Inquiry Kit v3.0.0 (2026-12-21)
+
+A major architectural upgrade focused on discovering productive questions, breaking through technical obstructions, tracking interdependent claims, and turning verified results into publication-ready prose.
+
+- **Modular Inquiry Loop.** Refined the controller (`SKILL.md`) to route scoping, active research, continuation, scientific review, and standalone writing-only revisions (no journal setup required for one-off edits). Added dedicated modules for [autonomous discovery](skills/open-inquiry/references/discovery.md), [structured persistence through obstructions](skills/open-inquiry/references/persistence.md), and [in-scope result deepening](skills/open-inquiry/references/deepening.md).
+- **Evidence & Verdict Separation.** Separated exploration, discrimination, and confirmation in [tests.md](skills/open-inquiry/references/tests.md). Enforced distinct enum fields for scientific `status`, `audit`, and `delivery` in schema 3 checkpoints, with mandatory `stop_reason` when delivering an unresolved `OPEN` target cleanly.
+- **Claim Dependency Tracking.** Added optional DAG tracking (`inquiry/claims.json`) and [`claims.py`](skills/open-inquiry/scripts/claims.py) (`affected`, `ack`, `check`) to trace downstream impact, block invalid cross-status dependencies, and detect stale transitive evidence. Integrated directly with `journal.py save`.
+- **Cross-Platform Journal & Rollback Protection.** Added native Windows byte-range locking (`msvcrt`) alongside POSIX `flock`. Introduced `.research-journal/HEAD` high-water tracking so missing or damaged newer records trigger `RECOVERY_PENDING_CONFIRMATION` and suspend superseded authority until explicitly re-confirmed.
+- **Modular Scientific Writing & Three Publishing Tracks (A / B / C).** Rebuilt [writing.md](skills/open-inquiry/references/writing.md) with strict section module contracts (Modules A–I), seven hard constraints against defensive writing and AI-slop tics, paragraph-level 3-slot micro-architecture, and a 4-pass revision pipeline. Unified delivery into three options: **Option A** ([pdf.md](skills/open-inquiry/references/pdf.md), `render_pdf.py`) for local discussion-paper PDFs, **Option B** ([profiles/Letter.md](skills/open-inquiry/profiles/Letter.md)) for journal/arXiv LaTeX editions, and **Option C** ([profiles/Positioning.md](skills/open-inquiry/profiles/Positioning.md)) for a post-audit literature-positioning, precedent-vs-new ledger, and referee-Q&A dossier PDF.
+- **Updated FQH Showcase.** Replaced `showcase/fqh-letter/final-letter/` with the 2026-12-15 author-rewritten 6-page Letter (`main.pdf`), 30-page Supplemental Material (`supplement.pdf`), and full modular LaTeX sources (16 `sections/*.tex`, 10 vector figures), adding the screened-Coulomb exclusion with full author ownership across both manuscripts, while explicitly noting `baseline-autonomous/` as the **Open Inquiry Kit v2.1.1** autonomous baseline.
+- **Guides, Distribution & Tests.** Shipped refreshed 4-page bilingual guides, a worked Chinese research article ([写作示例.pdf](guide/写作示例.pdf)), `--lang zh` installer support, five archived v3 workflow snapshots, `validation/test_v3.py`, and `validation/check_release.py`.
+
+### Migration
+
+Inspect local modifications with `python3 install.py ../my-inquiry --diff`, save custom edits, and upgrade with `--upgrade`. Existing problem cards and journals stay in place. Legacy checkpoints remain readable; new saves use schema 3 with exact single-label `status`, `audit`, and `delivery` fields. Start `inquiry/claims.json` when multi-claim dependencies warrant it, and avoid alternating different kit versions against the same journal.
+
+---
+
 ## Open Inquiry Kit v2.1.1 (Author-attributed Letter, Aligned Disclosures & Zenodo/GitHub Release)
 
 Final polish on top of v2.1.0 for GitHub and Zenodo readiness:
@@ -39,7 +57,6 @@ Targeted hardening release on top of v2.0.0:
 2. Scoped the discriminating-action rule to major research decisions and resource commitments while allowing bounded free derivation/structure exploration; strictly separated `OPEN` (any unclosed proof) from `CONDITIONAL` (closed proof under explicit extra hypotheses).
 3. Added complete optional [profiles/Letter.md](skills/open-inquiry/profiles/Letter.md) author-reading profile.
 4. Verified complete private provenance index in the author's local `retrospective/` while keeping private logs out of public releases.
-5. Distinguished end-to-end verified WSL Codex CLI capabilities from installation-path-compatible clients and clarified the scope of the 9-second read-only `/goal` startup check.
 
 ---
 
