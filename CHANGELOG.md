@@ -6,6 +6,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [3.3.0] - 2026-12-28
+
+### Added
+
+- **Research memory in both tiers.** Optional `memory_delta` entries preserve selected results, scoped needs, contribution, review pointers and replacement history. Schema 4 records reference immutable snapshots by digest. The original task, claims and receipts keep their existing roles.
+- **Cross-route comparison.** `memory`, `obstacles`, `connections` and `strategy` provide four read-only views. They separate scope mismatches, flag a later input for a parked route and compare declared rational thresholds.
+- **Review then strengthen.** After a verified campaign round, `audit strengthen` can preview one bounded extension by an accepted critic. New work requires separate evidence and another reviewer.
+- **Validation.** Added a power-series example and 20 offline tests for scope, history, recovery, budget and review isolation.
+
+### Changed
+
+- The journal records the signed route and its approval automatically, reuses unchanged memory objects and verifies repeated archive digests once per record read. Each checkpoint retains its full evidence list.
+- Both home pages, technical reports and operations guides cover the new workflow. The two field guides and architecture diagrams are synchronized. The showcase index points to the bundled 27 December Letter and Supplemental Material.
+- The full entry measures 746 `o200k_base` tokens. Existing checkpoints remain readable without migration.
+
+---
+
 ## [3.2.0] - 2026-12-27
 
 ### Added

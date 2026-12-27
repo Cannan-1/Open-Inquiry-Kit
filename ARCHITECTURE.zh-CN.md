@@ -2,13 +2,13 @@
 
 **中文技术报告** · [English Edition](ARCHITECTURE.md) · [项目主页](README.zh-CN.md) · [长任务操作手册](guide/长任务与复核.md) · [FQH 实战案例](showcase/fqh-letter/README.md) · [验证套件](VALIDATION.zh-CN.md)
 
-Open Inquiry Kit（`$open-inquiry`，v3.2.0）是一套运行在本地项目目录中的开放科研工作流与状态核验工具，核心脚本仅使用 Python 3.10+ 标准库，不依赖外部数据库或网络服务。本文归纳大语言模型参与开放科学问题研究时的典型痛点，并逐一说明系统各模块的解决思路与底层实现机制。
+Open Inquiry Kit（`$open-inquiry`，v3.3.0）是一套运行在本地项目目录中的开放科研工作流与状态核验工具，核心脚本仅使用 Python 3.10+ 标准库，不依赖外部数据库或网络服务。本文归纳大语言模型参与开放科学问题研究时的典型痛点，并逐一说明系统各模块的解决思路与底层实现机制。
 
 ---
 
 ## 开放问题研究中的主要痛点
 
-将大语言模型用于长周期的理论推导、算法构造或经验分析时，常见问题集中在六个方面：
+将大语言模型用于长周期的理论推导、算法构造或经验分析时，常见问题集中在七个方面：
 
 1. **目标漂移与中断回滚风险**：主命题难以证明时，模型容易暗中附加额外条件或转而解决更弱的特例，并在结论中按原命题汇报；跨会话出现文件损坏或最新记录缺失时，若直接退回旧检查点，还会重新激活已被撤销的旧授权与旧预算。
 2. **上下文开销与流程过载**：将全部工作流说明一次性挂载进上下文，会挤占推导所需的工作记忆；将面向大型论文的多角色审稿与原文回执机制用于中小型单会话问题，则会消耗大量步骤维护元信息。
@@ -16,8 +16,9 @@ Open Inquiry Kit（`$open-inquiry`，v3.2.0）是一套运行在本地项目目�
 4. **受阻时原地重试与盲目延伸**：关键引理卡住时，模型倾向于在同一表征下反复微调，而较少退回下游核查实际需要的估计强度；拿到初步结果后，也缺乏衡量是否值得继续投入预算的判断依据。
 5. **大型项目收尾漏审与确认偏差**：包含数十个推导文件、数值脚本与附录的项目容易出现目录文件与命题图脱节；让审稿会话直接阅读原证明，则容易顺着既有推导忽略隐含假设或漏洞。
 6. **成文冗余、防御性措辞与新意误判**：自动生成的初稿常混入与主线无关的支线、免责套话与过度对冲表达；评估创新性时往往停留在术语表面对比，未检验结论是否只是邻近文献的等价表述或直接推论。
+7. **研究历史难以取舍**　保存了上千份推导，接续时仍要回答哪些结论值得沿用。两种方法可能在同一处丢失信息，而今天刚证明的估计恰好能补上早先某条路线的缺口。
 
-针对上述问题，系统采用三层职责分离结构，由 `skills/open-inquiry/scripts/` 下的六个本地标准库脚本承担状态校验：
+系统将作者决策、本地核验和科研推导分成三层。`skills/open-inquiry/scripts/` 下的八个标准库脚本负责状态核验、检索和复核组织。
 
 ```mermaid
 %%{init: {'theme': 'base', 'flowchart': {'curve': 'basis', 'padding': 12, 'nodeSpacing': 18, 'rankSpacing': 26, 'wrappingWidth': 220}, 'themeVariables': {'primaryColor': '#f8fafc', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#64748b', 'lineColor': '#475569', 'secondaryColor': '#f1f5f9', 'tertiaryColor': '#ffffff', 'edgeLabelBackground': '#ffffff'}}}%%
@@ -28,7 +29,7 @@ flowchart TB
     end
     subgraph Kernel["本地校验脚本（Python 标准库 · 离线）"]
         direction LR
-        K1["原子日志与防回滚"]:::kern --- K2["规模路由校验"]:::kern --- K3["双轨哈希与盲审包"]:::kern
+        K1["日志与研究记忆"]:::kern --- K2["规模路由校验"]:::kern --- K3["双轨哈希与盲审包"]:::kern
     end
     subgraph Agent["研究代理执行层（探索 · 证明 · 写作）"]
         direction LR
@@ -51,6 +52,8 @@ flowchart TB
 | [`routes.py`](skills/open-inquiry/scripts/routes.py) | 规模路由签名校验、Schema 3 多路径证明、`oik:unit` 单文件分块与契约边界截断 |
 | [`continuity.py`](skills/open-inquiry/scripts/continuity.py) | 只读接续摘要、焦点滞留检测与基于净预算的期望信息排程 |
 | [`review.py`](skills/open-inquiry/scripts/review.py) | `scope.json` 双向覆盖差集、快照冻结、四角色隔离盲推分包与异议互斥裁决 |
+| [`memory.py`](skills/open-inquiry/scripts/memory.py) | 合并精选成果与路线缺口，绑定来源版本，保留替代关系并标出失效条目 |
+| [`synthesis.py`](skills/open-inquiry/scripts/synthesis.py) | 归并共同障碍，列出可能的衔接和范围差异，提示何时重新判断主线 |
 
 ---
 
@@ -83,16 +86,17 @@ flowchart TD
 
 为降低静态上下文占用并避免中小型课题承受不必要的治理开销，系统从指令挂载和工作流路由两方面进行隔离。
 
-**薄入口与惰性加载**：`install.py` 安装时只复制 `skills/open-inquiry/` 目录，仓库根目录的说明文档、PDF 指南、案例与测试不进入目标项目工作区。常驻入口 [`SKILL.md`](skills/open-inquiry/SKILL.md) 约 **730 tokens**，其余 21 份参考文档按当前工作阶段按需读取：
+安装器只复制 `skills/open-inquiry/` 目录。根目录的技术报告、指南、案例和验证套件不随技能加载。入口 [`SKILL.md`](skills/open-inquiry/SKILL.md) 全文按 `o200k_base` 计为 **746 tokens**。20 份专题说明和 2 份出版规范分阶段读取。
 
 ```mermaid
 %%{init: {'theme': 'base', 'flowchart': {'curve': 'basis', 'padding': 12, 'nodeSpacing': 18, 'rankSpacing': 26, 'wrappingWidth': 220}, 'themeVariables': {'primaryColor': '#f8fafc', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#64748b', 'lineColor': '#475569', 'secondaryColor': '#f1f5f9', 'tertiaryColor': '#ffffff', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-    Core(["入口 SKILL.md · 730 tokens"]):::auth
+    Core(["入口 SKILL.md · 746 tokens"]):::auth
     Core -->|"立题与探索"| G1["scoping · discovery · persistence"]:::agent
     Core -->|"状态与依赖"| G2["dispatch · state · claims"]:::kern
     Core -->|"撰写正文"| G3["mainline · writing"]:::ok
     Core -->|"格式交付"| G4["Option A / B / C 规范"]:::ok
+    Core -->|"接续与取舍"| G5["memory · strategy"]:::agent
     classDef auth fill:#eef2ff,stroke:#4f46e5,stroke-width:1.5px,color:#1e1b4b;
     classDef kern fill:#f1f5f9,stroke:#334155,stroke-width:1.5px,color:#0f172a;
     classDef agent fill:#f0f9ff,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
@@ -186,6 +190,60 @@ flowchart TD
 
 ---
 
+## 研究记忆、共同障碍与路线重启
+
+假设两条推导都涉及非负量 $S(R)$。一条需要控制级数 $\sum_{R\geq 1} S(R)R^{-5/2}$，另一条需要余项 $R^{-3/2}S(R)$ 趋于零。两处都可以用同一个充分条件
+
+$$
+S(R)\leq C R^p,\qquad p<\frac32,
+$$
+
+其中 $C$ 与正整数 $R$ 无关。即使把 $p$ 从 $5/3$ 降到 $3/2$，第一条路线的上界仍是调和级数，第二条只得到有界性。降到 $4/3$ 后，上界分别变成 $C R^{-7/6}$ 和 $C R^{-1/6}$。这时应该重读两处推导，检查它们使用的 $S$、常数和极限顺序是否真的相同。这个[合成算例](skills/open-inquiry/assets/memory.example.json)也说明了为什么值得保存一条路线停下时所缺的条件。
+
+```mermaid
+%%{init: {'theme': 'base', 'flowchart': {'curve': 'basis', 'padding': 12, 'nodeSpacing': 32, 'rankSpacing': 44, 'wrappingWidth': 220}, 'themeVariables': {'primaryColor': '#f8fafc', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#64748b', 'lineColor': '#475569', 'secondaryColor': '#f1f5f9', 'tertiaryColor': '#ffffff', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart TD
+    A(["已核验检查点"]):::auth --> B["合并本次记忆增量"]:::kern
+    B --> C{{"证据版本一致？"}}:::gate
+    C -->|"否"| D["标记待复核"]:::hold
+    C -->|"是"| E["核心成果与路线缺口"]:::kern
+    E -->|"两条路线的需求"| F["归并跨路线共同障碍"]:::kern
+    E -->|"需求与已有成果"| G["逐项比对范围与证据"]:::kern
+    G -->|"有差异"| H["定位缺失的推论"]:::agent
+    G -->|"候选衔接"| I["回代原证明"]:::agent
+    F --> L["核查各处调用"]:::agent
+    L --> J["重新选择下一步"]:::agent
+    H --> J
+    I --> J
+    J --> K(["记录新证据或剩余缺口"]):::ok
+    classDef auth fill:#eef2ff,stroke:#4f46e5,stroke-width:1.5px,color:#1e1b4b;
+    classDef kern fill:#f1f5f9,stroke:#334155,stroke-width:1.5px,color:#0f172a;
+    classDef agent fill:#f0f9ff,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef gate fill:#fffbeb,stroke:#d97706,stroke-width:1.5px,color:#78350f;
+    classDef ok fill:#ecfdf5,stroke:#059669,stroke-width:1.5px,color:#064e3b;
+    classDef hold fill:#fff1f2,stroke:#e11d48,stroke-width:1.5px,color:#881337;
+```
+
+### 从本次增量恢复当前主线
+
+在 `compact` 和 `campaign` 中，研究者按需要把 `memory_delta` 放进现有日志草稿。[`memory.py`](skills/open-inquiry/scripts/memory.py) 只接收研究者选出的条目。`offer` 记录准确陈述、必要假设、证据性质、直接贡献和证明文件，`need` 记录某条路线真正需要的输入。长期课题通常选 5 至 15 项成果。成果与缺口各最多 15 项，失效项也占一个位置。超限时由作者或主代理说明理由后取舍，脚本不会按时间自动淘汰旧结果。
+
+保存时，日志用本次证据清单里的文件摘要绑定每个来源。研究记忆作为独立对象存入 `objects/`，Schema 4 检查点通过 `memory_sha256` 引用它。内容未变时沿用同一对象，替代、撤下和忽略某一配对的理由留在相应检查点。每个检查点仍保留完整证据清单。读取时逐项核对记录，同一归档对象在一次记录核验中只校验一次。旧项目可以直接读取，第一次整理主线时从少量原文开始。
+
+`brief` 最多展示三项贡献、三个缺口、一组共同障碍和两项候选衔接。`memory` 展开陈述与出处。某份证明或复核记录发生变动时，工作区先进入 `RECONCILE`。保存后，来源变更或未继续列入证据的条目须重新检查。即使日后文件内容恢复，旧条目也不会自动重新生效。经授权改题或确认损坏恢复后，重新选择当前条目。复核笔记只提供线索，独立签收仍由命题图和回执核验。
+
+### 从共同障碍回到原证明
+
+[`synthesis.py`](skills/open-inquiry/scripts/synthesis.py) 在同一 `topic` 下，按对象、测度、量词、见证、假设、极限顺序与尺度逐项比较。研究者负责统一记号和判断数学含义。`obstacles` 只把来自不同路线的同范围需求归为共同障碍，单一路线中的多次调用只算一次。`connections` 优先提示搁置后才出现新输入的配对。经验观察、猜想、已反驳的陈述和范围不符的记录单列差异。
+
+例如，两个结论分别存在合格分量，仍缺少一个同时满足两个条件的分量。给二者标注不同的 `witness`，脚本就会列出这个差异。即使七项标签完全相同，也要在原来失败的那一行实际代入，检查额外条件是否消掉，再保存推导。详见[研究记忆](skills/open-inquiry/references/memory.md)。
+
+### 局部改进与主线推进
+
+针对同一条 `need`，一次保存至多记一项 `progress`，区分直接解决、结构改变、排除反例、附条件推进和技术改进。`strategy` 看最近三次有记录的变化。连续三次都是技术改进且没有跨过已声明门槛时，先问把当前引理做到最优后还缺什么。若每次都丢失相同信息，换一个保留该信息的表征，再证明它如何还原到原问题。门槛按精确有理数比较，进入或退出可用区间都会提示复查。路线是否继续、投入多少，仍由研究者根据[下一步的判别力](skills/open-inquiry/references/strategy.md)和剩余预算决定。
+
+---
+
 ## 探索策略、受阻倒推与预算排程
 
 针对受阻后原地重试与盲目延伸问题，研究阶段的参考文档将探索、转向、检验与深化固化为可复用流程：
@@ -271,6 +329,32 @@ flowchart TB
 ```
 
 科学结论（`research`）独立于总审状态（`final_review`）与交付进度（`delivery`）。当预算到达预留线而原题仍未闭合时，项目可在记录明确 `stop_reason`（说明已排除情形与第一处剩余缺口）的前提下完成 `research: OPEN` + `delivery: VERIFIED` 的规范交付。
+
+### 独立复核后的加强尝试
+
+先让反方审查者尝试击穿原证明，固定逐项结论，再考虑哪一步损失了信息。只有启用 `packets` 的签名 `campaign` 才能使用 `audit strengthen`。总审须已通过，指定反方槽位的每一项都须为 `ACCEPTED`。审查输入冻结用于固定版本，停止探索的指令则禁止开展新推导。
+
+```mermaid
+%%{init: {'theme': 'base', 'flowchart': {'curve': 'basis', 'padding': 12, 'nodeSpacing': 18, 'rankSpacing': 26, 'wrappingWidth': 220}, 'themeVariables': {'primaryColor': '#f8fafc', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#64748b', 'lineColor': '#475569', 'secondaryColor': '#f1f5f9', 'tertiaryColor': '#ffffff', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart TD
+    A(["冻结审查输入"]):::auth --> B["独立挑错并固定回执"]:::kern
+    B --> C{{"整轮通过且反方签收？"}}:::gate
+    C -->|"否"| D["裁决异议或修订"]:::hold
+    C -->|"是"| E{{"仍有授权与净预算？"}}:::gate
+    E -->|"否"| F(["保留原复核结论"]):::ok
+    E -->|"是"| G["预览一项加强任务"]:::kern
+    G -->|"核实实时授权"| H["另存加强推导"]:::agent
+    H -->|"未加强"| F
+    H -->|"有候选结果"| I["另开一轮 · 换人复核"]:::agent
+    classDef auth fill:#eef2ff,stroke:#4f46e5,stroke-width:1.5px,color:#1e1b4b;
+    classDef kern fill:#f1f5f9,stroke:#334155,stroke-width:1.5px,color:#0f172a;
+    classDef agent fill:#f0f9ff,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef gate fill:#fffbeb,stroke:#d97706,stroke-width:1.5px,color:#78350f;
+    classDef ok fill:#ecfdf5,stroke:#059669,stroke-width:1.5px,color:#064e3b;
+    classDef hold fill:#fff1f2,stroke:#e11d48,stroke-width:1.5px,color:#881337;
+```
+
+[预览命令](guide/长任务与复核.md)核对回执摘要、原审文件、后续复核人和可用预算，只返回 `PROPOSAL_ONLY`。研究者还须核实当前授权与实际花费。每次只选一个目标，如删去假设、改进关键界、缩短证明或扩大适用范围。原审查者此时是新推导的作者。新结果另存，由另一位审查者在新一轮中复核。即使加强失败，原来的回执仍然有效，前提是原始依据没有变化。
 
 ---
 

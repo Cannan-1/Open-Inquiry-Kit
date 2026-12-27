@@ -1,0 +1,20 @@
+# Select research memory
+
+At a turning point, read the last gap and ask what would change the next decision. Keep the few exact results worth retrieving, a reusable obstruction, or the condition that would reopen a paused method. Both signed tiers use the journal. Routine work needs no extra file, graph, embedding service or per-derivation log.
+
+## Read before adding
+
+Start with `inquiry.py brief`. Under `memory` it shows at most three contributions, three gap pointers, one common obstacle and two potential comparisons. Open the indicated files for exact statements. The graph's `active_target`, counts and verdicts stay separate. A legacy checkpoint without an index has no selected results. Seed it from a few verified sources at the next authorized save. Do not reconstruct facts from filenames or fill a quota.
+
+Use `inquiry.py memory` for complete current entries, review pointers and stale IDs. Use `obstacles` for distinct routes sharing a requirement, `connections` to compare candidates and differences, and `strategy` for decision prompts. All four are read-only. Inspect holds first. Reconcile the original files and follow [recovery](state.md) before resuming.
+
+## Write only the change
+
+Add an optional `memory_delta` array to the next [draft](../assets/draft.template.json). Keep all sources and review notes in the checkpoint's full `evidence` list, using project-relative paths with forward slashes. Omit the delta on the next save unless there is another change. Never replay an old draft unchanged. See the [series example](../assets/memory.example.json). It contains two draft fields. Record the two needs first, then the offer and progress at a later save to see a revisit.
+
+- **Offer.** Give `kind` = `offer`, a fresh `id`, `route`, exact `text`, `premises`, `basis`, `effect` on the original problem and 1–8 `sources`. Use `derived`, `conditional`, `empirical`, `conjecture` or `refuted`. Flag especially useful results with `main` = true. Main entries come first, then most recent. A `review` path records a note only. An optional `claim` points to a graph node whose own statement, status and audit are shown separately. A missing, disputed or incompatible graph reference suspends the suggestion. No note grants independent review.
+- **Need.** Give `kind` = `need`, `id`, `route`, `text`, `sources`, `topic` and `scope`. Name the *weakest useful input* and its use. Set `paused` = true on a parked route. Reuse a stable route ID across several applications. IDs, routes and topics use up to 48 ASCII letters, digits, dots, underscores or hyphens, starting alphanumeric.
+- **Link a result.** Replace `premises` with `topic` and `scope`. Spell out `object`, `measure`, `quantifier`, `witness`, `assumptions`, `limits` and `scale`. Use `?` for an unknown axis. Check each source before using `scope_from` with a live keyed ID to copy topic and all seven labels. This copies retrieval labels once. Record actual premises and the precise estimate in the statement. Use a full new scope when any axis differs.
+- **Cull.** Aim for 5–15 results on long projects, fewer when appropriate. The limit is 15 offers and 15 needs, including stale entries. Use `{"retire":"old","reason":"only the finite case was needed"}`, or a new offer with `"replaces":"old"` and explain the inclusion in `effect`. Check every use before replacing. Keep incomparable alternatives and counterexamples. Use `{"dismiss":["need-id","offer-id"],"reason":"different boundary conditions"}` to silence a specific comparison. Earlier records preserve reasons and past versions.
+
+Changing or omitting any listed source or review makes the entry stale on save. Restoring bytes later cannot silently revive it. Re-read, retire and use a fresh ID. A target amendment or confirmed recovery starts a fresh selection. The snapshot is stored by digest alongside journal objects, including for hash-only evidence. It contains authored text and pins, so respect data restrictions. Transfer the entire journal with its objects. Keep separate backups of hash-only originals.

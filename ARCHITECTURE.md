@@ -2,13 +2,13 @@
 
 **English Technical Report** · [中文版](ARCHITECTURE.zh-CN.md) · [Project Home](README.md) · [Operations & Upgrade](RELEASE.md) · [FQH Showcase](showcase/fqh-letter/README.md) · [Validation Suite](VALIDATION.md)
 
-Open Inquiry Kit (`$open-inquiry`, v3.2.0) is a project-local research workflow and state-verification toolkit implemented with the Python 3.10+ standard library, requiring no external database or network service. This report summarizes the recurring failure modes observed when applying language models to open scientific problems, then describes how each module addresses them and how the underlying scripts enforce those invariants.
+Open Inquiry Kit (`$open-inquiry`, v3.3.0) is a project-local research workflow and state-verification toolkit implemented with the Python 3.10+ standard library, requiring no external database or network service. This report summarizes the recurring failure modes observed when applying language models to open scientific problems, then describes how each module addresses them and how the underlying scripts enforce those invariants.
 
 ---
 
 ## Recurring Pain Points in Open-Problem Research
 
-When language models run over multi-step derivations, algorithmic constructions, or empirical analyses, six operational issues recur:
+When language models run over multi-step derivations, algorithmic constructions, or empirical analyses, seven issues recur.
 
 1. **Goal drift and rollback hazards**: When a primary theorem resists proof, models tend to introduce unapproved assumptions or prove a narrower case while reporting the original question as settled. After crashes or deleted records, naive rollback to an older checkpoint can reactivate superseded budget and authorization.
 2. **Context bloat and ceremony overload**: Mounting all workflow rules eagerly consumes working memory needed for reasoning. Conversely, imposing multi-reviewer packet audits and verbatim-quote receipts on a short single-session problem spends steps on bookkeeping rather than derivation.
@@ -16,8 +16,9 @@ When language models run over multi-step derivations, algorithmic constructions,
 4. **Local retry loops and uncalibrated extensions**: When a hard lemma stalls, models often retry variations inside the same representation instead of checking how strong an estimate downstream steps actually need. Once an initial result holds, deciding whether further extensions justify remaining budget is rarely structured.
 5. **Coverage gaps and confirmation bias in final audits**: Projects with dozens of proof notes, numeric scripts, and appendices easily drift out of sync with claim graphs, while handing a reviewer the existing proof encourages confirmation bias.
 6. **Redundant drafts, defensive prose, and weak novelty checks**: Drafts often retain side detours and defensive disclaimers, while novelty comparisons remain at the level of terminology rather than testing whether the claim reduces directly to an existing theorem.
+7. **Selecting from a long history.** A thousand derivations can obscure the few results that should guide the next decision. Two approaches may lose the same information, and a new estimate may supply the input a much earlier argument lacked.
 
-To address these issues, the system separates responsibilities across three layers mediated by six offline stdlib scripts under `skills/open-inquiry/scripts/`:
+The author, local verification code and research agent have distinct responsibilities. Eight Python standard-library scripts under `skills/open-inquiry/scripts/` handle state, retrieval and review.
 
 ```mermaid
 %%{init: {'theme': 'base', 'flowchart': {'curve': 'basis', 'padding': 11, 'nodeSpacing': 16, 'rankSpacing': 26, 'wrappingWidth': 185}, 'themeVariables': {'primaryColor': '#f8fafc', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#64748b', 'lineColor': '#475569', 'secondaryColor': '#f1f5f9', 'tertiaryColor': '#ffffff', 'edgeLabelBackground': '#ffffff'}}}%%
@@ -28,7 +29,7 @@ flowchart TB
     end
     subgraph Kernel["Local Verification Scripts (Python Stdlib · Offline)"]
         direction LR
-        K1["Atomic Journal"]:::kern --- K2["Route Guard"]:::kern --- K3["Dual Hash & Packets"]:::kern
+        K1["Journal & Memory"]:::kern --- K2["Route Guard"]:::kern --- K3["Dual Hash & Packets"]:::kern
     end
     subgraph Agent["Agent Execution Layer (Explore · Prove · Write)"]
         direction LR
@@ -51,6 +52,8 @@ flowchart TB
 | [`routes.py`](skills/open-inquiry/scripts/routes.py) | User-signed scale routing guard, Schema 3 multi-path proofs, `oik:unit` block hashing, and contract boundaries |
 | [`continuity.py`](skills/open-inquiry/scripts/continuity.py) | Read-only session digest, consecutive-save focus-drift detection, and net-budget route scheduling |
 | [`review.py`](skills/open-inquiry/scripts/review.py) | Two-way `scope.json` coverage diffing, frozen snapshots, leak-free blind packets, and non-self adjudication |
+| [`memory.py`](skills/open-inquiry/scripts/memory.py) | Merges selected results and route needs, pins sources, records replacements and flags stale entries |
+| [`synthesis.py`](skills/open-inquiry/scripts/synthesis.py) | Groups shared obstacles, compares scopes and prompts a review of the next research decision |
 
 ---
 
@@ -83,16 +86,17 @@ If a process crashes after durable record write and before updating `STATE.md`, 
 
 To keep static instruction load low and avoid unnecessary governance overhead on smaller studies, instruction mounting and workflow features are separated by stage and project scale.
 
-**Slim entry and lazy loading**: `install.py` copies only `skills/open-inquiry/` into a target project; repository documentation, PDF guides, case archives, and tests add zero mounted tokens. The entry controller [`SKILL.md`](skills/open-inquiry/SKILL.md) stays at roughly **730 tokens**, while 21 leaf reference files load only when needed:
+The installer copies only `skills/open-inquiry/`. Repository documentation, guides, case studies and validation stay outside the installed skill. The full [`SKILL.md`](skills/open-inquiry/SKILL.md) entry measures **746 tokens** under `o200k_base`. The 20 topical references and two publishing profiles load on demand.
 
 ```mermaid
 %%{init: {'theme': 'base', 'flowchart': {'curve': 'basis', 'padding': 11, 'nodeSpacing': 16, 'rankSpacing': 26, 'wrappingWidth': 185}, 'themeVariables': {'primaryColor': '#f8fafc', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#64748b', 'lineColor': '#475569', 'secondaryColor': '#f1f5f9', 'tertiaryColor': '#ffffff', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart LR
-    Core(["Entry SKILL.md · 730 tokens"]):::auth
+    Core(["Entry SKILL.md · 746 tokens"]):::auth
     Core -->|"Explore"| G1["scoping · discovery · persistence"]:::agent
     Core -->|"State"| G2["dispatch · state · claims"]:::kern
     Core -->|"Draft"| G3["mainline · writing"]:::ok
     Core -->|"Publish"| G4["Option A / B / C Profiles"]:::ok
+    Core -->|"Resume"| G5["memory · strategy"]:::agent
     classDef auth fill:#eef2ff,stroke:#4f46e5,stroke-width:1.5px,color:#1e1b4b;
     classDef kern fill:#f1f5f9,stroke:#334155,stroke-width:1.5px,color:#0f172a;
     classDef agent fill:#f0f9ff,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
@@ -186,6 +190,60 @@ Edits propagate conservatively through all dependents by default (direct consume
 
 ---
 
+## Research Memory, Shared Obstacles & Paused Routes
+
+Suppose two arguments involve a nonnegative quantity $S(R)$. One needs convergence of $\sum_{R\geq 1} S(R)R^{-5/2}$. The other needs the remainder $R^{-3/2}S(R)$ to vanish. A common sufficient condition is
+
+$$
+S(R)\leq C R^p,\qquad p<\frac32,
+$$
+
+with $C$ independent of the positive integer $R$. Lowering $p$ from $5/3$ to $3/2$ still leaves a harmonic majorant for the first argument and only a bounded remainder for the second. At $4/3$ the respective bounds become $C R^{-7/6}$ and $C R^{-1/6}$. It is worth reopening both arguments to check that they use the same $S$, uniform constants and order of limits. This [synthetic example](skills/open-inquiry/assets/memory.example.json) illustrates why a stalled route should retain its precise missing input.
+
+```mermaid
+%%{init: {'theme': 'base', 'flowchart': {'curve': 'basis', 'padding': 11, 'nodeSpacing': 32, 'rankSpacing': 44, 'wrappingWidth': 185}, 'themeVariables': {'primaryColor': '#f8fafc', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#64748b', 'lineColor': '#475569', 'secondaryColor': '#f1f5f9', 'tertiaryColor': '#ffffff', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart TD
+    A(["Verified Checkpoint"]):::auth --> B["Apply Selected Changes"]:::kern
+    B --> C{{"Sources Current?"}}:::gate
+    C -->|"No"| D["Flag for Recheck"]:::hold
+    C -->|"Yes"| E["Results & Route Needs"]:::kern
+    E -->|"Two route needs"| F["Group Shared Needs"]:::kern
+    E -->|"New result"| G["Compare Scope & Evidence"]:::kern
+    G -->|"Mismatch"| H["Locate Missing Implication"]:::agent
+    G -->|"Candidate"| I["Substitute in Original Proof"]:::agent
+    F --> L["Check Each Use"]:::agent
+    L --> J["Reassess the Next Step"]:::agent
+    H --> J
+    I --> J
+    J --> K(["Record Evidence or Remaining Gap"]):::ok
+    classDef auth fill:#eef2ff,stroke:#4f46e5,stroke-width:1.5px,color:#1e1b4b;
+    classDef kern fill:#f1f5f9,stroke:#334155,stroke-width:1.5px,color:#0f172a;
+    classDef agent fill:#f0f9ff,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef gate fill:#fffbeb,stroke:#d97706,stroke-width:1.5px,color:#78350f;
+    classDef ok fill:#ecfdf5,stroke:#059669,stroke-width:1.5px,color:#064e3b;
+    classDef hold fill:#fff1f2,stroke:#e11d48,stroke-width:1.5px,color:#881337;
+```
+
+### Recovering a Main Line from Small Updates
+
+Both `compact` and `campaign` accept an optional `memory_delta` in the regular checkpoint draft. [`memory.py`](skills/open-inquiry/scripts/memory.py) takes selections from the researcher. An `offer` records an exact statement, premises, evidence type, contribution and proof location. A `need` names the input a route requires. Five to fifteen results usually suffice for a long project. The index holds up to 15 offers and 15 needs, including stale entries. At capacity the writer explicitly retires or replaces entries with reasons. Age alone never evicts a result.
+
+The journal pins each source to its digest in the current evidence list. It stores the selected state in `objects/` and records `memory_sha256` in the Schema 4 checkpoint. Unchanged selections reuse the same object. Checkpoints retain reasons for replacements, retirements and dismissed pairs. Each still includes the full evidence list. A record read verifies each distinct archived object once. Existing projects remain readable. Start the first selection from a few original sources.
+
+`brief` displays up to three contributions, three gaps, one shared obstacle and two candidate connections. `memory` expands statements and sources. A live change to a proof or review puts the project in `RECONCILE`. Saving changed or omitted sources marks affected entries for recheck. Restoring the old bytes later cannot revive them silently. Reselect after an authorized target amendment or confirmed recovery from damage. Review notes are pointers. Independent acceptance still requires the graph and receipts.
+
+### From Shared Obstacles to the Original Proof
+
+Within each `topic`, [`synthesis.py`](skills/open-inquiry/scripts/synthesis.py) compares object, measure, quantifier, witness, assumptions, order of limits and scale. The researcher aligns notation and judges mathematical meaning. `obstacles` groups matching requirements across distinct routes. Repeated uses on one route count once. `connections` prioritizes results recorded after a route was parked. Empirical observations, conjectures, refuted statements and scope mismatches appear separately.
+
+For example, two existence proofs can select different components while the application requires one component satisfying both properties. Distinct `witness` labels expose the gap. Even when all seven labels agree, substitute into the first failed line and check each remaining hypothesis before recording a derivation. See [Research Memory](skills/open-inquiry/references/memory.md).
+
+### Local Refinements & Global Progress
+
+Each save can record one `progress` event per `need`. Distinguish direct resolution, structural change, exclusion of a counterexample family, conditional progress and technical refinement. `strategy` examines the last three recorded changes. After three technical refinements without a declared threshold crossing, ask what would remain open even with a sharp lemma. If the same information keeps disappearing, change the representation and derive the map back to the original problem. Exact rational comparisons flag both gains and losses at a stated threshold. The researcher decides whether to continue and how much to spend based on [what the next test can distinguish](skills/open-inquiry/references/strategy.md) and the remaining budget.
+
+---
+
 ## Exploration Heuristics, Backward Estimation & Budget Scheduling
 
 To counter homogeneous retry loops and uncalibrated extensions, the research reference modules standardize exploration, obstruction recovery, testing, and deepening:
@@ -271,6 +329,32 @@ flowchart TB
 ```
 
 Because `research` verdict is independent of `final_review` and `delivery`, an open problem that reaches its reserve can complete `research: OPEN` + `delivery: VERIFIED` cleanly once a concrete `stop_reason` records what has been excluded and where the first remaining gap lies.
+
+### Independent Review Followed by a Stronger Result
+
+Ask the critic to try to break the proof first. Pin the verdict for every item before asking where the argument loses information. `audit strengthen` requires a signed `campaign` with `packets`, a verified round and `ACCEPTED` findings throughout the selected critic slot. Freezing review inputs fixes a version. A freeze on exploration rules out additional research.
+
+```mermaid
+%%{init: {'theme': 'base', 'flowchart': {'curve': 'basis', 'padding': 11, 'nodeSpacing': 16, 'rankSpacing': 26, 'wrappingWidth': 185}, 'themeVariables': {'primaryColor': '#f8fafc', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#64748b', 'lineColor': '#475569', 'secondaryColor': '#f1f5f9', 'tertiaryColor': '#ffffff', 'edgeLabelBackground': '#ffffff'}}}%%
+flowchart TD
+    A(["Frozen Review Inputs"]):::auth --> B["Independent Critique & Receipt"]:::kern
+    B --> C{{"Round Verified & Critic Accepted?"}}:::gate
+    C -->|"No"| D["Resolve or Revise"]:::hold
+    C -->|"Yes"| E{{"Authority & Budget Remain?"}}:::gate
+    E -->|"No"| F(["Retain Original Verdict"]):::ok
+    E -->|"Yes"| G["Preview One Extension"]:::kern
+    G -->|"Confirm live mandate"| H["Write a Separate Derivation"]:::agent
+    H -->|"No gain"| F
+    H -->|"Candidate"| I["New Round · Different Reviewer"]:::agent
+    classDef auth fill:#eef2ff,stroke:#4f46e5,stroke-width:1.5px,color:#1e1b4b;
+    classDef kern fill:#f1f5f9,stroke:#334155,stroke-width:1.5px,color:#0f172a;
+    classDef agent fill:#f0f9ff,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
+    classDef gate fill:#fffbeb,stroke:#d97706,stroke-width:1.5px,color:#78350f;
+    classDef ok fill:#ecfdf5,stroke:#059669,stroke-width:1.5px,color:#064e3b;
+    classDef hold fill:#fff1f2,stroke:#e11d48,stroke-width:1.5px,color:#881337;
+```
+
+The [preview command](RELEASE.md) checks the receipt digest, reviewed source, proposed next reviewer and stated available budget. It returns `PROPOSAL_ONLY`. Confirm current authority and actual spend. Choose one goal, such as dropping an assumption, improving a bound, shortening the proof or extending its range. The original critic becomes the author of the new argument. Store it separately for a different reviewer in a fresh round. A failed extension leaves the original receipt intact while its inputs remain unchanged.
 
 ---
 

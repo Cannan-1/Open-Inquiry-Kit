@@ -1,10 +1,10 @@
-# Open Inquiry Kit（v3.2.0）
+# Open Inquiry Kit（v3.3.0）
 
 [English](README.md) · **中文主页** · **[技术报告](ARCHITECTURE.zh-CN.md)** · [中文指南 (PDF)](guide/开放问题研究使用指南.pdf) · [写作示例 (PDF)](guide/写作示例.pdf) · [长任务手册](guide/长任务与复核.md) · [FQH 实战案例](showcase/fqh-letter/README.md) · [验证套件](VALIDATION.zh-CN.md) · [更新日志](CHANGELOG.md) · [MIT 许可](LICENSE)
 
 `$open-inquiry` 是一套安装在研究项目本地的开放科研工作流与学术出版技能包，适用于理论推导、数学与算法构造、理论物理、小规模数据分析、文献创新审查以及学术论文写作。
 
-研究方法由问题本身决定；作者掌握原始科学问题、硬条件、任务规模路由、预算上限与最终发表决策。关于系统设计动机、双轨哈希与底层状态机实现，请参阅 [技术报告](ARCHITECTURE.zh-CN.md)。
+研究方法由问题本身决定；作者掌握原始科学问题、硬条件、任务规模路由、预算上限与最终发表决策。关于研究记忆、双轨哈希与底层状态机实现，请参阅 [技术报告](ARCHITECTURE.zh-CN.md)。
 
 ---
 
@@ -14,12 +14,16 @@
 %%{init: {'theme': 'base', 'flowchart': {'curve': 'basis', 'padding': 12, 'nodeSpacing': 18, 'rankSpacing': 26, 'wrappingWidth': 220}, 'themeVariables': {'primaryColor': '#f8fafc', 'primaryTextColor': '#0f172a', 'primaryBorderColor': '#64748b', 'lineColor': '#475569', 'secondaryColor': '#f1f5f9', 'tertiaryColor': '#ffffff', 'edgeLabelBackground': '#ffffff'}}}%%
 flowchart TD
     A(["原始科学问题"]):::auth --> B["结构探索与判别"]:::agent
-    B --> C["取得实质性结果"]:::kern
-    C --> D["验证结果与适用范围"]:::kern
-    D --> E{{"是否存在显著提高科学价值的下一步？"}}:::gate
-    E -->|"有且预算允许"| F["机制、刚性、分类或物理实现"]:::agent
-    F --> B
-    E -->|"没有或达到预留线"| G(["最终审计与交付"]):::ok
+    B --> C["核验证据与适用范围"]:::kern
+    C --> D["提炼核心成果与缺口"]:::kern
+    D --> E{{"下游推论有何变化？"}}:::gate
+    E -->|"获得新条件"| F["回看搁置路线"]:::agent
+    E -->|"仍受同一障碍所限"| H["检验新表征"]:::agent
+    F --> I{{"值得继续且预算允许？"}}:::gate
+    H --> I
+    E -->|"达到目标或停止条件"| G(["最终审计与交付"]):::ok
+    I -->|"是"| B
+    I -->|"否"| G
     classDef auth fill:#eef2ff,stroke:#4f46e5,stroke-width:1.5px,color:#1e1b4b;
     classDef kern fill:#f1f5f9,stroke:#334155,stroke-width:1.5px,color:#0f172a;
     classDef agent fill:#f0f9ff,stroke:#0284c7,stroke-width:1.5px,color:#0c4a6e;
@@ -30,7 +34,7 @@ flowchart TD
 1. **立题与探索**：在 `problem-card.md` 中固定原题、量词、极限顺序与硬条件，围绕未固定自由度、表征切换与跨领域抽象迁移展开探索。引理受阻时，定位第一处失效步骤并从下游调用处倒推实际所需的弱估计。
 2. **双轨核验与存档**：对承重步骤执行冷重建与对抗挑错，通过双轨哈希将科学证据与论文展示文件分开追踪——润色文字不影响已证定理，修改底层证明则自动拦截成稿交付。
 3. **按科学价值深化**：取得经核验的结果后，评估继续追问机制、边界刚性、分类或物理/算法实现能否显著抬升科学价值，将延伸内容单独立项。
-4. **筛选主线与交付**：动笔前执行主线删减测试与最近先例直接试推，按需交付单栏讨论稿 PDF、期刊 LaTeX 或文献定位专报 PDF。
+3. **提炼主线与深化**　把新结果代回最早卡住的那一步。若它放宽了必要假设或使一条旧路线重新可行，优先检验这处衔接。若连续改进都留下同一个缺口，回到下游核查真正需要的估计。
 
 ---
 
@@ -62,7 +66,22 @@ python3 install.py ../my-inquiry --with-card --lang zh
 - **`campaign` 长程攻坚模式（按需启用）**：面向跨多会话、长补充材料或多人盲审的项目，按用户签名勾选启用跨会话防漂移（`focus.json`）、多路径契约截断证明图（Schema 3）或物理盲推审稿包（`scope.json`）。
 - **无日志直通**：局部改稿、独立审阅与独立 Option C 文献定位专报直接加载对应模块，无需建档或路由。
 
-入口文件 [`SKILL.md`](skills/open-inquiry/SKILL.md) 保持在约 **730 tokens**，其余 21 份专业模块仅在对应阶段按需读取。
+入口文件 [`SKILL.md`](skills/open-inquiry/SKILL.md) 全文为 **746 tokens**（`o200k_base`）。20 份专题说明和 2 份出版规范按需读取。
+
+## 长任务中的研究记忆
+
+一条为控制余项得到的估计，也可能恰好够用来证明另一条路线中的级数收敛。要找回这层联系，停下第一条路线时，就要写清它到底缺哪个估计。
+
+在 `compact` 或 `campaign` 下，主线发生变化时把少量 [`memory_delta`](skills/open-inquiry/assets/memory.example.json) 写进本次检查点草稿。平时照常保存。接续时先读 `inquiry.py brief`，按需要再查以下四项。
+
+| 命令 | 用途 |
+|---|---|
+| `inquiry.py memory` | 查看筛选后的准确陈述、必要假设、证明出处和复核线索 |
+| `inquiry.py obstacles` | 查看哪些不同路线在等待同一条件 |
+| `inquiry.py connections` | 回看新结果可能接通的旧路线，逐项检查适用范围的差异 |
+| `inquiry.py strategy` | 检查局部改进是否跨过下游门槛，决定下一步值得做什么 |
+
+这四个命令均只读。标签匹配后仍须回代原证明，原题和复核状态保持独立。启用 `packets` 的 `campaign` 还可在总审通过后预览一项[复核后加强任务](guide/长任务与复核.md)，新推导须另行复核。详见[技术报告](ARCHITECTURE.zh-CN.md)和[操作手册](guide/长任务与复核.md)。
 
 ---
 
@@ -82,12 +101,12 @@ python3 install.py ../my-inquiry --with-card --lang zh
 
 围绕 $\nu = 1/3$ Laughlin 分数量子霍尔相六阶引导中心结构因子猜想（固定四阶剪切 $s_4 \ge 1/12$ 下是否恒有 $s_6 \le 5/144$），包内并列归档了 **v2.1.1 自主直出初稿**与**作者完全重写并独立负责的正式修订版双 PDF**：
 
-> **AI 使用与作者责任声明**：早期初稿由 `GPT-6.2 Astra` 在 *Open Inquiry Kit* **v2.1.1** 工作流中辅助生成（归档于 [Zenodo: 10.5281/zenodo.24684472](https://doi.org/10.5281/zenodo.24684472)）。**修订版主文 Letter（[`main.pdf`](showcase/fqh-letter/final-letter/main.pdf)，6 页）与补充材料（[`supplement.pdf`](showcase/fqh-letter/final-letter/supplement.pdf)，50 页）均由作者（Hongyi Liu，西湖大学理学院）全部重新撰写**，新增高斯屏蔽库仑势排除定理，修订全部证明与配图，并独立核验全部代数与有限球面计算；**作者对新版正文与补充材料的全部科学内容承担完全责任**。`GPT-6.2 Sol` 与 `Gemini 4 Neon` 辅助了审阅、文字编辑及脚本修改。稿件尚未同行评审，自写修订版仅随包分发编译后 PDF。
+> **AI 使用与作者责任声明**：早期初稿由 `GPT-6.2 Astra` 在 *Open Inquiry Kit* **v2.1.1** 工作流中辅助生成（归档于 [Zenodo: 10.5281/zenodo.24684472](https://doi.org/10.5281/zenodo.24684472)）。**修订版主文 Letter（[`main.pdf`](showcase/fqh-letter/final-letter/main.pdf)，6 页）与补充材料（[`supplement.pdf`](showcase/fqh-letter/final-letter/supplement.pdf)，50 页）均由作者（Hongyi Liu，西湖大学理学院）全部重新撰写**，新增高斯屏蔽库仑势排除定理，修订全部证明与配图，并独立核验全部代数与有限球面计算；**作者对新版正文与补充材料的全部科学内容承担完全责任**。随包正文的 AI 使用声明列出 GPT-6.2 Astra、GPT-6.2 Sol、Gemini 4 Neon、GPT-6.3 Astra 和 OpenAI Codex，涉及起草、证明复核、配图与核验代码。稿件尚未同行评审，自写修订版仅随包分发编译后 PDF。
 
 | 阶段 | 随附 PDF | 核心科学结果 |
 |---|---|---|
 | **阶段 1：v2.1.1 自主直出基线** | [baseline main.pdf](showcase/fqh-letter/baseline-autonomous/main.pdf)（5 页）· [supplement.pdf](showcase/fqh-letter/baseline-autonomous/supplement.pdf)（15 页） | **v2.1.1** 自主直出结果：构造出固定双圆剪切权重的等谱准局域反例族（$s_4 = s_4^0 + \epsilon$，$\Delta s_6/R^4 \to \epsilon/24$）与应变空间 $(U,V)$ 伸缩律，同时保持各对称扇区有限球面能谱完全一致。 |
-| **阶段 2：作者完全重写修订版（2026-12-21）** | [final main.pdf](showcase/fqh-letter/final-letter/main.pdf)（6 页）· [supplement.pdf](showcase/fqh-letter/final-letter/supplement.pdf)（50 页） | **正文与 50 页补充材料均由作者完全重写并独立核验**：涵盖等谱固定剪切族（Secs. S1–S7）、$H_1$ 处普适六阶线性驻定定理（Secs. S8–S9）、正三体上穿与排斥环状二体下弯的相反静态曲率（Secs. S10–S12）、精确饱和条件刚性与新增**高斯屏蔽库仑势排除定理** $s_4 > 1/12$（Sec. S14），以及实空间计数窗口、有限球面检验与孔径探测（Secs. S13, S15–S16）。 |
+| **阶段 2：作者完全重写修订版（2026-12-27）** | [final main.pdf](showcase/fqh-letter/final-letter/main.pdf)（6 页）· [supplement.pdf](showcase/fqh-letter/final-letter/supplement.pdf)（50 页） | 稿件给出，在任意充分小且固定的正超额 $\epsilon=s_4-1/12$ 下，允许作用程和强度依目标而变时，光滑径向二体排斥势可实现任意实数 $s_6$（定理 S12.1，S12–S17）。精确饱和时，快速衰减径向赝势的刚性结论以 (A1)–(A4) 为前提（定理 S18.1）。 |
 
 ---
 
@@ -100,7 +119,7 @@ python3 install.py ../my-inquiry --diff
 python3 install.py ../my-inquiry --upgrade
 ```
 
-在工具包根目录可离线运行全部 **6 套自动化回归测试**（详见 [VALIDATION.zh-CN.md](VALIDATION.zh-CN.md)）：
+在工具包根目录可离线运行全部 **7 套自动化回归测试**（详见 [VALIDATION.zh-CN.md](VALIDATION.zh-CN.md)）：
 
 ```bash
 python3 validation/check_release.py
@@ -108,6 +127,7 @@ python3 validation/test_recovery.py
 python3 validation/test_v3.py
 python3 validation/test_v31.py
 python3 validation/test_v32.py
+python3 validation/test_v33.py
 python3 validation/test_guard.py
 python3 guide/build.py --check   # 可选：需本地 PDF 排版环境
 ```
@@ -122,7 +142,7 @@ python3 guide/build.py --check   # 可选：需本地 PDF 排版环境
 @software{liu2026openinquirykit,
   author       = {Liu, Hongyi},
   title        = {Open Inquiry Kit: Autonomous Research, Evidence Review and Scientific Writing},
-  version      = {3.2.0},
+  version      = {3.3.0},
   year         = {2026},
   month        = dec,
   affiliation  = {Westlake University},

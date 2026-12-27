@@ -6,6 +6,8 @@ Confirm the user-signed [dispatch route](dispatch.md) (`compact` vs. `campaign`)
 
 Start with the [draft](../assets/draft.template.json). Preserve `problem` verbatim. Fill all fields with nonempty text. Record authority and amendments, original budget, spend including failures, remaining amount, reserve, deadline, meter source, time and live job handles as applicable. Use “unknown” for missing facts. List existing project-relative evidence including the card, amendments and results. For `OPEN` with `DELIVERED`, add `stop_reason` explaining what the strongest alternative still lacks.
 
+For a result, assumption or obstacle that changes a decision, include a [memory delta](memory.md) in this draft. Omit the field on routine saves. The journal includes a signed route and its separate approval automatically when present.
+
 From the project root use the actual interpreter and installation path. Use base 0 only on the first save, then the latest verified sequence. A dash accepts UTF-8 JSON on stdin.
 
 ```bash

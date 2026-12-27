@@ -4,7 +4,9 @@ From the project root run `python .agents/skills/open-inquiry/scripts/inquiry.py
 
 Keep original question, current lemma and paper question separate. A repeated active id plus changing next steps is a warning. Inspect the conflict. Update `active_target` only on a genuine shift. A string such as `"null"` can be a real id.
 
-When needed use one optional `inquiry/focus.json` ([example](../assets/focus.template.json)). Save through the journal. List verified highlights by id in preferred order. Without highlights the tool shows recently listed results, never an inferred ranking. Curate distinct open questions separately from unfinished nodes. Record only decisions, evidence pointers and changes. Never paste historical logs.
+In either tier, follow selected [results and gaps](memory.md) from `brief`. Check [strategy](strategy.md) at consequential forks. Without a graph the working description comes from the recorded obstacle. Graph-specific fields stay empty.
+
+For a campaign signed for `focus`, use one optional `inquiry/focus.json` ([example](../assets/focus.template.json)). Save through the journal. List verified highlights by id in preferred order. Without highlights the tool shows recently listed results, never an inferred ranking. Curate distinct open questions separately from unfinished nodes. Record only decisions, evidence pointers and changes. Never paste historical logs.
 
 ## Spend
 

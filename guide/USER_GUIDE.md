@@ -1,6 +1,6 @@
 # Open Inquiry User Guide
 
-*Open Inquiry Kit 3.2　　Inquiry, persistence, writing and publishing*
+*Open Inquiry Kit 3.3　　Inquiry, persistence, writing and publishing*
 
 > Pages 1–2 follow a question from problem framing through obstruction and deepening. Page 3 connects partial arguments and selects a paper's focus. Page 4 covers installation and recovery.
 
@@ -91,7 +91,7 @@ Run in the extracted kit using Python 3.10 or later. On Windows use `python` if 
 python3 install.py ../my-inquiry --with-card
 ```
 
-Fill in `problem-card.md`. Ask `$open-inquiry` to investigate it. For upgrades, run `--diff` and back up local edits before using `--upgrade`.
+Fill in `problem-card.md` and sign a proposed tier with `$open-inquiry`. Before upgrading, run `--diff` and back up edits.
 
 From the project root, begin with the latest verified state.
 
@@ -101,18 +101,20 @@ python3 .agents/skills/open-inquiry/scripts/journal.py --root . verify
 python3 .agents/skills/open-inquiry/scripts/journal.py --root . inspect
 ```
 
-Check working files, author updates, live jobs and actual spend. Under a recovery hold, old authority and budget are suspended. Follow `references/state.md`. Keep the original target fixed when the working lemma or paper changes.
+Check files, instructions, jobs and spend. Recovery suspends old authority and budget. Follow `references/state.md`. Keep the original target fixed.
+
+**Research memory.** Record a decisive result or missing input in `memory_delta`. Use `connections` to revisit an old proof and `strategy` to check gains. See `references/memory.md`.
 
 ## 8　When several proofs or reviewers matter
 
-**Proofs.** Short projects can use a card and journal. Use schema 2 for dependencies or schema 3 for multiple proofs. A proof edit reaches direct users even with `same_contract`. To limit further review, document `exports` and `consumes` and verify each use. Inspect `claims.py paths`.
+**Proofs.** Use schema 2 for dependencies or campaign schema 3 for multiple proofs. A proof edit reaches direct users even with `same_contract`. To limit further review, document `exports` and `consumes` and verify each use. Inspect `claims.py paths`.
 
-**Full review.** List files and roles in `inquiry/scope.json`. Check before freezing.
+**Campaign packets.** List files and roles in `inquiry/scope.json`. Check before freezing.
 
 ```bash
 python3 .agents/skills/open-inquiry/scripts/inquiry.py audit coverage --inventory
 ```
 
-Assign isolated review packets, collect versioned findings and reconcile objections. A file listed on a claim may still need a full reading. See `references/review.md`.
+Assign isolated packets, collect findings and reconcile objections. A stronger proof needs a fresh review. See `references/review.md`.
 
-**Release.** Check the selected evidence and outputs with `inquiry.py release verify`. An unresolved question can coexist with a completed, reviewed handoff. Retain the precise gap.
+**Release.** Run `inquiry.py release verify`. A reviewed handoff can leave the original question open. State the gap.

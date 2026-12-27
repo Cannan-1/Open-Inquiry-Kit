@@ -24,6 +24,8 @@ Before discarding a route, keep its strongest verified statement, regime and los
 
 A long proof earns continued work when its next lemma removes a real obstacle. Preserve a fallback early and keep working on the primary goal while an affordable move could resolve a live uncertainty. Allow bounded exploration when a discriminating test is still missing. Choose by scientific consequence and cost. No retry quota.
 
-Park a method when it keeps losing the same information. Identify what would reopen it. A new seed or grid is useful only for a diagnosed resolution problem. Ask whether the obstacle is inherent to all allowed methods or just this argument.
+When repeated estimates discard the same information, name the lost variable and the exact step that erased it. Keep a witness, condition on a label, move to a dual observable, or change the order of estimation. Derive the map back to the required quantity with the original quantifiers. Test a case where the old representation failed. A useful new observable still needs that final implication.
+
+At a shared obstruction, record the weakest input as a [need](memory.md) and use [strategy](strategy.md) before another costly refinement. Park a method when it keeps losing the same information. Identify what would reopen it. A new seed or grid is useful only for a diagnosed resolution problem. Ask whether the obstacle is inherent to all allowed methods or just this argument.
 
 Close as `OPEN` at a stop, reserve, indispensable missing input or after diagnosing why no materially different feasible move remains. Explain why the strongest untried alternative cannot currently settle the question. A bounded search does not prove impossibility. At handoff preserve the last fact, gap, failed implication, best remaining move and cost in one [decision note](../assets/frontier.template.md) if useful.

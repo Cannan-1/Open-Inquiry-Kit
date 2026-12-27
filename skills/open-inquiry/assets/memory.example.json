@@ -1,0 +1,68 @@
+{
+  "evidence": [
+    "problem-card.md",
+    "inquiry/series.md",
+    "inquiry/error.md",
+    "inquiry/bound.md"
+  ],
+  "memory_delta": [
+    {
+      "kind": "need",
+      "id": "tail-sum",
+      "route": "sum",
+      "topic": "growth",
+      "paused": true,
+      "text": "Need S(R) <= C R^p with p < 3/2 to sum S(R) R^(-5/2).",
+      "scope": {
+        "object": "S(R)",
+        "measure": "counting",
+        "quantifier": "all integers R >= 1",
+        "witness": "one C for all R",
+        "assumptions": "H, S >= 0",
+        "limits": "R to infinity",
+        "scale": "p < 3/2"
+      },
+      "sources": [
+        "inquiry/series.md"
+      ]
+    },
+    {
+      "kind": "need",
+      "id": "tail-error",
+      "route": "error",
+      "scope_from": "tail-sum",
+      "text": "Need the same power bound to make R^(-3/2) S(R) vanish.",
+      "sources": [
+        "inquiry/error.md"
+      ]
+    },
+    {
+      "kind": "offer",
+      "id": "growth-bound",
+      "route": "estimate",
+      "scope_from": "tail-sum",
+      "basis": "derived",
+      "main": true,
+      "text": "Under H, S(R) <= C R^(4/3) for all positive integers R, with C independent of R.",
+      "effect": "The resulting majorant has exponent -7/6.",
+      "sources": [
+        "inquiry/bound.md"
+      ]
+    },
+    {
+      "kind": "progress",
+      "need": "tail-sum",
+      "impact": "structural",
+      "text": "The new power gives a summable majorant.",
+      "sources": [
+        "inquiry/bound.md"
+      ],
+      "threshold": {
+        "old": "3/2",
+        "new": "4/3",
+        "op": "<",
+        "bound": "3/2"
+      }
+    }
+  ]
+}

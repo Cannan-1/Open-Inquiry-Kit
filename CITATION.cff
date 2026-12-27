@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use Open Inquiry Kit or reference its methodology or case studies, please cite it as below."
 title: "Open Inquiry Kit: Autonomous Research, Evidence Review and Scientific Writing"
-version: "3.2.0"
-date-released: "2026-12-25"
+version: "3.3.0"
+date-released: "2026-12-28"
 license: "MIT"
 repository-code: "https://github.com/Cannan-1/Open-Inquiry-Kit"
 doi: "10.5281/zenodo.24684471"

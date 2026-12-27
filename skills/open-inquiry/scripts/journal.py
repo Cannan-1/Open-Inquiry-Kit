@@ -133,6 +133,40 @@ def is_valid_hex64(value):
     return isinstance(value, str) and len(value) == 64 and all(c in "0123456789abcdef" for c in value)
 
 
+def read_memory(journal, record):
+    if not record or "memory_sha256" not in record:
+        return None
+    h = record["memory_sha256"]
+    if not is_valid_hex64(h):
+        raise ValueError("invalid memory reference")
+    raw = (journal / "objects" / h).read_bytes()
+    if digest(raw) != h:
+        raise ValueError("damaged memory snapshot")
+    data = json.loads(raw)
+    if not isinstance(data, dict) or data.get("version") != 1:
+        raise ValueError("unsupported memory snapshot")
+    return data
+
+
+def save_memory(journal, previous, new, draft, reset):
+    if "memory_delta" not in draft and not (previous or {}).get("memory_sha256"):
+        return
+    import memory
+    prior = None if reset else read_memory(journal, previous)
+    files = {i["path"]: i["sha256"] for i in new["evidence"]}
+    state, changes = memory.fold(prior, draft.get("memory_delta", []), files, new["sequence"])
+    if changes:
+        new["memory_changes"] = changes
+    if reset:
+        new["memory_reset"] = "target amendment or recovery"
+    if state["items"]:
+        raw = canonical(state)
+        h = digest(raw)
+        if not prior or h != previous["memory_sha256"]:
+            store_object(journal / "objects" / h, h, raw)
+        new["memory_sha256"] = h
+
+
 def read_record(journal, path):
     envelope = json.loads(path.read_bytes())
     record = envelope["record"]
@@ -153,12 +187,17 @@ def read_record(journal, path):
             if not isinstance(anchor["assumptions"], list):
                 raise ValueError("invalid original assumptions")
             claims.require_text(record["active_target"], "active target")
+    read_memory(journal, record)
+    checked = set()  # Only identical archive objects within this one read.
     for item in record["evidence"]:
         key = item["sha256"]
         if not is_valid_hex64(key):
             raise ValueError(f"invalid evidence digest: {item.get('path')}")
         stored = item.get("stored", "inline")
         if stored == "inline":
+            if key in checked:
+                continue
+            checked.add(key)
             obj_path = journal / "objects" / key
             obj_digest, _ = digest_file(obj_path)
             if obj_digest != key:
@@ -469,6 +508,10 @@ def run(args):
                 if amendment in graph_files:
                     raise ValueError("use a separate target amendment")
             # Continuity and editing notes belong to the journal, outside scientific fingerprints.
+            if (root / "inquiry/route.json").exists() or (root / "inquiry/route.json").is_symlink():
+                from routes import check_route, ROUTE
+                route = check_route(root, "journal")
+                paths.extend([ROUTE, route["approval_file"]])
             for extra in ("inquiry/focus.json", "inquiry/scope.json"):
                 if (root / extra).is_file() and extra not in paths:
                     paths.append(extra)
@@ -504,6 +547,7 @@ def run(args):
                     store_object(journal / "objects" / obj, obj, data)
                     evidence.append({"path": relative.as_posix(), "sha256": obj})
             last = high_water(journal, history)
+            prior_record = record
             record = {name: draft[name] for name in FIELDS}
             if stop_reason:
                 record["stop_reason"] = stop_reason
@@ -517,6 +561,7 @@ def run(args):
                           utc=datetime.now(timezone.utc).isoformat(timespec="microseconds"))
             if skipped:
                 record["recovered_from_damage"] = skipped
+            save_memory(journal, prior_record, record, draft, bool(amendment or skipped))
             key = digest(canonical(record))
             target = journal / "records" / f"{record['sequence']:09d}.json"
             immutable(target, canonical({"record": record, "sha256": key}))

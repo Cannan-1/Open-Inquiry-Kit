@@ -91,7 +91,7 @@ def recent(jd,r):
     return count,moved
 
 
-def brief(root,tag,compact=False):
+def brief(root,tag,compact=False,view=None):
     jd=root/".research-journal"
     r=review.guard(root)
     route_info, route_err = None, None
@@ -106,6 +106,8 @@ def brief(root,tag,compact=False):
             out["route"] = dict(tier=route_info["tier"], features=route_info["features"], signed_by=route_info["signed_by"])
         elif route_err:
             out["route_error"] = route_err
+        if view:
+            out.update(hold=True, instruction="No verified checkpoint.")
         return out
     files={i["path"]:i["sha256"] for i in r["evidence"]}
     changes=[]
@@ -117,19 +119,23 @@ def brief(root,tag,compact=False):
         if (root/p).is_file() and p not in files:
             changes.append(p)
     warnings=[]
+    disabled_inputs = False
     if route_err:
         warnings.append("Dispatch route hold: " + route_err)
         if routes.ROUTE not in changes:
             changes.append(routes.ROUTE)
     elif route_info:
         if "focus" not in route_info["features"] and (root/"inquiry/focus.json").exists():
+            disabled_inputs = True
             warnings.append("Signed route disables focus.json; remove it or obtain user sign-off to upgrade route.")
         if "packets" not in route_info["features"] and (root/"inquiry/scope.json").exists():
+            disabled_inputs = True
             warnings.append("Signed route disables scope.json packet review; remove it or obtain user sign-off to upgrade route.")
     if changes:
         warnings.append("Inspect live changes before resuming. Recorded instructions may be stale.")
     focus={}
-    if "inquiry/focus.json" in files and "inquiry/focus.json" not in changes:
+    if (not route_err and (not route_info or "focus" in route_info["features"])
+            and "inquiry/focus.json" in files and "inquiry/focus.json" not in changes):
         focus=review.load(root/"inquiry/focus.json")
     active=r.get("active_target")
     count,moved=recent(jd,r)
@@ -193,10 +199,22 @@ def brief(root,tag,compact=False):
         ans["route_error"]=route_err
     if compact:
         return ans
-    stopped=bool(changes or done or focus.get("frozen"))
+    available = budget(focus)
+    stopped=bool(changes or done or disabled_inputs or focus.get("frozen") or (available and available["research"] <= 0)
+                 or r.get("audit") == "DISPUTED" or final_review in ("RECHECK", "INCOMPLETE"))
+    if r.get("memory_reset"):
+        warnings.append("Reselect scoped results after amendment or recovery.")
+    if "memory_sha256" in r or view:
+        import synthesis
+        state=journal.read_memory(jd,r) or dict(items={},ignored=[],progress={})
+        summary=synthesis.views(state,r["sequence"],nodes,stopped,r["obstacle"],view,changes)
+        if view:
+            return dict(view=view, checkpoint=r["sequence"], project=project, research=r["status"],
+                        warnings=warnings, changed=changes[:6], **summary)
+        ans["memory"]=summary
     if not current and active:
         warnings.append("Current graph unavailable. Recheck against archived evidence.")
-    return dict(**ans,original=clip(r["problem"],300),working=short(current and current["statement"],160),
+    return dict(**ans,original=clip(r["problem"],300),working=short(current["statement"] if current else r["obstacle"],160),
                 next_gap=clip(r["obstacle"],280), paper=short(focus.get("paper"),220),
                 selection=short(focus.get("selection"),170),
                 result_order="curated" if highlights else "last listed, not ranked",
@@ -205,11 +223,11 @@ def brief(root,tag,compact=False):
                 failed=clip(r["failed"],180), recorded_jobs=clip(r["jobs"],170),
                 objections=[clip(x,100) for x in focus.get("objections",[])[:3]],
                 open_questions=[clip(x,95) for x in (issues or [])[:5]],
-                budget_record=clip(r["budget"],310),available=budget(focus), freeze=short(focus.get("freeze"),100),
+                budget_record=clip(r["budget"],310),available=available, freeze=short(focus.get("freeze"),100),
                 last_authority=clip(r["authorization"],220), amendments=short(focus.get("amendments"),160),
                 target_amendment=r.get("target_amendment"), changed_count=len(changes),changed=changes[:6],
                 recorded_next=clip(r["next"],200),routes=schedule(focus,stopped),
-                instruction=("HOLD. Check changes, freeze or handoff." if stopped else
+                instruction=("HOLD. Check changes, review, reserve, freeze or handoff." if stopped else
                              "Reconcile live jobs, new instructions, time and spend before acting."))
 
 
@@ -239,3 +257,49 @@ def impact(root, paths):
              independent_in_scope=len(signed), claims=sorted(reached))
     return dict(meaning="Potential dependency cone only. Use paths or check to determine actual validity.",
                 files=response)
+
+
+def strengthen(root, tag, slot, request):
+    """Read-only. A packet freeze fixes inputs. A research freeze forbids exploration."""
+    route = routes.check_route(root, "packets")
+    ensure(route and route["tier"] == "campaign", "need signed campaign with packets")
+    report = brief(root, tag)
+    ensure(report["project"] == "IN_PROGRESS" and report["final_review"] == "COMPLETED"
+           and not report["instruction"].startswith("HOLD"), "need current, working, fully reviewed checkpoint")
+    review.verify(root, tag)
+    base = review.folder(root, tag)
+    inv = review.frozen(root, tag)
+    work = review.planned(base, inv)
+    replies = review.responses(root, base, work)
+    ensure(slot in replies, "unknown or carried slot")
+    reply, receipt = replies[slot]
+    ensure(reply["role"] == "critic" and all(x["outcome"] == "ACCEPTED" for x in reply["items"]),
+           "use an accepted critic slot without objections")
+    raw = review.ref(root, request).read_bytes()
+    order = json.loads(raw)
+    ensure(set(order) == {"mode","receipt","source","goal","next_reviewer","authorization",
+                          "unit","remaining","reserve","limit"}, "check the extension request fields")
+    ensure(order["mode"] == "review_then_strengthen" and order["receipt"] == receipt,
+           "bind the request to this exact accepted receipt")
+    ensure(order["source"] in {inv["units"][x["unit"]]["path"] for x in reply["items"]},
+           "select a source this critic checked")
+    ensure(order["goal"] in ("drop_assumption","improve_bound","shorter_proof","generalize"),
+           "select one extension goal")
+    for k in ("authorization","next_reviewer","unit"):
+        claims.require_text(order[k],k)
+    def distinct(name):
+        return " ".join(name.split()).casefold()
+    ensure(distinct(order["next_reviewer"]) != distinct(reply["reviewer"]),
+           "the extension author cannot review their own extension")
+    for k in ("remaining","reserve","limit"):
+        v = order[k]
+        ensure(type(v) in (int,float) and math.isfinite(v) and v >= 0, "use finite budget amounts")
+    limit = order["limit"]
+    ensure(0 < limit <= order["remaining"] - order["reserve"], "protect the reserve")
+    b = report["available"]
+    if b is not None:
+        ensure(order["unit"] == b["unit"] and limit <= b["research"], "outside recorded focus budget")
+    return dict(state="PROPOSAL_ONLY", round=tag, checkpoint=report["checkpoint"], slot=slot,
+                author=reply["reviewer"], request_sha256=journal.digest(raw), **order,
+                instruction="Confirm live authority, deadline and uncommitted funds. Save new work separately. "
+                            "Require independent review in a fresh round. No change to the receipt or claim.")

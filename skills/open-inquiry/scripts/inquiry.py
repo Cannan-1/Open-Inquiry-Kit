@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Open Inquiry Kit 3.2. Local files only. One writer. No remote actions."""
+"""Open Inquiry Kit 3.3. Local files only. One writer. No remote actions."""
 import argparse
 import json
 from pathlib import Path
@@ -25,11 +25,15 @@ def dispatch(a):
             return routes.sign_route(root, a.approval, journal.replace, journal.canonical)
     if a.cmd in ("brief","status"):
         return continuity.brief(root,tag,a.cmd=="status")
+    if a.cmd in ("memory","connections","obstacles","strategy"):
+        return continuity.brief(root,tag,view=a.cmd)
     if a.cmd=="impact":
         return continuity.impact(root,a.paths)
     if a.cmd=="freeze":
         return review.freeze(root,tag)
     if a.cmd=="audit":
+        if a.mode=="strengthen":
+            return continuity.strengthen(root,tag,a.slot,a.request)
         if a.mode=="carry":
             return review.carry(root,tag,a.source,a.approval)
         if a.mode=="plan":
@@ -63,9 +67,16 @@ def main():
         "approval",help="separate project-relative JSON approval signed by the user")
     ops.add_parser("brief",help="recorded state, changes, focus and next decisions")
     ops.add_parser("status",help="separate project, research, audit and handoff states")
+    ops.add_parser("memory",help="selected results, gaps, evidence paths and recheck flags")
+    ops.add_parser("connections",help="compare offers with route needs, including scope differences")
+    ops.add_parser("obstacles",help="group matching needs from distinct routes")
+    ops.add_parser("strategy",help="review local progress, threshold tests and possible bridges")
     ops.add_parser("impact",help="potential dependency cone before edits").add_argument("paths",nargs="+")
     ops.add_parser("freeze",help="snapshot the files declared in inquiry/scope.json")
     audit=ops.add_parser("audit").add_subparsers(required=True,dest="mode")
+    follow=audit.add_parser("strengthen",help="preview a separate, bounded extension after independent review")
+    follow.add_argument("slot",help="accepted critic slot")
+    follow.add_argument("--request",required=True,help="project-relative follow-up request JSON")
     carry=audit.add_parser("carry",help="preview or approve a partial carry from a fully returned round")
     carry.add_argument("source",help="previous round name")
     carry.add_argument("--approval",help="fresh JSON decision")

@@ -1,6 +1,6 @@
-# Open Inquiry Kit 3.2.0 — Operations & Upgrade Guide
+# Open Inquiry Kit 3.3.0 — Operations & Upgrade Guide
 
-27 December 2026 · [Technical Principles](ARCHITECTURE.md) · [中文长任务手册](guide/长任务与复核.md) · [Validation](VALIDATION.md) · [Changelog](CHANGELOG.md)
+28 December 2026 · [Technical Principles](ARCHITECTURE.md) · [中文长任务手册](guide/长任务与复核.md) · [Validation](VALIDATION.md) · [Changelog](CHANGELOG.md)
 
 This reference collects the practical CLI commands for scale routing, multi-session continuation, upgrading existing workspaces, dual-track claim checks, and opt-in campaign audits.
 
@@ -32,6 +32,35 @@ python3 .agents/skills/open-inquiry/scripts/inquiry.py brief
 ```
 
 `brief` reports the last verified gap, live workspace changes, signed route, and remaining budget without mutating files. Repeated checkpoints on the same `active_target` with shifting obstacles trigger a focus-drift warning. Under a `campaign` route, an optional [focus note](skills/open-inquiry/assets/focus.template.json) tracks curated results and marks candidate branches `FITS` or `HOLD` against net research budget. See [continuity](skills/open-inquiry/references/continuity.md).
+
+---
+
+## Selecting Results & Revisiting Paused Routes
+
+Both tiers use the same checkpoint draft. A 3.2 project can resume immediately. Keep the signed route, evidence and journal objects together. Use the 3.3 writer once you start adding selections. An older writer would drop fields it does not understand.
+
+```bash
+python3 .agents/skills/open-inquiry/scripts/inquiry.py memory
+python3 .agents/skills/open-inquiry/scripts/inquiry.py obstacles
+python3 .agents/skills/open-inquiry/scripts/inquiry.py connections
+python3 .agents/skills/open-inquiry/scripts/inquiry.py strategy
+```
+
+At the first meaningful change, add a small `memory_delta` to the [draft](skills/open-inquiry/assets/draft.template.json). Here is one unkeyed result. Add its actual source to `evidence` before saving. Omit `memory_delta` on ordinary saves and keep listing active sources. A signed route and its receipt are included automatically.
+
+```json
+{
+  "memory_delta": [{
+    "kind": "offer", "id": "series", "route": "sum", "main": true,
+    "text": "The weighted series converges absolutely.",
+    "premises": "S(R) is nonnegative and at most C R^(4/3) uniformly for positive integers R.",
+    "basis": "conditional", "effect": "Only the uniform bound remains to prove.",
+    "sources": ["inquiry/series.md"]
+  }]
+}
+```
+
+To connect routes, adapt the [two-use example](skills/open-inquiry/assets/memory.example.json). Capture the first two needs at one checkpoint. Add the offer and progress event at a later save. `connections` flags the paused sum, and `strategy` reports the strict threshold crossing. Check the proof in each application. Scope or evidence changes require a fresh selection. See [Memory](skills/open-inquiry/references/memory.md) and [Strategy](skills/open-inquiry/references/strategy.md).
 
 ---
 
@@ -76,3 +105,13 @@ Polishing wording in `deliverables/note.md` touches only the presentation track 
 When enabled under a user-signed `campaign` route:
 - **Schema 3 proof routes ([routes.md](skills/open-inquiry/references/routes.md))**: Preview migration on a copy with `claims.py convert`. Direct consumers always recheck a changed proof; a single-path consumer that names all parent `exports` in `consumes` and verifies verbatim excerpts (`quote` + `why`) halts further downstream invalidation when its own external contract holds steady. See the [two-proof example](skills/open-inquiry/assets/paths.example.json).
 - **Frozen multi-role packets ([review.md](skills/open-inquiry/references/review.md))**: Inventory proofs, appendices, constants, and exports in [`inquiry/scope.json`](skills/open-inquiry/assets/scope.template.json), check two-way coverage (`inquiry.py audit coverage --inventory`), freeze a named round (`inquiry.py --round r1 freeze`), allocate isolated packets (`audit plan --agents 3`), submit receipts, adjudicate objections without self-approval (`audit reconcile`), and export verified deliverables (`release verify` / `release pack`).
+
+## After the Independent Verdict
+
+For authorized follow-up research, leave the accepted critic receipt untouched. Prepare a separate request using the [review example](skills/open-inquiry/references/review.md) and the digest from `audit submit`. This requires a signed campaign with packets, a current checkpoint, a verified round and net budget.
+
+```bash
+python3 .agents/skills/open-inquiry/scripts/inquiry.py --round r1 audit strengthen critic-1 --request inquiry/extension.json
+```
+
+The preview cannot launch a task or amend a receipt. Recheck the current mandate, stop conditions and shared budget. Keep new work outside the frozen inventory. Assign a different reviewer in a fresh round. A review-only task ends at the verdict.
