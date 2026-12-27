@@ -6,6 +6,48 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ---
 
+## [3.2.0] - 2026-12-27
+
+### Added
+
+- **Pre-Work Scale Dispatch & User Sign-Off (`inquiry.py route` & `references/dispatch.md`)**:
+  - Added a mandatory pre-work pause-and-ask gate resolving whether a new research project runs in **`compact` mode** (single-session / medium-scale default: problem card + checkpoint journal + optional Schema 2 DAG, blocking heavy ceremony in code) or **`campaign` mode** (long-horizon / multi-reviewer work enabling user-selected `focus`, `schema3`, and/or `packets`).
+  - `inquiry.py route propose / sign / status` binds `problem-card.md`'s SHA-256 and a separate user-signed approval receipt into `inquiry/route.json`, rejecting automated or placeholder signers (`agent`, `assistant`, `auto`, `self`, `pending`, model names) and invalidating automatically if `problem-card.md` is silently altered.
+- **Bilingual Technical Principles Whitepapers (`ARCHITECTURE.md` & `ARCHITECTURE.zh-CN.md`)**:
+  - Added comprehensive English and Chinese architectural whitepapers covering the closed-loop scientific research methodology, system design philosophy (author sovereignty, scale dispatch, lazy token mounting, two-layer **dual-track hashing**, and orthogonal state decoupling, illustrated with multi-layer Mermaid flowcharts and state machines), and zero-dependency Python 3.10+ implementation internals.
+- **Mainline Selection & Precedent Reduction (`references/mainline.md` & `references/novelty.md`)**:
+  - Added structured editorial tests for choosing a paper's central question (alternative openings, the deletion test, and stale-claim sweeps across omitted detours) and stress-testing novelty by attempting a direct derivation from the strongest nearby precedent after aligning notation and limits.
+- **Anti-Drift Resume Digest (`continuity.py` / `inquiry.py brief`)**:
+  - Read-only session digest separating project, scientific target, audit, final-review, and delivery states; warns when `active_target` stagnates across $\ge 3$ checkpoints while obstacles shift, and schedules candidate routes (`FITS` / `HOLD` and optional expected information value per unit cost) against net research budget.
+- **Opt-In Claim Schema 3 & Contract-Bounded Propagation (`routes.py`)**:
+  - Supports multiple alternative proof paths per claim, sub-file `<!-- oik:unit -->` block hashing (`shared` context vs. local `units`), six descriptive graph relations, explicit review change classes, and contract-bounded propagation halting cascades at single-path verified consumers with byte-checked `quote` excerpts and `why` reasoning.
+- **Opt-In Frozen Two-Way Coverage Audit & Role-Isolated Packets (`review.py`)**:
+  - Cross-checks independent file inventories (`inquiry/scope.json`) against `claims.json` in both directions (`unmapped`, `linked_without_independent_basis`, `outside_review`), freezes content-addressed snapshots, partitions load-balanced `builder` / `critic` / leak-free `rebuild` (`blind_inputs`) / `recompute` packets across `--agents N`, enforces non-self objection adjudication, supports single-hop `carry`, and packs verified exports (`release verify` / `release pack`).
+- **Expanded Regression Suites (`validation/test_v32.py` & `validation/test_guard.py`)**:
+  - Added 20 process-level workflow and dispatch-routing tests, 14 propagation-boundary and Schema 2 lazy-import tests, and the Chinese long-task operations guide (`guide/长任务与复核.md`).
+
+### Changed
+
+- **Token-Efficient Modular Writing & Positioning Specs**:
+  - Calibrated `SKILL.md` (~730 tokens) and on-demand leaf specifications (`writing.md`, `Positioning.md`, `Letter.md`, `delivery.md`) to combine strict module roles, 7 anti-defensive prose rules, and mandatory P3/P5 vector route/tier mind-maps + tables with lean mounted token overhead and editorial autonomy.
+- **Hardened Review Guard**:
+  - `review.py` now enforces `require_review_state()`, blocking `freeze` / `audit` / `release` if a previously checkpointed `inquiry/claims.json` is missing from the live workspace.
+- **Updated FQH Showcase to the 2026-12-27 author edition**: `final-letter/` now ships the retitled Letter "Range of the q^6 Coefficient of the Guiding-Center Structure Factor in the Laughlin Phase" (6-page `main.pdf`) together with the expanded 50-page Supplemental Material (`supplement.pdf`), compiled PDFs only; SM page-count wording synced across README / VALIDATION / showcase.
+
+## [3.1.0] - 2026-12-23
+
+### Added
+
+- **Backward Estimation & Partial-Argument Stitching**: Trace hard hypotheses forward to downstream call sites, test whether restricted estimates close the application, combine complementary partial routes, and derive unseen-case predictions before inspection.
+- **Journal Schema 4 Target Anchoring**: Separate immutable `target` (`target_anchor`) from the live working lemma `active_target`, requiring inline-archived `--amend-target` notes for any author-approved goal change.
+- **Claim Schema 2 & Dual-Track Presentation Hashing**: Verify premise inheritance, conditional premise discharge (`uses.via`), refutation reliance (`negated`), digest-bound `INDEPENDENT` review receipts, and dual-track separation between scientific `evidence` and manuscript `presentation` (`ack-presentation` / `check --delivery`), backed by [`examples/conditional-claim.json`](examples/conditional-claim.json) and 11 contract tests in [`validation/test_v31.py`](validation/test_v31.py).
+
+### Changed
+
+- Streamlined core research references (`discovery.md`, `persistence.md`, `deepening.md`, `theory.md`, `tests.md`) and refreshed both 4-page PDF User Guides (`guide/USER_GUIDE.pdf`, `guide/开放问题研究使用指南.pdf`).
+
+See [RELEASE.md](RELEASE.md) before upgrading a live project.
+
 ## [3.0.0] - 2026-12-21
 
 A major architectural release that turns `$open-inquiry` into an end-to-end iterative research, verification, positioning, and publication workflow—expanding beyond theoretical physics into general analytical derivations, algorithm construction, small-scale empirical studies, standalone manuscript revisions, and post-audit literature positioning dossiers.
@@ -29,7 +71,7 @@ A major architectural release that turns `$open-inquiry` into an end-to-end iter
   - **Option B — Journal / arXiv LaTeX & Letter Profile**: Upgraded `profiles/Letter.md` with Page-1 entry discipline, visible section navigation, column-width figure QA, citation-role auditing, independently readable Supplemental Material with a Claim-to-Proof Index, and clean isolated build checks.
   - **Option C — Literature Positioning, Precedent & Novelty Dossier PDF**: Added `profiles/Positioning.md` for post-audit deep positioning (standalone or paired with A/B), including a 3-gate adversarial novelty stress-test, 7 dossier modules (P1–P7), visual SVG mind-maps + structured tables for **P3** (Prior-Art Landscape & Exact Stopping Lines) and **P5** (4-tier Precedent-vs-New Contribution Ledger), pain-point resolution mapping, tough referee Q&A, and a Primary Source Ledger.
 - **Updated FQH Showcase (`showcase/fqh-letter/final-letter/`)**:
-  - Replaced the earlier v2.1.1 draft and unpolished 55-page AI SM with the **author-rewritten revised edition (2026-12-21)**—including **both** the 6-page main Letter (`main.pdf`) and the 31-page Supplemental Material (`supplement.pdf`) as compiled PDFs, adding the Gaussian-screened Coulomb potential exclusion and full author responsibility across both manuscripts. The author's self-written revised LaTeX sources are not redistributed; only the compiled PDFs and the Stage 1 autonomous-baseline PDFs are bundled.
+  - Replaced the earlier v2.1.1 draft and unpolished 55-page AI SM with the **author-rewritten revised edition (2026-12-21)**—including **both** the 6-page main Letter (`main.pdf`) and the 50-page Supplemental Material (`supplement.pdf`) as compiled PDFs, adding the Gaussian-screened Coulomb potential exclusion and full author responsibility across both manuscripts. The author's self-written revised LaTeX sources are not redistributed; only the compiled PDFs and the Stage 1 autonomous-baseline PDFs are bundled.
   - Clearly labeled `showcase/fqh-letter/baseline-autonomous/` as the historical autonomous baseline produced with **Open Inquiry Kit v2.1.1**.
 - **Guides, Localization & Automated Tests**:
   - Added `--lang zh` to `install.py` and bundled `assets/problem-card.template.zh-CN.md`.
@@ -39,7 +81,7 @@ A major architectural release that turns `$open-inquiry` into an end-to-end iter
 ### Changed
 - Streamlined `skills/open-inquiry/SKILL.md` (77 → 46 lines) and rewrote core references (`scoping.md`, `theory.md`, `tests.md`, `audit.md`, `state.md`, `delivery.md`) into tighter, higher-signal instructions.
 - Added lightweight standalone entry paths for manuscript revision and Option C literature positioning without requiring project journal initialization.
-- Corrected symbol collisions and pagination in the self-written FQH PDFs: screening length unified to $\xi_{\rm sc}$ in main Eq. (11), contact-parent coefficient unified to $h_1 H_1$ in SM Table S1 / Theorem S14.1, and SM references repaginated (31 pp.) so [1] Haldane (1983) is no longer an orphan line.
+- Corrected symbol collisions and pagination in the self-written FQH PDFs: screening length unified to $\xi_{\rm sc}$ in main Eq. (11), contact-parent coefficient unified to $h_1 H_1$ in SM Table S1 / Theorem S14.1, and SM references repaginated (50 pp.) so [1] Haldane (1983) is no longer an orphan line.
 - Cleaned `validation/transfer/interruption/pre-reader/`: its `SHA256SUMS` now lists only the five redistributed report-subset files, and `figure.py` / `README.md` reference the preserved evidence one level up in `validation/transfer/` (byte-identical inputs), removing stale manifest entries for files never shipped in this directory.
 - Upgraded `tests.md` to separate **Explore**, **Discriminate**, and **Confirm** modes and clarified universal vs. existential refutation criteria.
 - Connected `audit.md` directly to adversarial novelty and priority stress-testing (`profiles/Positioning.md`).

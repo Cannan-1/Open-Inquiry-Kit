@@ -1,24 +1,13 @@
-# State the claim and check its reach
+# Specify the inference
 
-Use when translating a question, importing a result, changing representation or moving from an observation to a broader claim.
+State P and its logical negation. Distinguish instance-dependent constants from uniform ones. Fix the object class, conventions, endpoints, limit order and equality cases. Verify admissibility before using a witness. A sequence can establish a sharp supremum without attaining it. A characterization needs both directions.
 
-## Specify the decision
+For data, specify the target population, unit, assignment, observation window, comparator and estimand. Identify how selection, missingness or measurement could reverse the conclusion. Separate an actual unknown outcome from a statement about all compatible completions.
 
-- Write a sentence whose truth would answer the question. State its negation in the same terms. Separate constants that can depend on an instance from those that must work uniformly. Specify limit order and equality conventions where relevant.
-- For an empirical inquiry identify the unit, population, comparison, observation window, outcome and estimand. Distinguish what was recorded from what the decision concerns. Make the link to the latter explicit or leave it open. Ask which changes in assignment, measurement or missingness could reverse an inference.
-- Check membership of a proposed witness in the full class before using it. A successful instance proves existence in that class. A sequence approaching a bound supports attainment only if an admissible limiting object exists and preserves both hypotheses and the target value. Proving a sharp supremum can require less.
-- If the task asks for a characterization, check necessity and sufficiency. For a numerical answer check units, endpoint behavior and the exact denominator. Separate an unknown fact about one instance from a provable statement about all instances consistent with the evidence.
+**Importing a result.** Read the primary statement and relevant proof. Record version, locator and the map from each assumption to local evidence, including dependence of constants. Recheck normalizations, resource models and regularity after translating. An inaccessible source is a lead. A self-contained proof can establish the result independently. Priority needs separate evidence.
 
-## Import a result with its conditions
+**Changing representation.** Derive the map and check the return direction on an awkward case. If information is lost, state the implication that survives. When proposed mechanisms agree, vary an input at fixed totals or choose a matched counterfactual.
 
-Inspect the primary statement and the relevant argument. Record version and locator, source hypotheses, corresponding local facts, bridge proof and any dependence of constants. A change of normalization, resource model, sampling scheme or domain may break the transfer. An unread source is a lead. A missing bridge leaves the claim OPEN. If an added assumption completes the proof, state that conditional proposition separately.
+**Perturbations and limits.** Expand the full observable including normalization, boundaries and moving inputs. Track the remainder in the regime where it is used. Before exchanging limits, derivatives, sums or optimization, prove the required control. Check domains or matrix elements for unbounded operators.
 
-Search by the relation or construction as well as domain terms when authorized. Use verified work for transferable tools and for priority. A self-contained proof can settle the internal question. Novelty needs its own evidence.
-
-## Choose a revealing probe
-
-When two accounts agree, find the smallest setting in which their predictions differ. Vary ordering at fixed totals, compare groups inside matched strata, change an input distribution or compare a uniform resource cap with an average. In a perturbative argument expand the whole observable including normalization, boundary terms and moving inputs. Use a control with known behavior that could expose an error.
-
-For a change of representation, derive the map and state which direction is valid. Check whether every transformed solution corresponds to an admissible original object. If information is lost, characterize what survives. A useful one-sided implication deserves its own statement.
-
-Keep the exact claim, the source map if used, the decisive derivation and the first missing condition in the research files. Use [discovery](discovery.md) for new ideas, [tests](tests.md) for the strength of a check and [persistence](persistence.md) for an obstacle.
+Put the decisive derivation and first missing condition in the evidence. If an extra assumption closes a route, keep its conditional result separate and [work backwards](persistence.md) to the original claim.

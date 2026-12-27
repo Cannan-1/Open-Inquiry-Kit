@@ -1,17 +1,11 @@
-# Turn a broad lead into a useful question
+# Choose a question
 
-Use for an observation, a paper lead, an unexpected result or an open-ended mandate. If the author has already selected a precise question, keep that question. A self-contained problem needs no external context to establish its internal answer.
+Respect an already specified problem. For an open mandate ask which inference, prediction or decision matters to the reader and what the strongest known fact leaves undecided.
 
-## Find a gap worth closing
+**Find a problem.** Look for a failed extrapolation, a residual with structure, two definitions treated as interchangeable, or an unexplained agreement between methods. For the serious candidates identify the exact question, what either answer would change, the first feasible derivation and the value of partial progress. Prefer a central difficulty you can actually engage. Try a small [probe](discovery.md) within scope.
 
-Ask what the intended reader is trying to predict, explain, construct or decide. Identify the strongest fact already available and the single inference the reader is tempted to make from it. Look for a place where that inference could fail or where a simpler description might explain several facts.
+**Build a theory.** Put the observations in common variables, matching conventions and limits. Find a candidate relation and a case on which an alternative disagrees. Derive a new prediction before consulting that case. Keep observations, conjectures and deductions distinct.
 
-When sources matter and search is permitted, trace the lead to the primary version, corrections and direct follow-ups. Search for equivalent formulations as well as familiar names. Read the actual definitions, hypotheses, evidence and scope. Date and bound any claim about what the search did not find. Protect unpublished material. An inaccessible text remains a lead.
+When literature matters and search is allowed, consult primary texts, corrections, equivalent formulations and direct follow-ups. Match definitions, hypotheses and results. Date and bound negative search claims. Keep unpublished material private.
 
-Possible openings include a missing bridge from special cases to a class, two definitions assumed interchangeable, a systematic residual, a necessary condition with no known construction, or a conclusion that might depend on an unmeasured variable. Look for a positive explanation as seriously as a failure. Use [discovery](discovery.md) for a small worked probe within the permitted scoping budget.
-
-## Choose or recommend
-
-When several questions are viable, compare the consequential alternatives briefly. For each give the decision it would change, the precise object and conditions, a promising first move, and what could be learned even if the full question stays open. Prefer a question whose answers would change someone's understanding and whose central difficulty can actually be engaged. A cheap question may be incidental.
-
-If the user has delegated selection, choose the best supported direction and start within scope. When the user wants options only, give the recommendation and a [draft card](../assets/problem-card.template.md). Ask for a decision only if unresolved choices would change the purpose, hard conditions, access or resources. Continue independent authorized work in the meantime.
+If selection is delegated, choose and proceed. For options only, recommend a direction with a [draft card](../assets/problem-card.template.md). Refer only consequential choices of purpose, authority or resources to the author.

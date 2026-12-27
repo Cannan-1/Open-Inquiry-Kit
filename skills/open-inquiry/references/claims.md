@@ -1,21 +1,32 @@
-# Track interdependent results
+# Track dependent claims
 
-Use `inquiry/claims.json` for multiple results whose dependencies could change the answer. For a single uncomplicated claim the draft fields suffice. Start from [the template](../assets/claims.template.json). Keep detailed proofs and measurements in separate files. Choose the original question as `target`. Summarize other claims separately.
+Use the journal alone for a simple claim. Under a [compact or campaign route](dispatch.md), use [schema 2](../assets/claims.template.json) in `inquiry/claims.json` for interdependent results or independent review. Use [schema 3](routes.md) only when authorized under a user-signed `campaign` route for alternative proofs or contract-bounded local rechecks. Neither graph requires focus or scope files. Preserve existing formats unless migration is requested. Use one writer, separate proof files and canonical relative paths with forward slashes.
 
-- Each node has a stable id, exact statement, assumptions, status, audit, `depends_on` and `evidence`. Use arrays of strings for the assumptions, dependency ids and project-relative evidence files. Use forward slashes in paths. Only include logically necessary facts. Document the precise direction of each implication in the proof, especially when using the negation of a refuted claim.
-- For `OPEN` include `gap`. For `CONDITIONAL` include `extra` and a closed proof with every added assumption identified. Keep the original unconditional question as its own node. `SUPERSEDED` needs a live replacement id or a chain to one. Preserve the old evidence.
-- Every settled or empirical node requires evidence. Deductions cannot depend on empirical or unclosed nodes. A conditional node may use other conditional results when their assumptions are carried through. Keep a descriptive observation separate from a hypothesis about a population.
+**Goal.** Keep `target` fixed on the author's original proposition. Optional `active_target` names a live subproblem. Its verdict never replaces the project's. Keep the original id, statement, assumptions and draft problem stable. See [state](state.md) for an authorized change.
 
-From the project root, with the default installation, run the following commands (replace ids with your own).
+**Nodes.** Supply id, exact statement, assumptions, status, audit, depends_on and evidence as in the template. Settled nodes require evidence. Include `gap` for OPEN, a single named `extra` premise for CONDITIONAL, and `replacement` for SUPERSEDED. A conditional proof is separate from the original question. Preserve earlier evidence.
 
-```bash
-python3 .agents/skills/open-inquiry/scripts/claims.py affected L1
-python3 .agents/skills/open-inquiry/scripts/claims.py ack L1 Q
-python3 .agents/skills/open-inquiry/scripts/claims.py check
+**Using a lemma.** For a settled claim, carry each dependency's assumptions and conditional extra forward verbatim, or discharge them explicitly. Use short stable names defined in the proof. If L requires H and A proves H, give Q these fields.
+
+```json
+{
+  "depends_on": ["L", "A"],
+  "uses": {"L": {"via": {"H": "A"}}}
+}
 ```
 
-Use `affected` before changing a lemma. Review listed dependents, including captions and summary text. Fix the evidence and status first. After actual verification, `ack` stores a fingerprint of each named claim and its transitive inputs in dependency order. It edits only the graph, never promotes a verdict or marks an audit independent. One writer owns the graph. Avoid editing it while recording a review.
+A must have status PROVED, statement `H` and hypotheses already held by Q. Derive a separate intermediate lemma for more complex transfers. For a refuted dependency R use `"uses": {"R": {"negated": true}}` and prove the inference from its negation. Combine `negated` and `via` when needed. No deduction may rely on an empirical finding or open step. Check implication direction and actual mathematical meaning by hand.
 
-`check` detects stale fingerprints, missing references, cycles and unsupported dependency statuses. A change in a reviewed input requires a fresh examination of affected conclusions. Reopen unsupported nodes as `OPEN`, provide a gap, reset audit to `PENDING` or `DISPUTED` and remove their stale `basis`. A new OPEN node with pending review needs no fingerprint. Use separate evidence files to limit unnecessary rechecks. An evidence file containing the graph or derived fingerprints would create a feedback loop.
+**Review.** Run commands from the project root, using the installed script path.
 
-When the graph exists, `journal.py save` checks the live graph, requires the draft's status and audit to match its target, and includes the graph and its evidence automatically. Review the proof against the declared dependencies and check the direction of each implication.
+```bash
+python .agents/skills/open-inquiry/scripts/claims.py affected L
+python .agents/skills/open-inquiry/scripts/claims.py ack L A Q
+python .agents/skills/open-inquiry/scripts/claims.py check
+```
+
+For a pre-edit estimate run `inquiry.py impact inquiry/proof.md`. Review listed dependents. Acknowledge verified inputs in dependency order. Reopen unsupported claims with a gap, reset audit and remove their old basis and review link. Preserve the historical review file. For INDEPENDENT, obtain `basis Q` from the script, then link `review` to a separate JSON receipt for that precise version. Require `claim`, `basis`, `reviewer`, `exposure`, `finding` and `outcome` equal to `ACCEPTED`. Record the actual review receipt accurately.
+
+**Prose.** List separately editable outputs under top-level `presentation`. Keep the actual proof or data in node evidence. If the manuscript is the only proof, retain it as evidence until the proof is preserved separately. After checking captions, numbers and scope run `ack-presentation` then `check --delivery`. Text edits require a new presentation check. Scientific edits propagate to dependent claims and presentation. Save archives both.
+
+**Upgrade.** Existing versionless snapshots remain readable. Run `check --strict` to locate unmatched assumptions. To migrate, add `"schema": 2`, reconcile premises, obtain any necessary receipts and review before acknowledging affected claims. Never bulk-ack unseen revisions.

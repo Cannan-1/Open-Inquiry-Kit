@@ -2,6 +2,7 @@
 """Exercise journal interruption, authorization-rollback protection, v2 features, and installer safety."""
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -191,10 +192,13 @@ def test_journal_recovery_and_authorization_rollback_guard():
 
 def test_archived_v1_journals_backward_compatible():
     for rel in ("validation/transfer", "validation/onboarding", "validation/onboarding-retest"):
-        target = REPO_ROOT / rel
-        if (target / ".research-journal").is_dir():
-            out = run_cli([sys.executable, str(SCRIPT), "--root", str(target)], "verify").stdout
-            assert out.strip(), f"empty verify output for {rel}"
+        source = REPO_ROOT / rel
+        if (source / ".research-journal").is_dir():
+            with TemporaryDirectory() as directory:
+                target = Path(directory) / "archive"
+                shutil.copytree(source, target)
+                out = run_cli([sys.executable, str(SCRIPT), "--root", str(target)], "verify").stdout
+                assert out.strip(), f"empty verify output for {rel}"
 
 
 def test_installer():

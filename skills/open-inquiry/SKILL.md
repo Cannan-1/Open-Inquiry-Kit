@@ -1,46 +1,29 @@
 ---
 name: open-inquiry
-description: Investigate open questions, construct or refute claims, distinguish mechanisms, rescue stalled derivations, resume checkpointed research, or turn vetted results into a readable paper or report. Use for analytical and small empirical inquiries, proof audits, and evidence-preserving revisions of abstracts, introductions, discussions and conclusions. Follow explicit research, writing-only, or review-only scope.
+description: Investigate open questions, construct or challenge a theory, prove or refute a claim, resume long research, organize independent review, select a paper's main argument, test novelty or edit a manuscript. Respect status-only, review-only and writing-only requests.
 ---
 
 # Open Inquiry
 
-Keep the author's question visible. Choose methods freely inside the agreed constraints. Spend effort on what could change the answer. A failed approach changes the standing of that approach. A verdict concerns the quantified claim.
+Keep the author's question and hard constraints fixed. Match their language. Choose methods freely within scope and load only the instructions needed for the current step.
 
-## Enter at the requested stage
+## Scope & Pre-Work Dispatch
 
-- **Edit, review, or position supplied material only.** Respect that limit. For writing or revision use [writing](references/writing.md) and [delivery](references/delivery.md) (plus [Letter profile](profiles/Letter.md) for journal/LaTeX editions). For scientific review use [audit](references/audit.md). For a standalone literature-positioning and novelty dossier after priority review use [Positioning profile](profiles/Positioning.md). Preserve unresolved issues. A one-off revision or positioning review needs no new study, project setup, or journal.
-- **Continue an inquiry.** If a journal exists or continuation is requested, use [state](references/state.md) before resuming. Reconcile amendments, working files, live jobs, spent resources and delivery reserve. Suspend old authority on recovery hold. A request to inspect progress alone does not authorize new work.
-- **Scope.** For a broad lead use [scoping](references/scoping.md). Obtain the author's decision on genuinely open choices of purpose, hard conditions or resources. Honor decisions already supplied.
-- **Start.** When the user has supplied a clear mandate, use it directly. Record the original wording, quantified target or empirical decision, success and failure criteria, limits, resources and delivery in the project card. Use [card](assets/problem-card.template.md) as needed. Save the first checkpoint before substantial work. Follow applicable project rules.
+- **Review, edit or positioning.** Use [audit](references/audit.md), [writing](references/writing.md) or [positioning](profiles/Positioning.md). Standalone requests need no journal or route.
+- **Explore options.** Use [scoping](references/scoping.md) or [discovery](references/discovery.md). Stop at recommendations when asked for options.
+- **Status or resume.** Run `python .agents/skills/open-inquiry/scripts/inquiry.py route status` and `inquiry.py brief`. Check [state](references/state.md), changes, jobs, authority, spend and reserve. Status alone permits inspection only.
+- **Start research.** Record target, quantifiers, constraints, success criteria, authority, budget and delivery in the [problem card](assets/problem-card.template.md). If `inquiry/route.json` is unsigned, **pause before substantial work and ask the user** to choose and sign [dispatch](references/dispatch.md) tier `compact` (中小课题轻量模式: card + journal + optional [schema 2](references/claims.md); heavy modules off) or `campaign` (长时间攻坚分包模式: user-selected `focus.json`, [schema 3](references/routes.md) or [review packets](references/review.md)). Never self-sign `signed_by`.
 
-## Research loop
+## Investigate
 
-1. **Define the actual uncertainty.** Use [theory](references/theory.md) for quantifiers, source hypotheses and limits. Write what would settle the question in either direction. Maintain a distinction between the original claim, easier lemmas and strengthened variants.
-2. **Generate a useful idea.** If the existing route is productive, pursue it. If a mechanism, construction or informative test is missing, use [discovery](references/discovery.md). Allow a bounded search with no preferred answer. Carry a promising idea through its first meaningful derivation or observation.
-3. **Commit in proportion to the stakes.** Before a major fork or costly run, give the competing predictions, what each outcome changes and the smallest adequate check. A lengthy proof can be the best investment. See [tests](references/tests.md) for exploration, discrimination and confirmation. Routine algebra needs no form.
-4. **When blocked, change the reasoning.** Use [persistence](references/persistence.md) before closing an unresolved question or repeating comparable trials. Diagnose the first failed implication. Find a different route to the same target, execute the best feasible attempt and record the resulting change. Retire a local method without retiring the question.
-5. **When successful, test the scientific meaning.** Check the weakest decisive step with [audit](references/audit.md). Preserve the result. Use [deepening](references/deepening.md) to decide if one further in-scope result could change a reader's inference. Obey a request to stop, freeze or deliver directly.
-6. **Keep a recoverable record.** Use [state](references/state.md) for consequential decisions, changed authorization, long jobs, milestones and handoffs. For interdependent claims use [claim tracking](references/claims.md). Preserve negative results and affected dependencies. Log the decision once, then reference it.
-7. **Deliver** via [delivery](references/delivery.md). Follow the modular workflow in [writing](references/writing.md) for manuscripts and reports, and match the requested publishing track: **Option A** ([pdf](references/pdf.md)) for local single-column Markdown PDFs, **Option B** ([Letter profile](profiles/Letter.md)) for journal Letter or LaTeX publication editions, and **Option C** ([Positioning profile](profiles/Positioning.md)) for a post-audit literature-positioning, precedent, and novelty dossier PDF (standalone or paired with A/B). Write the result directly; keep review labels, process notes and completion status in the project record. Deliver promptly at the reserve, an explicit stop, a genuine blocker, or completion of the agreed work.
+1. State what settles each direction. Check [hypotheses and limits](references/theory.md) and checkpoint initial authority.
+2. Before costly forks compare predictions, costs and consequences. Separate [exploration and confirmation](references/tests.md). Use [continuity](references/continuity.md) across sessions. Preserve failures.
+3. At a stall or before leaving a gap, use [persistence](references/persistence.md). Trace a hard lemma back from downstream uses and test structural alternatives against the original target.
+4. Audit decisive steps and checkpoint results. Check [deepening](references/deepening.md) and [paper focus](references/mainline.md) before extensions, [novelty](references/novelty.md) before priority claims.
+5. Stop exploration at a freeze, explicit stop or reserve. For authorized team audits use [review packets](references/review.md). [Deliver](references/delivery.md) via [A](references/pdf.md) (discussion PDF), [B](profiles/Letter.md) (journal LaTeX) or [C](profiles/Positioning.md) (literature dossier).
 
-## Meaning of a verdict
+## Verdict
 
-Use these labels in project records. Write the scientific result in the language of the paper.
+`PROVED` establishes P with its premises. `REFUTED` establishes its negation (one legal counterexample defeats universality; refuting existence excludes every witness). `CONDITIONAL` closes a separate result under a named extra assumption. `EMPIRICAL_SUPPORT` records a scoped observation with uncertainty. `OPEN` locates the remaining gap. `SUPERSEDED` names a replacement. Reopen unsupported claims unless a complete proof path survives.
 
-| Status | Meaning |
-|---|---|
-| `PROVED` | A complete argument for P with all hypotheses discharged. |
-| `REFUTED` | A complete argument for the logical negation of P. For a universal claim one admissible violation may suffice. For an existence claim exclude every admissible witness. |
-| `CONDITIONAL` | A closed argument under stated extra hypotheses. Give it a distinct scope. The original P stays OPEN unless independently settled. |
-| `EMPIRICAL_SUPPORT` | A scoped measured finding. State uncertainty and resolution. A corresponding general theorem still needs its own verdict. |
-| `OPEN` | The target remains unresolved, including any candidate with a missing step. Locate the first gap and the most informative remaining action. |
-| `SUPERSEDED` | An earlier formulation retained for history. Identify its replacement. |
-
-Record `audit` as `PENDING`, `SELF_CHECK`, `INDEPENDENT` or `DISPUTED`. Record `delivery` as `WORKING`, `DRAFT` or `DELIVERED`. For a live dispute about a necessary step, reopen affected claims unless another complete argument stands.
-
-## Boundaries
-
-Keep `problem-card.md`, working evidence in `inquiry/`, requested outputs in `deliverables/`, and the script-managed `.research-journal/` in the project. Save raw work separately from the reader's narrative. Default to the author's language for reporting.
-
-Never relax a hard constraint, spend a protected reserve on exploration, override a stop, send private material to an external service, overwrite user edits, publish, or make an irreversible commitment without authority. Resolve routine technical choices autonomously. When one step needs a decision, continue other authorized useful work. Parallel work, where permitted, uses frozen shared inputs, disjoint outputs and one accountable budget. Track actual exposure for independent checks.
+Separate research, review, completion and delivery. Keep internal labels out of prose. Respect privacy, authority and reserves; never publish, share, spend or act irreversibly beyond permission. Authorized parallel work shares frozen inputs and one budget, with disjoint outputs and one journal writer.

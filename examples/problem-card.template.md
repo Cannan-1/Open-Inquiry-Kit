@@ -16,6 +16,7 @@ Replace brackets with the mandate. Omit irrelevant lines. Existing user instruct
 
 ## Scope and resources
 
+- Workflow tier (user-signed via `inquiry.py route`) — [`compact` (default: single-session / lightweight) | `campaign` (long-horizon: `focus` / `schema3` / `packets`)]
 - [Permitted actions, environment, data and external search rules]
 - [Original cap, actual spend, audit and delivery reserve, deadline if any, decision owner]
 - [Core target and optional in-scope extensions. Default to the stated question. Specify an extension cap if desired.]

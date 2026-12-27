@@ -143,6 +143,16 @@ def read_record(journal, path):
         claims.check_status(record["status"], record["audit"], record["delivery"])
         if record["status"] == "OPEN" and record["delivery"] == "DELIVERED":
             claims.require_text(record.get("stop_reason"), "stop_reason")
+    if record.get("schema", 1) >= 4:
+        anchor = record["target_anchor"]
+        if record["graph_schema"] not in (0, 1, 2, 3) or bool(record["graph_schema"]) != bool(anchor):
+            raise ValueError("inconsistent target anchor")
+        if anchor:
+            claims.require_text(anchor["id"], "original target")
+            claims.require_text(anchor["statement"], "original statement")
+            if not isinstance(anchor["assumptions"], list):
+                raise ValueError("invalid original assumptions")
+            claims.require_text(record["active_target"], "active target")
     for item in record["evidence"]:
         key = item["sha256"]
         if not is_valid_hex64(key):
@@ -227,6 +237,13 @@ def index_bytes(record, key, skipped=()):
         evidence = "\n## Evidence\n\n" + "".join(
             format_evidence_line(item) for item in record["evidence"])
 
+    if record.get("schema", 1) >= 4:
+        if record.get("target_anchor"):
+            a = record["target_anchor"]
+            evidence = (f"\n## Original target {a['id']} (working on {record['active_target']})\n\n"
+                        + a["statement"] + "\n" + evidence)
+        if record.get("target_amendment"):
+            evidence += f"\nTarget amendment: {record['target_amendment']}\n"
     if skipped:
         damaged_lines = "".join(f"- {item['file']}: {item['error']}\n" for item in skipped)
         hold_note = (
@@ -284,6 +301,46 @@ def load_draft(root, draft_arg):
     return json.loads(draft_path.read_bytes())
 
 
+def previous_goal(journal, previous):
+    """Recover the original id, statement and hypotheses, including a 3.0 checkpoint."""
+    if not previous:
+        return None, 0
+    if previous.get("schema", 1) >= 4:
+        return previous["target_anchor"], previous["graph_schema"]
+    entry = next((x for x in previous["evidence"] if x["path"] == claims.GRAPH), None)
+    if entry is None:
+        return None, 0
+    if entry.get("stored") == "hash-only":
+        return None, -1
+    data = json.loads((journal / "objects" / entry["sha256"]).read_bytes())
+    original = claims.target_key(data)
+    node = next((n for n in data["claims"] if n["id"] == original), None)
+    if not node:
+        raise ValueError("no original target in archived graph")
+    return claims.anchor(node), claims.graph_version(data)
+
+
+def target_changed(journal, previous, node, data, problem):
+    if not previous:
+        return False
+    old, version = previous_goal(journal, previous)
+    if version and not node:
+        raise ValueError("previously recorded claims.json is missing, reconcile it before saving")
+    if version >= 2 and claims.graph_version(data) < version:
+        raise ValueError("cannot downgrade claim schema")
+    return (previous["problem"] != problem or version == -1
+            or (old is not None and old != claims.anchor(node)))
+
+
+def check_live_target(root, target, data):
+    with locked(root.resolve(strict=True), save=False) as journal:
+        previous, _, _, skipped = inspect_records(journal)
+        if skipped:
+            raise ValueError(PENDING_STATE)
+        if previous and target_changed(journal, previous, target, data, previous["problem"]):
+            raise ValueError("changed original target or unavailable legacy anchor. Reconcile before save.")
+
+
 def run(args):
     root = args.root.resolve(strict=True)
     if args.command == "status":
@@ -322,6 +379,9 @@ def run(args):
                 if record.get("schema", 1) >= 3:
                     print(f"audit: {record['audit']}")
                     print(f"delivery: {record['delivery']}")
+                if record.get("target_anchor"):
+                    print("original_target:", record["target_anchor"]["id"])
+                    print("active_target:", record["active_target"])
                 print(f"next: {record['next']}")
             return
 
@@ -379,15 +439,41 @@ def run(args):
                 claims.require_text(stop_reason, "stop_reason for an unresolved delivery")
             if not all(isinstance(p, str) for p in paths):
                 raise ValueError("evidence must contain project-relative filenames")
-            graph_files = {}
+            graph_files, graph_data, target_node = {}, None, None
             graph_path = root / claims.GRAPH
             if graph_path.exists():
-                target_node, graph_files = claims.snapshot(root)
+                target_node, graph_files, graph_data = claims.snapshot(root, delivery=delivery == "DELIVERED")
+                if claims.graph_version(graph_data) == 1:
+                    _, prior_schema = previous_goal(journal, record)
+                    if not prior_schema:
+                        raise ValueError("new claim graphs require schema 2 or 3")
                 if (target_node["status"], target_node["audit"]) != (draft["status"], audit):
                     raise ValueError("draft status and audit must match the target in claims.json")
-            elif record and any(x["path"] == claims.GRAPH for x in record["evidence"]):
-                raise ValueError("previously recorded claims.json is missing, reconcile it before saving")
-            paths = list(dict.fromkeys([*paths, *graph_files]))
+            if (graph_data is None or claims.graph_version(graph_data) == 1) and (
+                    audit == "INDEPENDENT" or (graph_data and any(
+                        n["audit"] == "INDEPENDENT" for n in graph_data["claims"]))):
+                raise ValueError("new independent review saves require a modern graph and receipt")
+            amendment = getattr(args, "amend_target", None)
+            changed = target_changed(journal, record, target_node, graph_data, draft["problem"])
+            if changed and not amendment:
+                raise ValueError("original target changed or legacy target unavailable. Use --amend-target FILE "
+                                 "only for an authorized revision, or restore the original goal.")
+            if amendment and not changed:
+                raise ValueError("no target amendment needed")
+            amended = {}
+            if amendment:
+                note = claims.bind_file(root, amendment, "target amendment", amended)
+                claims.require_text(note.read_text(encoding="utf-8-sig"), "target amendment")
+                if any(x["sha256"] == amended[amendment] for x in record["evidence"]):
+                    raise ValueError("supply a new target amendment with the author's decision")
+                if amendment in graph_files:
+                    raise ValueError("use a separate target amendment")
+            # Continuity and editing notes belong to the journal, outside scientific fingerprints.
+            for extra in ("inquiry/focus.json", "inquiry/scope.json"):
+                if (root / extra).is_file() and extra not in paths:
+                    paths.append(extra)
+            paths = list(dict.fromkeys([*paths, *graph_files, *amended]))
+            graph_files.update(amended)
             max_inline_bytes = int(args.max_inline_mb * 1024 * 1024)
             if max_inline_bytes < 0:
                 raise ValueError("--max-inline-mb must be non-negative")
@@ -404,7 +490,7 @@ def run(args):
                 obj, size = digest_file(source)
                 if rel in graph_files and obj != graph_files[rel]:
                     raise ValueError(f"claim evidence changed during save: {rel}")
-                if args.hash_only or size > max_inline_bytes:
+                if rel != amendment and (args.hash_only or size > max_inline_bytes):
                     evidence.append({
                         "path": relative.as_posix(),
                         "sha256": obj,
@@ -421,7 +507,12 @@ def run(args):
             record = {name: draft[name] for name in FIELDS}
             if stop_reason:
                 record["stop_reason"] = stop_reason
-            record.update(schema=3, audit=audit, delivery=delivery,
+            if amendment:
+                record["target_amendment"] = amendment
+            record.update(schema=4, audit=audit, delivery=delivery,
+                          target_anchor=claims.anchor(target_node) if target_node else None,
+                          active_target=graph_data.get("active_target", target_node["id"]) if target_node else None,
+                          graph_schema=claims.graph_version(graph_data) if graph_data else 0,
                           sequence=last + 1, parent_sha256=key, evidence=evidence,
                           utc=datetime.now(timezone.utc).isoformat(timespec="microseconds"))
             if skipped:
@@ -476,6 +567,8 @@ def main():
                       help="Archive full bytes up to this size in MiB; larger files are stored hash-only (default: 10).")
     save.add_argument("--hash-only", action="store_true",
                       help="Record evidence digests and sizes without copying file bytes into objects/.")
+    save.add_argument("--amend-target", metavar="FILE",
+                      help="Archive a new local note documenting an explicitly authorized target revision")
     save.add_argument("--confirm-recovery", action="store_true",
                       help="Acknowledge damaged newer checkpoint(s) after re-confirming live authorization, budget, and next step.")
     commands.add_parser("status", help="Show checkpoint and recovery status without failing on an uninitialized project.")
@@ -490,7 +583,7 @@ def main():
     )
     try:
         run(parser.parse_args())
-    except (OSError, ValueError, KeyError, TypeError, RecursionError) as error:
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError) as error:
         parser.exit(1, f"research journal: {error}\n")
 
 

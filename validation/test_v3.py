@@ -102,6 +102,9 @@ class Tests(unittest.TestCase):
         self.assertIn(PENDING, self.cli("verify", good=False))
         self.assertIn(PENDING, self.save(2, good=False))
         self.draft.update(authorization="fresh authorization with UPDATE.md", next="include corrected time units")
+        # The generic draft names a different problem. Recovery does not grant a change of goal.
+        self.assertIn("original target", self.save(2, recover=True, good=False))
+        self.draft["problem"] = read(rec / "000000002.json")["record"]["problem"]
         self.assertEqual(self.save(2, recover=True).split()[0], "4")
         self.assertEqual(self.cli("verify").split()[0], "4")
 

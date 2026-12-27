@@ -1,23 +1,12 @@
-# Check the argument at the step that matters
+# Reconstruct and challenge the decisive step
 
-Use this for a substantive proof, counterexample, numerical inference or disputed result. For a short revision, check the supplied evidence in place. For a research project, keep the record of review in `inquiry/` and the audit field of the checkpoint. Put any resulting correction where the reader needs it in the argument.
+Freeze the claim, premises and evidence version. Identify the implication whose failure changes the answer.
 
-## Reconstruct, then challenge
+1. Reconstruct from definitions and admissible inputs. For a blind check, give an authorized fresh reviewer these inputs before revealing the method, verdict or earlier notes. Record actual exposure and shared access.
+2. Compare with the argument. For every disputed assumption find its first use and the consequence needed there. Remove it and test whether a counterexample, a weaker lemma or a direct calculation survives. Look for a conclusion hidden in a definition or cited hypothesis.
+3. Choose the check that could overturn the result. Verify quantifiers, signs, endpoints, normalization, operator domains, uniformity and order of limits where they enter. Symmetry can allow a term without forcing it. Stationarity alone cannot establish optimality. In empirical work check selection, reuse, missingness and competing mechanisms against the [design](tests.md).
+4. Resolve objections by proof, calculation, counterexample or a precise change in scope. Reopen affected [claims](claims.md) when a necessary step fails. Trace corrections through captions and summaries. Continue via [persistence](persistence.md) only within the mandate.
 
-Freeze the exact claim, hypotheses, necessary inputs and candidate argument. Identify the step most likely to change the answer.
+A same-context reconstruction earns `SELF_CHECK`. Record `INDEPENDENT` only for a separate substantive review with the evidence version, reviewer, actual exposure, finding and resolution recorded. A prose cold read checks comprehension. For a review-only request give findings by consequence and exact location. Avoid initiating a new study.
 
-1. **Reconstruct from the inputs.** Start with the question, definitions, allowed objects and established facts. Try to reach the conclusion or a counterexample. For a genuinely blind reconstruction, give an authorized fresh reviewer those inputs before revealing the method, verdict or prior notes.
-2. **Inspect the candidate.** Give the reviewer the argument. Locate the first implication that could fail. Check the relevant boundary, exceptional case, sign, denominator, limit or sampling decision. For data analysis, check that the measured quantity answers the stated question.
-3. **Resolve each material objection.** Supply the missing implication, a corrected calculation, a counterexample or a more precise claim. Reopen any downstream claim that loses its support. Use [claim tracking](claims.md) when the dependencies are substantial.
-
-Within a single context, reconstruct the result from definitions and try to break the decisive step. Record `SELF_CHECK` internally. For a separate substantive review, record what the reviewer saw, the inputs and responses, any shared access and the outcome. Keep prior exposure distinct from independence. A cold reading of the prose tests comprehension.
-
-## Decide what the evidence establishes
-
-Use the verdicts in the main skill. A complete proof covers every necessary step. Refutation establishes the negation with the quantifiers in the right order. A complete argument under extra assumptions establishes a separate conditional claim. A gap in an argument keeps that target open. Give a scoped empirical result its own statement.
-
-If a necessary objection remains, return to [persistence](persistence.md). If an explanation changes, check the affected title, figures, abstract and concluding sentences. Give the reader the corrected argument. Supply a review report when the user asks for one.
-
-## Adversarial novelty and priority check
-
-Once the core scientific argument passes technical audit and the author wants a rigorous literature positioning or novelty check, stress-test priority before drafting any novelty claim: strip field jargon to search for cross-field equivalents, align the 3–6 closest primary precedents on matched conditions, and attack each novelty claim from a hostile referee perspective. To deliver the full genealogy, prior-art stopping lines, precedent-vs-new ledger, and referee Q&A as a standalone or companion PDF, load [Positioning profile](../profiles/Positioning.md).
+For full coverage use [frozen review](review.md). If priority matters, [test for precedent](novelty.md) under the same definitions. Inspect equivalent formulations and check for direct corollaries before claiming novelty. Use [positioning](../profiles/Positioning.md) for a full dossier.

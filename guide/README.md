@@ -1,6 +1,8 @@
 # Rebuild the Guides and Research Example
 
-The [English](USER_GUIDE.pdf) and [Chinese](开放问题研究使用指南.pdf) guides walk through framing, discovery, persistence, modular scientific writing, and project recovery. The [research example](写作示例.pdf) pairs a three-page mathematical physics article with a fourth page analyzing the editorial choices behind its abstract, introduction, discussion, and conclusion. All three documents use the [shared discussion-paper layout](../skills/open-inquiry/references/pdf.md) bundled with the skill.
+The [English](USER_GUIDE.pdf) and [Chinese](开放问题研究使用指南.pdf) guides walk through framing, discovery, combining partial arguments, scientific writing and project recovery. The [research example](写作示例.pdf) pairs a three-page mathematical physics article with a fourth page analyzing the editorial choices behind its abstract, introduction, discussion, and conclusion. All three documents use the [shared discussion-paper layout](../skills/open-inquiry/references/pdf.md) bundled with the skill.
+
+For the 3.2 project commands see [long investigations and review in Chinese](长任务与复核.md), [proof routes](../skills/open-inquiry/references/routes.md) and [frozen reviews](../skills/open-inquiry/references/review.md).
 
 ## Optional Publishing Environment
 

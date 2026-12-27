@@ -1,0 +1,62 @@
+{
+  "schema": 2,
+  "target": "Q",
+  "active_target": "A",
+  "presentation": [
+    "deliverables/note.md"
+  ],
+  "claims": [
+    {
+      "id": "L",
+      "statement": "x > 0",
+      "assumptions": [
+        "x real"
+      ],
+      "status": "CONDITIONAL",
+      "extra": "x > 1",
+      "audit": "PENDING",
+      "depends_on": [],
+      "evidence": [
+        "inquiry/proof.md"
+      ]
+    },
+    {
+      "id": "A",
+      "statement": "x > 1",
+      "assumptions": [
+        "x real",
+        "x = 2"
+      ],
+      "status": "PROVED",
+      "audit": "PENDING",
+      "depends_on": [],
+      "evidence": [
+        "inquiry/proof.md"
+      ]
+    },
+    {
+      "id": "Q",
+      "statement": "x > 0",
+      "assumptions": [
+        "x real",
+        "x = 2"
+      ],
+      "status": "PROVED",
+      "audit": "PENDING",
+      "depends_on": [
+        "L",
+        "A"
+      ],
+      "uses": {
+        "L": {
+          "via": {
+            "x > 1": "A"
+          }
+        }
+      },
+      "evidence": [
+        "inquiry/proof.md"
+      ]
+    }
+  ]
+}

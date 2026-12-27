@@ -1,0 +1,16 @@
+{
+  "groups": {
+    "proof": ["inquiry/proofs/*.md"],
+    "appendix": ["inquiry/appendix/*.md"],
+    "constant": ["inquiry/constants/*.md"],
+    "manuscript": ["deliverables/*.pdf"]
+  },
+  "roles": {
+    "proof": ["critic"],
+    "appendix": ["critic"],
+    "constant": ["recompute"],
+    "manuscript": ["critic"]
+  },
+  "context": ["problem-card.md"],
+  "deliver": ["deliverables/*.pdf"]
+}

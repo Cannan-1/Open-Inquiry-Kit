@@ -1,0 +1,14 @@
+{
+  "paper": "Question the paper currently answers, if applicable",
+  "selection": "What was set aside, evidence pointer and reopening condition",
+  "working": "L1",
+  "results": [],
+  "objections": [],
+  "open_questions": ["The original question under its exact hypotheses"],
+  "frozen": false,
+  "freeze": "Record the actual deadline, timezone and protected reserve",
+  "amendments": "Latest author decision and location",
+  "routes": [
+    {"priority": "obligation", "action": "Identify the estimate used at the last step", "if_yes": "Prove the restricted statement", "if_no": "Try a separating example"}
+  ]
+}

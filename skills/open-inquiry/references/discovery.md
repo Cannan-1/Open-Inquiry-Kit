@@ -1,36 +1,19 @@
-# Discover a productive representation
+# Find a useful idea
 
-Use when the question is valuable but a deciding observation, proof strategy or mechanism is missing. End with a worked consequence. Skip this exercise when a direct argument is available.
+Start from the inference at issue. Separate what is fixed, what is observed and what can vary unseen. Choose one promising move and carry it through a calculation or construction. Skip the menu when the next step is clear.
 
-## Start from the part that can still vary
-
-Write the observation to explain and the inference it appears to license. Identify what is actually fixed, measured, chosen by convention or invisible. Pick a small budget in units the project already uses, with a stopping signal and room for verification. A few lines of scratch work can suffice.
-
-Select a move that targets the difficulty. The table is a menu. Do not run every row.
-
-| Symptom | Move | What to bring back |
+| Difficulty | Try | Test |
 |---|---|---|
-| All current examples agree | Preserve the observation while varying an unmeasured degree of freedom, or construct two worlds that look identical | A separating prediction, or an invariant explaining agreement |
-| An object is hard to build | Work backwards from necessary properties. Try a composition, extremal object, recursion or local repair | A concrete candidate and the exact condition for admissibility |
-| A global statement is opaque | Pass to a quotient, dual, coupling, generating function, ordering or other representation suggested by the operations | A translation both ways, or a one-way implication with the missing direction stated |
-| A pattern holds only in special cases | Study the first failure and the last success side by side. Normalize away incidental scale | A boundary condition, obstruction or new parameter |
-| Two accounts fit the same data | Find an intervention, held-out setting or conditional comparison where they predict different observations | A feasible contrast with sensitivity and confounders |
-| A surprising regularity survives checks | Remove one assumption, restore it, or reverse the implication | A candidate mechanism with a way to disprove it |
+| Examples agree | Vary an unmeasured freedom at fixed observations | Find a separating pair or derive the invariant forcing agreement |
+| A witness fails | Solve admissibility first, then vary within the solution set | Verify the full class and target value |
+| Global relation is opaque | Change representation, take a quotient, dualize or introduce a generating function | Derive the inverse or identify what is lost |
+| Pattern breaks | Compare the last success with the first failure at matched scale | Extract a controlling parameter and predict another case |
+| Mechanisms fit the same data | Change a condition on which their predictions differ | Specify the observable, resolution and confounders |
 
-## Let an unexpected fact generate a question
+**Transfer a tool.** Write the objects, allowed operations, conserved relations and desired conclusion without field-specific names. Search for the relation and its dual when permitted. Map each [source hypothesis](theory.md) back. Try an awkward instance and preserve any useful one-way implication.
 
-When the mandate includes discovery, follow a reproducible surprise far enough to find out whether it changes the problem. First check a mundane explanation such as units, selection or implementation. Then ask what principle could predict the surprise and a second, different observation. Derive that prediction before looking at the second case when possible. A new question earns priority if either outcome would change the original interpretation. Preserve the original question and the time at which the new one emerged.
+**Follow a surprise.** Check units, selection and implementation first. If reproducible and relevant, derive a second prediction and a rival's answer before inspecting new evidence. Identify what would kill the idea. Mark when a new question arose and whether its test reused discovery data.
 
-For example, two procedures with similar total cost might respond very differently to splitting a job into pieces. A fixed setup cost per piece predicts a linear increment under repeated splitting at constant total volume. A volume-only cost predicts no increment. Vary the number of pieces while holding volume fixed, and check whether splitting also changed the type of work. A successful prediction can still leave competing explanations.
+For example, independent fair trials and a randomly shifted alternating sequence both succeed half the time. Immediately after success the next success probability is one half versus zero. Counting transitions separates these two laws. Other dependent laws can still fit both summaries.
 
-## Transfer a tool across fields
-
-Temporarily strip field-specific nouns. Write the objects, allowed transformations, information available, conserved relations and conclusion sought. Search by this abstract relation and by any dual formulation when sources are authorized. Prefer a useful lemma to a thematic analogy. Map its hypotheses back via [theory](theory.md). Test the translation on a deliberately awkward case. A one-way bound can be useful even if full equivalence fails. If search is unavailable, use direct reasoning and label unverified leads.
-
-## Convert an idea into work
-
-Work through the smallest nontrivial instance, derive a necessary relation, compute a counterfactual or prove a reduction. Then compare with a rival prediction. Record which uncertainty changed and which fact might kill the new idea. An unexpected exploratory observation can generate a hypothesis. Retain the original conditions and test it on fresh evidence when possible.
-
-**Miniature example.** A log reports one success in two attempts on average. Does seeing one success tell us anything about the next attempt? Compare a randomly shifted alternating sequence with independent fair trials. Both have marginal probability one half. Their conditional next-success probabilities following a success are zero and one half. A transition count distinguishes these two mechanisms. It cannot identify all sequence laws.
-
-If no prediction separated, look for an information obstruction or use [persistence](persistence.md). Avoid reporting a catalogue of techniques as progress.
+Record the resulting change in inference. If no contrast emerged, test for information loss or [change route](persistence.md).

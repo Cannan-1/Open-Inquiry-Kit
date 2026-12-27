@@ -1,0 +1,18 @@
+{
+  "schema": 3,
+  "target": "Q",
+  "claims": [
+    {
+      "id": "Q",
+      "statement": "x squared is nonnegative",
+      "assumptions": ["x real"],
+      "status": "PROVED",
+      "audit": "SELF_CHECK",
+      "proofs": [
+        {"id": "direct", "depends_on": [], "evidence": ["inquiry/sign.md"]},
+        {"id": "norm", "depends_on": [], "evidence": ["inquiry/norm.md"]}
+      ]
+    }
+  ],
+  "presentation": ["deliverables/note.md"]
+}
